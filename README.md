@@ -246,6 +246,7 @@ benchmark is one new directory under `adapters/`. What crosses the wire:
 
 | Model | What it is | Code | Paper |
 |---|---|---|---|
+| [ActWorld-JEPA](docs/models/actworld.md) | A plan-conditioned world-model reranker and three frozen selectors on released Drive-JEPA | [adept-thu/ActWorld-JEPA](https://github.com/adept-thu/ActWorld-JEPA) · Apache-2.0 | [ActWorld-JEPA](https://arxiv.org/abs/2611.16579) |
 | [Alpamayo 1.5](docs/models/alpamayo15.md) | NVIDIA's 10B vision-language model with a diffusion trajectory decoder | [NVlabs/alpamayo1.5](https://github.com/NVlabs/alpamayo1.5) · Apache-2.0 | [Alpamayo-R1](https://arxiv.org/abs/2511.00088) |
 | [Alpamayo 2 Edge](docs/models/alpamayo2edge.md) | NVIDIA's 2.65B vision-language model that reasons only when it needs to, with a flow-matching trajectory expert | [NVlabs/alpamayo2-edge](https://github.com/NVlabs/alpamayo2-edge) · Apache-2.0 | |
 | [AutoE2E](docs/models/autoe2e.md) | The Autoware Foundation's end-to-end model | [autowarefoundation/auto_e2e](https://github.com/autowarefoundation/auto_e2e) · Apache-2.0 | |

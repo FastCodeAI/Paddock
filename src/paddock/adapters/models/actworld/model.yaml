@@ -1,0 +1,98 @@
+name: actworld
+description: ActWorld-JEPA (adept-thu) plan-conditioned reranker and selectors on released Drive-JEPA, NAVSIM v2
+repo: ActWorld-JEPA
+
+runtime:
+  kind: conda
+  python: "3.9"
+  # Drive-JEPA's environment: ActWorld's NAVSIM v2 tree is Drive-JEPA's with the
+  # agent added, and its selectors need only scikit-learn 1.2.2 and joblib, which
+  # that environment already pins. A site points [models.actworld] venv at it.
+  venv: "{repos}/.conda-envs/drive-jepa"
+  # ActWorld's own copy of the devkit (its navsim_v2/), ahead of any navsim the
+  # environment has installed.
+  pythonpath: ["{repo}/navsim_v2"]
+  # Load-bearing, as for drivejepa: the agent does np.load("./data/8192.npy").
+  cwd: "{repo}/navsim_v2"
+  env:
+    NAVSIM_DEVKIT_ROOT: "{repo}/navsim_v2"
+    NAVSIM_EXP_ROOT: "{data.navsim.exp}"
+    OPENSCENE_DATA_ROOT: "{data.navsim}"
+    NUPLAN_MAPS_ROOT: "{data.navsim}/maps"
+    NUPLAN_MAP_VERSION: "nuplan-maps-v1.0"
+    # The base: the released Drive-JEPA checkpoint, the same key and file as the
+    # drivejepa adapter. policy.py copies every base tensor from it over the base
+    # in ACTWORLD_CHECKPOINT (bit-identical there, so nothing changes; see
+    # docs/models/actworld.md).
+    DRIVEJEPA_CHECKPOINT: "{data.navsim.exp}/Drive-JEPA-cache/drive_jepa_perception_based_agent_vitl_v2.ckpt"
+    # The world model (_actworld_planner) and the three selectors, from the
+    # authors' Hugging Face release shengkaizhang/ActWorld-JEPA.
+    ACTWORLD_CHECKPOINT: "{weights}/actworld/actworld_navsim_v2.ckpt"
+    ACTWORLD_F2_GAIN_SELECTOR_PATH: "{weights}/actworld/factor005.pkl"
+    ACTWORLD_STRICT_VARIANT_SELECTOR_PATH: "{weights}/actworld/strict_variant_selector.pkl"
+    ACTWORLD_CANDIDATE_SELECTOR_PATH: "{weights}/actworld/multicomponent_gate_selector.pkl"
+    # The released deployment values, navsim_v2/scripts/release_environment.sh at
+    # the pinned sha, one for one. The selectors refuse to load if the scale, the
+    # EC weights or the blend differ from the values they were fitted at.
+    ACTWORLD_EC_SELECTION_WEIGHT: "2"
+    ACTWORLD_BASE_EC_SELECTION_WEIGHT: "2"
+    ACTWORLD_PROGRESS_SELECTION_WEIGHT: "0"
+    ACTWORLD_F2_RESIDUAL_SCALE: "0.05"
+    ACTWORLD_F2_DELTA_MODE: "absolute"
+    ACTWORLD_F2_UTILITY_MODE: "aggregate"
+    ACTWORLD_BASE_FACTORIZED_BLEND: "0.05"
+    ACTWORLD_ACTOR_RESIDUAL_SCALE: "0.05"
+    ACTWORLD_FINAL_REFINEMENT_BLEND: "1.0"
+    # on: upstream's full pick (reranked score, momentum, argmax, selectors).
+    # off: the base proposal with the highest base score -- drivejepa's pick --
+    # bypassing the reranker and the selectors. A wiring check and an arm switch.
+    ACTWORLD_RERANK: "on"
+    # As drivejepa's model.yaml: momentum-aware selection on for every benchmark.
+    # Upstream's NAVSIM v2 release command (run_navtest.sh) scores without it --
+    # run_pdm_score.py never feeds a previous plan -- and so does paddock's
+    # standard navtest run, whose samples reset the node (drivejepa/momentum.py).
+    DRIVEJEPA_MOMENTUM: "on"
+    # As drivejepa's: crop and rescale every camera onto the OpenScene camera.
+    DRIVEJEPA_IMAGE_GEOMETRY: "openscene"
+    # As drivejepa's: the pure-PyTorch deformable attention on cards mmcv's
+    # kernel has no code for (patches/ActWorld-JEPA/0001).
+    DRIVE_JEPA_MSDA: "auto"
+    PYTHONNOUSERSITE: "1"
+
+capabilities:
+  cameras: [CAM_FRONT, CAM_FRONT_LEFT, CAM_FRONT_RIGHT, CAM_BACK]
+  # drivejepa's 12 GB plus the world model (3.0 M parameters) and its 32 rollouts.
+  vram_gb: 14
+  # Two checkpoint reads (1.26 GB and the 3.7 GB base) and three selectors.
+  startup_timeout_s: 1200
+  waypoint_dt: 0.5
+  planning_hz: 2.0
+
+  # -- model card (docs/models/comparison.md) --
+  architecture: "released Drive-JEPA + plan-conditioned latent world model reranker + 3 frozen selectors"
+  params_m: 310
+  size_gb: 4.99
+  precision: fp32
+  input_size: [512, 256]
+  history_frames: 2
+  camera_hz: 2.0
+  ego_history_steps: 4
+  ego_history_hz: 2.0
+  output_kind: waypoints
+  horizon_s: 4.0
+  plan_points_hz: 2.0
+  trained_on:
+    # The base is released Drive-JEPA, unchanged: its four sources are in
+    # drivejepa/model.yaml. The world model and the selectors were fitted on
+    # navtrain (the selectors refuse an artifact that reports navtest), and the
+    # deployment values above were chosen against navtest, so on NAVSIM this
+    # model is adapted.
+    - dataset: videomix22m
+    - dataset: covla
+    - dataset: drivingdojo
+    - dataset: navsim
+      split: trainval
+    - dataset: navsim
+      split: navtrain
+
+benchmarks: [navsim, navsim_v1, navhard, kitscenes, neuroncap, bench2drive, nuscenes, alpasim]

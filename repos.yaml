@@ -50,6 +50,13 @@ repos:
       - 0002-score-runs-with-failed-scenarios.patch
       - 0003-navsim-v1-camera-path.patch
 
+  ActWorld-JEPA:
+    url: https://github.com/adept-thu/ActWorld-JEPA.git
+    sha: "1961630"  # quoted: all digits, so YAML would read it as a number
+    description: ActWorld-JEPA (Apache-2.0); a plan-conditioned world-model reranker and three frozen selectors on released Drive-JEPA, whose NAVSIM v2 agent it vendors under navsim_v2/
+    patches:
+      - 0001-msda-compat-for-newer-gpus.patch
+
   neuro-ncap:
     url: https://github.com/atonderski/neuro-ncap
     sha: ecdcf28

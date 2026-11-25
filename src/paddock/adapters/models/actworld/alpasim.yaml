@@ -1,0 +1,42 @@
+# How the AlpaSim benchmark drives ActWorld-JEPA through paddock's bridge.
+#
+# Read by adapters/benchmarks/alpasim/harness.py (profile_for). ActWorld-JEPA
+# reads exactly what released Drive-JEPA reads -- the same four cameras, frames
+# and ego status, through the same policy code (actworld/policy.py subclasses
+# drivejepa's) -- so it is driven exactly as Drive-JEPA is: these are
+# drivejepa/alpasim.yaml's settings, unchanged, so the two models' AlpaSim runs
+# differ only in the pick. See that file for what each setting is and why.
+# See docs/adding-a-model.md, "AlpaSim settings".
+
+# Driver config under adapters/benchmarks/alpasim/configs/driver/.
+driver: paddock_bridge_drivejepa
+
+# Extra bridge.py flags.
+bridge_args:
+  - --camera-name
+  - camera_front_wide_120fov=CAM_FRONT
+  - --placeholder
+  - CAM_FRONT_LEFT
+  - --placeholder
+  - CAM_FRONT_RIGHT
+  - --placeholder
+  - CAM_BACK
+  - --placeholder-source
+  - CAM_FRONT
+  - --pinhole-intrinsics
+  - --planner
+  - drivejepa-0.1.4b
+  - --front-camera
+  - camera_front_wide_120fov
+  # Both must equal paddock_bridge_drivejepa.yaml's control step and
+  # force_gt_duration_us; a test checks they do.
+  - --frame-interval-us
+  - "50000"
+  - --force-gt-us
+  - "3000000"
+
+# Under adapters/benchmarks/alpasim/scenes/: each scene pinned to one artifact.
+scenes_csv: public_2601_30scenes_26p01.csv
+
+# Write the bridge's per-replan log next to the run's samples.jsonl.
+replan_log: true

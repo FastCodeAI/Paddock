@@ -155,6 +155,19 @@ own checkpoint, because the perception-based adapter then required a lidar
 mounting that comma2k19 does not have. That agent's rows stay in `results/`,
 retired; see [drivejepa.md](drivejepa.md#on-comma2k19).
 
+### ActWorld-JEPA × navsim — Drive-JEPA's overlap, plus settings chosen on navtest
+
+ActWorld-JEPA's base is released Drive-JEPA, bit for bit, so everything in
+*Drive-JEPA × navsim* above holds for it. What it adds is a world model and
+three selectors that its authors fitted on `navtrain` (each selector file
+records its training split, and upstream's agent refuses one that reports
+`navtest`), and deployment values (`navsim_v2/scripts/release_environment.sh`)
+that were chosen against `navtest`, the split it is scored on. So its NAVSIM
+cells carry the A mark for two reasons, and the second one — settings chosen on
+the reported split — is the one that makes its navtest number an upper bound
+rather than a measurement. Its other columns meet their benchmarks as
+Drive-JEPA does. See [actworld.md](actworld.md).
+
 ### Drive-JEPA × nuplan — most of nuPlan mini is in its training logs
 
 **Drive-JEPA's nuPlan runs are adapted, not zero-shot.** Paddock's nuPlan
