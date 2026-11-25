@@ -58,6 +58,31 @@ that file over the model, and reports how many were not already equal
 base is always the file the gate's Drive-JEPA baselines run, and a run that
 swaps `DRIVEJEPA_CHECKPOINT` swaps the base under the same world model.
 
+## The published checkpoint lacks two fields; the adapter supplies them
+
+Training writes two fields beside the state dict, `actworld_critic_variant` and
+`actworld_training_stage`, and upstream's restore (`ActWorldJEPAAgent.initialize`,
+which its own `run_pdm_score.py` calls) checks them against the configuration
+(`actworld_agent.py:1317-1327`, `1380-1400`). The published
+`actworld_navsim_v2.ckpt` holds only its state dict, so under the released
+command (`f2_base_residual`, `actor`; `run_navtest.sh`) upstream reads it as
+`legacy` and refuses it: as published, the authors' own command does not load
+the authors' own checkpoint.
+
+The tensors are not the problem: the state dict loads exactly under either
+variant (0 missing, 0 unexpected). The variants compute different scores from
+it — `f2_base_residual` is the base logit plus `0.05·tanh(residual)`, which the
+selectors and the deployment values are built for; `legacy` is a gated fusion
+— so `legacy` would be a different method.
+
+So the adapter wraps upstream's checkpoint reader and, for `ACTWORLD_CHECKPOINT`
+only, adds the two fields with the released command's values
+(`policy.RELEASE_METADATA`) before upstream's check runs. Only absent fields are
+added (a checkpoint that records another variant keeps it, and upstream's check
+still judges it); no tensor is touched; the file on disk keeps its sha256. The
+node logs the supply to stderr, and `diagnostics()["checkpoint_fields_supplied"]`
+records it in each run.
+
 ## How a plan is picked
 
 In upstream's order, by upstream's code (`ActWorldJEPAModel.forward`, then
@@ -70,12 +95,20 @@ In upstream's order, by upstream's code (`ActWorldJEPAModel.forward`, then
    the extended-comfort weight 2 on both — Drive-JEPA's own weight (upstream
    Drive-JEPA hard-codes `(14·s + 2·c) / 16`; ActWorld reads the 2 from
    `ACTWORLD_EC_SELECTION_WEIGHT` and `ACTWORLD_BASE_EC_SELECTION_WEIGHT`);
-4. the **argmax** of the reranked score, over the refined proposals;
+4. the **argmax** of the reranked score, over the **refined** proposals — in the
+   released (actor) stage the world model nudges every one of the 32 proposals,
+   so the plan driven is not one of Drive-JEPA's own trajectories;
 5. the **gain, candidate and variant selectors**.
 
 The released deployment values (`navsim_v2/scripts/release_environment.sh`) are
 in `model.yaml` one for one; the selectors refuse to load if the residual scale,
 the comfort weights or the blend differ from the values they were fitted at.
+
+**So the A arms differ from Drive-JEPA by reranking and refinement.** On 50
+navtest scenes with momentum off (gallops H21, check 4), the final pick was a
+different proposal from Drive-JEPA's on 6, and the refinement moved the driven
+plan on all 50: by at most 3.8 mm at the median scene, 6.9 cm on average, and
+up to 1.09 m.
 
 ## Switches
 
@@ -101,6 +134,9 @@ model call differs.
   published 0.916 is a momentum-off number. Paddock's standard navtest run is
   the same: each sample resets the node. Momentum acts in closed loop and in the
   streamed open-loop modes, as for drivejepa.
+- **The two checkpoint fields** the published file lacks are supplied in
+  memory (above). No number changes that the release could have produced: the
+  release cannot run without them.
 - **The feature builder** is ActWorld's: drivejepa's, plus a third front frame
   that only ActWorld's training loss reads.
 
@@ -116,12 +152,16 @@ Every answer carries `extras["actworld_pick"]`:
 | `final_score` | its score after the selectors |
 | `gain_accepted` | whether the gain selector accepted a rerank that changed the pick; `null` with the reranker off |
 | `variant` | the variant selector's choice; `null` with the reranker off |
+| `refinement_max_m`, `refinement_mean_m` | max and mean waypoint xy distance between the plan driven and the original proposal `final_pick` names; 0 with the reranker off |
 | `momentum_fed` | whether a previous plan was fed, as drivejepa reports it |
 | `rerank` | the switch |
 
 Open-loop benchmarks that keep extras (KITScenes, nuScenes) and the closed-loop
 records carry it per sample. NAVSIM's plan dump keeps only the trajectory, so a
-navtest run does not carry it; see [Limits](#limits).
+navtest run does not carry it; see [Limits](#limits). For any benchmark,
+`ACTWORLD_PICK_LOG` (a tuning key: it changes no plan, so a run that sets it
+stays ranked) makes the node append each pick record and the trajectory it
+returned to a file, one JSON line per plan.
 
 ## Weights and environment
 
@@ -164,4 +204,5 @@ than under ActWorld's own `run_navtest.sh`.
 
 - **NAVSIM's per-sample records do not carry the pick.** The navtest proxy
   writes the trajectory alone to its plan dump; adding the extras is a change to
-  `adapters/benchmarks/navsim/agent.py`, outside this adapter.
+  `adapters/benchmarks/navsim/agent.py`, outside this adapter, and is left
+  for now; `ACTWORLD_PICK_LOG` is the way to see the picks on navtest.
