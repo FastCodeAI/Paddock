@@ -19,10 +19,13 @@ import yaml
 from paddock.adapters.models.actworld.policy import (
     CHECKPOINT_ENV,
     POLICY,
+    RELEASE_METADATA,
     RELEASED_CONFIG,
     RERANK_ENV,
     SELECTOR_ENV,
+    displacement,
     pick_record,
+    supply_release_metadata,
 )
 from paddock.adapters.models.drivejepa.policy import DriveJepaPolicy
 from paddock.policy.protocol import Policy, validate_extras
@@ -163,3 +166,39 @@ def test_the_released_command_is_the_one_loaded() -> None:
 def test_the_base_runs_as_drivejepa_runs(key: str) -> None:
     """Same base file, momentum default, camera crop and kernel as the drivejepa adapter."""
     assert _env(MODEL_YAML)[key] == _env(DRIVEJEPA_YAML)[key]
+
+
+def test_the_missing_release_fields_are_supplied_and_nothing_else() -> None:
+    """The published checkpoint is a bare state dict; upstream's check needs these two fields."""
+    weights = object()
+    checkpoint = {"state_dict": weights}
+    assert supply_release_metadata(checkpoint) == sorted(RELEASE_METADATA)
+    assert checkpoint == {"state_dict": weights, **RELEASE_METADATA}
+    assert checkpoint["state_dict"] is weights, "no tensor is touched"
+    assert RELEASE_METADATA == {
+        "actworld_critic_variant": "f2_base_residual",
+        "actworld_training_stage": "actor",
+    }
+
+
+def test_a_recorded_variant_is_never_overwritten() -> None:
+    """A checkpoint that says what it is keeps it, so upstream's own check still judges it."""
+    checkpoint = {"state_dict": {}, "actworld_critic_variant": "legacy"}
+    assert supply_release_metadata(checkpoint) == ["actworld_training_stage"]
+    assert checkpoint["actworld_critic_variant"] == "legacy"
+
+
+def test_displacement_is_xy_only_and_per_waypoint() -> None:
+    original = np.zeros((8, 3))
+    driven = original.copy()
+    driven[3, :2] = [0.3, 0.4]  # 0.5 m at one waypoint
+    driven[:, 2] = 1.0  # heading is not a distance
+    assert displacement(driven, original) == pytest.approx((0.5, 0.5 / 8))
+    assert displacement(original, original) == (0.0, 0.0)
+
+
+def test_the_pick_log_is_a_tuning_key() -> None:
+    """It changes no plan, so setting it keeps a run ranked."""
+    doc = yaml.safe_load(MODEL_YAML.read_text())
+    assert doc["runtime"]["env"]["ACTWORLD_PICK_LOG"] == ""
+    assert doc["runtime"]["tuning_env"] == ["ACTWORLD_PICK_LOG"]

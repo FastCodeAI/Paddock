@@ -55,7 +55,9 @@ and ``momentum_fed`` as drivejepa reports it.
 
 from __future__ import annotations
 
+import json
 import os
+import sys
 from typing import Any
 
 import numpy as np
@@ -75,6 +77,18 @@ RELEASED_CONFIG = {
     "actworld_training_stage": "actor",
     "actworld_critic_variant": "f2_base_residual",
 }
+#: The two fields training writes beside the state dict and upstream's restore
+#: checks against the configuration (actworld_agent.py:1317-1327, 1380-1400).
+#: The published actworld_navsim_v2.ckpt holds only its state dict, so under the
+#: released command upstream reads it as "legacy" and refuses it; these are the
+#: released command's own values (RELEASED_CONFIG), supplied in memory.
+RELEASE_METADATA = {
+    "actworld_critic_variant": RELEASED_CONFIG["actworld_critic_variant"],
+    "actworld_training_stage": RELEASED_CONFIG["actworld_training_stage"],
+}
+#: Optional: a file to append one JSON line per plan to (the pick record plus
+#: the returned trajectory). A diagnostic, read by nothing in the plan.
+PICK_LOG_ENV = "ACTWORLD_PICK_LOG"
 #: The selectors' artifact paths, all three required by the release.
 SELECTOR_ENV = (
     "ACTWORLD_F2_GAIN_SELECTOR_PATH",
@@ -86,6 +100,25 @@ SELECTOR_ENV = (
 def _first(tensor: Any) -> np.ndarray:
     """The batch's only row, as numpy (one sample per call, as drivejepa's node)."""
     return np.asarray(tensor[0].float().cpu().numpy()) if hasattr(tensor, "cpu") else np.asarray(tensor[0])
+
+
+def supply_release_metadata(checkpoint: dict[str, Any]) -> list[str]:
+    """Add the `RELEASE_METADATA` fields *checkpoint* lacks; return their names.
+
+    Only absent fields are added. A checkpoint that records another variant or
+    stage keeps it, and upstream's own check then refuses it, as it should. No
+    tensor is touched.
+    """
+    supplied = sorted(key for key in RELEASE_METADATA if key not in checkpoint)
+    for key in supplied:
+        checkpoint[key] = RELEASE_METADATA[key]
+    return supplied
+
+
+def displacement(driven: np.ndarray, original: np.ndarray) -> tuple[float, float]:
+    """Max and mean xy distance, metres, between two plans waypoint by waypoint."""
+    gaps = np.linalg.norm(np.asarray(driven, dtype=np.float64)[:, :2] - np.asarray(original)[:, :2], axis=1)
+    return float(gaps.max()), float(gaps.mean())
 
 
 def pick_record(
@@ -142,6 +175,9 @@ class ActWorldPolicy(DriveJepaPolicy):
             raise ValueError(f"{RERANK_ENV}={switch!r}; expected one of {RERANK_SWITCHES}")
         self.rerank = switch == "on"
         self.base_tensors_replaced: int | None = None
+        #: The RELEASE_METADATA fields supplied to ACTWORLD_CHECKPOINT at load.
+        self.metadata_supplied: list[str] | None = None
+        self.pick_log = os.environ.get(PICK_LOG_ENV) or None
         self.last_pick: dict[str, Any] = {}
 
     def load(self) -> None:
@@ -165,8 +201,18 @@ class ActWorldPolicy(DriveJepaPolicy):
 
         config = ActWorldJEPAConfig(**RELEASED_CONFIG)
         self.agent = ActWorldJEPAAgent(config=config, lr=1e-4, checkpoint_path=self.actworld_checkpoint)
-        # Upstream's own restore, with its checkpoint-contract checks.
+        # Upstream's own restore, with its checkpoint-contract checks, reading
+        # the checkpoint with the two fields the published file lacks supplied
+        # in memory (RELEASE_METADATA). The file on disk is not changed.
+        self.agent._checkpoint_payload = self._payload_with_metadata(self.agent._checkpoint_payload)
         self.agent.initialize()
+        if self.metadata_supplied:
+            print(
+                f"actworld: supplied {self.metadata_supplied} = "
+                f"{[RELEASE_METADATA[k] for k in self.metadata_supplied]} to {self.actworld_checkpoint}",
+                file=sys.stderr,
+                flush=True,
+            )
         self.base_tensors_replaced = self._load_released_base(torch)
         self.agent.eval().to(self.device)
         # ActWorld's builder: drivejepa's, plus a third front frame only its
@@ -178,6 +224,17 @@ class ActWorldPolicy(DriveJepaPolicy):
         if self.momentum is not None:
             self.momentum.upstream = momentum.Upstream(self.agent._trajectory_sampling)
         self.reset()
+
+    def _payload_with_metadata(self, original: Any) -> Any:
+        """Wrap upstream's checkpoint reader so ACTWORLD_CHECKPOINT gets RELEASE_METADATA."""
+
+        def payload(path: str, *, f2_baseline: bool = False) -> dict[str, Any]:
+            checkpoint = original(path, f2_baseline=f2_baseline)
+            if str(path) == str(self.actworld_checkpoint) and not f2_baseline:
+                self.metadata_supplied = supply_release_metadata(checkpoint)
+            return checkpoint
+
+        return payload
 
     def _load_released_base(self, torch: Any) -> int:
         """Copy every base tensor from DRIVEJEPA_CHECKPOINT; return how many differed."""
@@ -246,8 +303,21 @@ class ActWorldPolicy(DriveJepaPolicy):
             # The base proposal under the base score: drivejepa's pick
             # (drive_jepa_model.py:85-92), read from the same tensors.
             chosen = raw["proposals"][:, pick["base_pick"]]
+        # How far the driven plan is from the base proposal it was picked as:
+        # nonzero only when the reranker's refinement moved it (actor stage).
+        pick["refinement_max_m"], pick["refinement_mean_m"] = displacement(
+            _first(chosen), _first(raw["proposals"][:, pick["final_pick"]])
+        )
         output = {**output, "trajectory": chosen}
         self.last_pick = pick
+        if self.pick_log:
+            line = {
+                **pick,
+                "trajectory": np.round(_first(chosen), 4).tolist(),
+                "timestamp_us": obs.timestamp_us,
+            }
+            with open(self.pick_log, "a") as handle:
+                handle.write(json.dumps(line) + "\n")
 
         if self.momentum is not None:
             # Momentum changed the pick if the base's argmax moved under it:
@@ -268,6 +338,7 @@ class ActWorldPolicy(DriveJepaPolicy):
             **super().diagnostics(),
             "rerank": "on" if self.rerank else "off",
             "base_tensors_replaced": self.base_tensors_replaced,
+            "checkpoint_fields_supplied": self.metadata_supplied,
         }
 
 
