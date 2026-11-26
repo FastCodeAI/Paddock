@@ -200,6 +200,24 @@ human filter (the upstream NAVSIM fix for its issue #151). Paddock scores
 NAVSIM with Drive-JEPA's devkit, so the same plans can score differently there
 than under ActWorld's own `run_navtest.sh`.
 
+## Reference numbers
+
+Full navtest (12,146 scenes), the released settings (reranker on, momentum off), 26 Nov 2026,
+gallops H21.r1. EPDMS with NAVSIM's human filter, recombined from each CSV's sub-scores:
+
+| Plans | Scored by | EPDMS | CSV `score` mean |
+|---|---|---:|---:|
+| paddock (`actworld`) | paddock's NAVSIM (Drive-JEPA's devkit) | 87.92 | 84.57 |
+| the authors' `run_navtest.sh` | ActWorld's devkit | 88.05 | 88.05 |
+| the authors' plans | paddock's NAVSIM | 88.05 | 84.74 |
+| released Drive-JEPA through paddock (gallops H18's record) | paddock's NAVSIM | 87.78 | 84.49 |
+
+The authors publish 91.6; their own command on this machine gives 88.05. The two devkits give the same
+sub-scores for the same plans; ActWorld's reports the human-filtered aggregate in its `score` column
+(the #151 fix) and Drive-JEPA's does not, which is the whole of the 3.3-point gap between those columns.
+Paddock's plans are not the authors' plans (per-scene maximum gap 0.43 m on average): the proxy's inputs
+are not upstream's dataloader's, as for every model paddock scores on NAVSIM.
+
 ## Limits
 
 - **NAVSIM's per-sample records do not carry the pick.** The navtest proxy
