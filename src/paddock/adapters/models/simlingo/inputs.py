@@ -123,6 +123,9 @@ class RouteTracker:
     def targets(self, route_xy: np.ndarray, ego2world: np.ndarray) -> np.ndarray:
         """The agent's two target points, (2, 2), in **paddock's** ego frame (x forward, y left)."""
         route_xy = np.asarray(route_xy, dtype=np.float64)
+        # AlpaSim pads a short route to a fixed length with NaN rows; left in, a NaN
+        # point becomes the second target and the plan comes back NaN.
+        route_xy = route_xy[np.isfinite(route_xy).all(axis=-1)] if route_xy.ndim == 2 else route_xy
         if route_xy.ndim != 2 or len(route_xy) == 0:
             raise ValueError("SimLingo needs the route (Observation.route_xy); this source sends none")
         world = ego_to_world(route_xy, ego2world)
