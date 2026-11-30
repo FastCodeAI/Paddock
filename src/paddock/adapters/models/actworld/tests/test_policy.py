@@ -18,6 +18,7 @@ import yaml
 
 from paddock.adapters.models.actworld.policy import (
     CHECKPOINT_ENV,
+    CRITIC_VARIANT_ENV,
     POLICY,
     RELEASE_METADATA,
     RELEASED_CONFIG,
@@ -56,7 +57,7 @@ def _env(path: Path) -> dict[str, str]:
 
 @pytest.fixture
 def clean_env(monkeypatch: pytest.MonkeyPatch) -> pytest.MonkeyPatch:
-    for name in (RERANK_ENV, CHECKPOINT_ENV, "DRIVEJEPA_MOMENTUM", *SELECTOR_ENV):
+    for name in (RERANK_ENV, CRITIC_VARIANT_ENV, CHECKPOINT_ENV, "DRIVEJEPA_MOMENTUM", *SELECTOR_ENV):
         monkeypatch.delenv(name, raising=False)
     return monkeypatch
 
@@ -141,6 +142,7 @@ def test_model_yaml_carries_the_released_deployment_values() -> None:
     assert {k: env[k] for k in RELEASE_ENVIRONMENT} == RELEASE_ENVIRONMENT
     assert set(SELECTOR_ENV) <= set(env) and CHECKPOINT_ENV in env
     assert env[RERANK_ENV] == "on"
+    assert env[CRITIC_VARIANT_ENV] == "f2_base_residual"
 
 
 def test_the_released_command_is_the_one_loaded() -> None:
@@ -202,3 +204,20 @@ def test_the_pick_log_is_a_tuning_key() -> None:
     doc = yaml.safe_load(MODEL_YAML.read_text())
     assert doc["runtime"]["env"]["ACTWORLD_PICK_LOG"] == ""
     assert doc["runtime"]["tuning_env"] == ["ACTWORLD_PICK_LOG"]
+
+
+def test_a_misspelt_critic_variant_is_refused(clean_env: pytest.MonkeyPatch) -> None:
+    clean_env.setenv(CRITIC_VARIANT_ENV, "f2")
+    with pytest.raises(ValueError, match=CRITIC_VARIANT_ENV):
+        POLICY()
+
+
+def test_the_legacy_critic_supplies_its_own_variant(clean_env: pytest.MonkeyPatch) -> None:
+    """With the legacy critic the supplied fields say legacy, so upstream's check judges that."""
+    clean_env.setenv(CRITIC_VARIANT_ENV, "legacy")
+    policy = POLICY()
+    assert policy.config == {**RELEASED_CONFIG, "actworld_critic_variant": "legacy"}
+    checkpoint: dict = {"state_dict": {}}
+    supply_release_metadata(checkpoint, policy.metadata)
+    assert checkpoint["actworld_critic_variant"] == "legacy"
+    assert checkpoint["actworld_training_stage"] == "actor"

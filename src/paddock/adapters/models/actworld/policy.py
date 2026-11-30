@@ -44,6 +44,11 @@ pair). Only ``_actworld_planner`` comes from ``ACTWORLD_CHECKPOINT``.
 * ``DRIVEJEPA_MOMENTUM`` -- the drivejepa adapter's switch, read by the base
   class, ``on`` by default as there.
 
+And one diagnostic switch, ``ACTWORLD_CRITIC_VARIANT``: the release's
+``f2_base_residual`` (default), or upstream's ``legacy`` critic, which the
+paper's tables also report. The same checkpoint, the same stage (actor); the
+supplied fields follow the configured variant.
+
 **The pick, reported** in ``extras["actworld_pick"]`` on every answer:
 ``base_pick`` (argmax of the base score, after momentum), ``reranked_pick``
 (argmax of the reranked score, before the selectors), ``final_pick`` (the
@@ -67,6 +72,8 @@ from paddock.policy.protocol import Trajectory
 
 RERANK_ENV = "ACTWORLD_RERANK"
 RERANK_SWITCHES = ("off", "on")
+CRITIC_VARIANT_ENV = "ACTWORLD_CRITIC_VARIANT"
+CRITIC_VARIANTS = ("f2_base_residual", "legacy")
 CHECKPOINT_ENV = "ACTWORLD_CHECKPOINT"
 #: Upstream's name for the world model's parameters, under the agent's model.
 PLANNER_PREFIX = "_pad_model._actworld_planner."
@@ -102,16 +109,17 @@ def _first(tensor: Any) -> np.ndarray:
     return np.asarray(tensor[0].float().cpu().numpy()) if hasattr(tensor, "cpu") else np.asarray(tensor[0])
 
 
-def supply_release_metadata(checkpoint: dict[str, Any]) -> list[str]:
-    """Add the `RELEASE_METADATA` fields *checkpoint* lacks; return their names.
+def supply_release_metadata(checkpoint: dict[str, Any], fields: dict[str, str] | None = None) -> list[str]:
+    """Add the *fields* (default `RELEASE_METADATA`) *checkpoint* lacks; return their names.
 
     Only absent fields are added. A checkpoint that records another variant or
     stage keeps it, and upstream's own check then refuses it, as it should. No
     tensor is touched.
     """
-    supplied = sorted(key for key in RELEASE_METADATA if key not in checkpoint)
+    fields = RELEASE_METADATA if fields is None else fields
+    supplied = sorted(key for key in fields if key not in checkpoint)
     for key in supplied:
-        checkpoint[key] = RELEASE_METADATA[key]
+        checkpoint[key] = fields[key]
     return supplied
 
 
@@ -174,6 +182,11 @@ class ActWorldPolicy(DriveJepaPolicy):
         if switch not in RERANK_SWITCHES:
             raise ValueError(f"{RERANK_ENV}={switch!r}; expected one of {RERANK_SWITCHES}")
         self.rerank = switch == "on"
+        variant = os.environ.get(CRITIC_VARIANT_ENV, RELEASED_CONFIG["actworld_critic_variant"])
+        if variant not in CRITIC_VARIANTS:
+            raise ValueError(f"{CRITIC_VARIANT_ENV}={variant!r}; expected one of {CRITIC_VARIANTS}")
+        self.config = {**RELEASED_CONFIG, "actworld_critic_variant": variant}
+        self.metadata = {key: self.config[key] for key in RELEASE_METADATA}
         self.base_tensors_replaced: int | None = None
         #: The RELEASE_METADATA fields supplied to ACTWORLD_CHECKPOINT at load.
         self.metadata_supplied: list[str] | None = None
@@ -199,17 +212,17 @@ class ActWorldPolicy(DriveJepaPolicy):
 
         from paddock.adapters.models.drivejepa import momentum
 
-        config = ActWorldJEPAConfig(**RELEASED_CONFIG)
+        config = ActWorldJEPAConfig(**self.config)
         self.agent = ActWorldJEPAAgent(config=config, lr=1e-4, checkpoint_path=self.actworld_checkpoint)
         # Upstream's own restore, with its checkpoint-contract checks, reading
         # the checkpoint with the two fields the published file lacks supplied
-        # in memory (RELEASE_METADATA). The file on disk is not changed.
+        # in memory (the configured variant and stage). The file on disk is not changed.
         self.agent._checkpoint_payload = self._payload_with_metadata(self.agent._checkpoint_payload)
         self.agent.initialize()
         if self.metadata_supplied:
             print(
                 f"actworld: supplied {self.metadata_supplied} = "
-                f"{[RELEASE_METADATA[k] for k in self.metadata_supplied]} to {self.actworld_checkpoint}",
+                f"{[self.metadata[k] for k in self.metadata_supplied]} to {self.actworld_checkpoint}",
                 file=sys.stderr,
                 flush=True,
             )
@@ -226,12 +239,12 @@ class ActWorldPolicy(DriveJepaPolicy):
         self.reset()
 
     def _payload_with_metadata(self, original: Any) -> Any:
-        """Wrap upstream's checkpoint reader so ACTWORLD_CHECKPOINT gets RELEASE_METADATA."""
+        """Wrap upstream's checkpoint reader so ACTWORLD_CHECKPOINT gets the configured fields."""
 
         def payload(path: str, *, f2_baseline: bool = False) -> dict[str, Any]:
             checkpoint = original(path, f2_baseline=f2_baseline)
             if str(path) == str(self.actworld_checkpoint) and not f2_baseline:
-                self.metadata_supplied = supply_release_metadata(checkpoint)
+                self.metadata_supplied = supply_release_metadata(checkpoint, self.metadata)
             return checkpoint
 
         return payload
@@ -337,6 +350,7 @@ class ActWorldPolicy(DriveJepaPolicy):
         return {
             **super().diagnostics(),
             "rerank": "on" if self.rerank else "off",
+            "critic_variant": self.config["actworld_critic_variant"],
             "base_tensors_replaced": self.base_tensors_replaced,
             "checkpoint_fields_supplied": self.metadata_supplied,
         }

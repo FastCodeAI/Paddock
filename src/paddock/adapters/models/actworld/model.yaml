@@ -47,6 +47,9 @@ runtime:
     # off: the base proposal with the highest base score -- drivejepa's pick --
     # bypassing the reranker and the selectors. A wiring check and an arm switch.
     ACTWORLD_RERANK: "on"
+    # The critic: the release's f2_base_residual, or upstream's legacy critic
+    # (a diagnostic, H21.r2). Same checkpoint and stage either way.
+    ACTWORLD_CRITIC_VARIANT: "f2_base_residual"
     # As drivejepa's model.yaml: momentum-aware selection on for every benchmark.
     # Upstream's NAVSIM v2 release command (run_navtest.sh) scores without it --
     # run_pdm_score.py never feeds a previous plan -- and so does paddock's
