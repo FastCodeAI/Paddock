@@ -1,6 +1,6 @@
 # Paddock leaderboard
 
-156 runs across 11 benchmarks.
+157 runs across 11 benchmarks.
 90 run(s) excluded as invalid — shown at the end, never averaged in.
 
 ## alpasim
@@ -12,6 +12,7 @@
 | alpamayo15 | 20261029T200113-9d900c | 30 | 0.795 | 0.843 | 0.100 | 0.033 | 0.133 | 0.657 | 2.679 |
 | openpilot | openpilot_020_30scenes | 30 | 0.773 | 0.724 | 0.200 | 0.000 | 0.100 | 0.671 | 1.787 |
 | visionpilot | visionpilot_v2_30scenes | 30 | 0.629 | 0.636 | 0.367 | 0.133 | 0.033 | 0.570 | 1.740 |
+| simlingo | 20261125T092602-ca014b | 30 | 0.597 | 0.685 | 0.167 | 0.067 | 0.300 | 0.482 | 2.223 |
 | qwendrive | 20261110T062329-602ee2 | 30 | 0.535 | 0.602 | 0.433 | 0.167 | 0.100 | 0.564 | 1.662 |
 | constant_velocity | cv_023_20hz_30scenes | 30 | 0.488 | 0.541 | 0.267 | 0.067 | 0.167 | 0.447 | 2.189 |
 | alpamayo2edge | 20261112T220852-f6d995 | 30 | 0.437 | 0.628 | 0.233 | 0.233 | 0.200 | 0.370 | 2.942 |
