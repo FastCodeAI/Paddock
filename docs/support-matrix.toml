@@ -298,7 +298,7 @@ hugsim = { run = "hugsim/vad/fullplan-caffenorm-f7d8f9d4b9736ddd-9d698c", note =
 # --
 # navsim_v1: added by its own results PR
 # --
-# navsim: added by its own results PR
+navsim = { run = "navsim/hipad/20261127T154553-b8768d", marks = "P" }
 # --
 # navhard: added by its own results PR
 # --

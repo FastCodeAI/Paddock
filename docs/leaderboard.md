@@ -1,6 +1,6 @@
 # Paddock leaderboard
 
-158 runs across 11 benchmarks.
+159 runs across 11 benchmarks.
 100 run(s) excluded as invalid — shown at the end, never averaged in.
 
 ## alpasim
@@ -190,13 +190,15 @@
 | uniad [2] | 20261109T082522-c24426 | 12146 | 0.478 | 0.826 | 0.729 | 0.919 | 0.984 | 0.517 | 0.792 |
 | visionpilot | 20261111T173726-ff827e | 12146 | 0.454 | 0.757 | 0.802 | 0.907 | 0.981 | 0.441 | 0.729 |
 | vad [3] | 20261120T124116-88559f | 12146 | 0.452 | 0.806 | 0.741 | 0.897 | 0.980 | 0.492 | 0.780 |
-| meteor [4] | 20260914T234307-e56cfc | 12146 | 0.303 | 0.694 | 0.687 | 0.805 | 0.979 | 0.317 | 0.683 |
+| hipad [4] | 20261127T154553-b8768d | 12146 | 0.359 | 0.706 | 0.721 | 0.802 | 0.983 | 0.425 | 0.660 |
+| meteor [5] | 20260914T234307-e56cfc | 12146 | 0.303 | 0.694 | 0.687 | 0.805 | 0.979 | 0.317 | 0.683 |
 | constant_velocity | 20260902T175923-feba73 | 12146 | 0.239 | 0.681 | 0.578 | 0.805 | 0.981 | 0.209 | 0.669 |
 
 - [1] drivejepa: streamed (per_log): samples fed in order to one node that keeps its state, not one at a time
 - [2] uniad: plan continued to 4.0 s by paddock; the model itself plans 3 s
 - [3] vad: plan continued to 4.0 s by paddock; the model itself plans 3 s
-- [4] meteor: plan continued to 4.0 s by paddock; the model itself plans 3 s
+- [4] hipad: plan continued to 4.0 s by paddock; the model itself plans 3 s
+- [5] meteor: plan continued to 4.0 s by paddock; the model itself plans 3 s
 
 ## navsim_v1
 

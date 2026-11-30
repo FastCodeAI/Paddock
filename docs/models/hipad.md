@@ -128,7 +128,10 @@ Not in this pull request.
 
 ### NAVSIM v2
 
-Not in this pull request.
+All 12,146 navtest scenarios (`navsim/hipad/20261127T154553-b8768d`), `valid: true`: **EPDMS 0.359**.
+Between VAD (0.452) and METEOR (0.303). Comfort (extended 0.107, history 0.560) and ego progress (0.425)
+are its weakest terms. Its plan is continued from 3 s to the 4 s scored (`HIPAD_HORIZON_S = 4.0`, ranked
+with a note), and its target point comes from the command.
 
 ### navhard
 
