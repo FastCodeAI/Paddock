@@ -286,7 +286,7 @@ hugsim = { run = "hugsim/vad/fullplan-caffenorm-f7d8f9d4b9736ddd-9d698c", note =
 # --
 # hugsim: added by its own results PR
 # --
-# neuroncap: added by its own results PR
+neuroncap = { run = "neuroncap/hipad/20261128T150508-58b370" }
 # --
 # alpasim: added by its own results PR
 # --

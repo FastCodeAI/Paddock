@@ -104,7 +104,10 @@ Not in this pull request.
 
 ### neuroNCAP
 
-Not in this pull request.
+The full official set, 20 scenario-scene pairs x 10 seeded runs (`neuroncap/hipad/20261128T150508-58b370`),
+`valid: true`: **NCAP score 1.18** of 5, collisions in 91% of runs; between VisionPilot (1.49) and VAD (0.82).
+Stationary 1.19, frontal 0.76, side 1.59. Six surround cameras; stepped every 0.5 s, with the 0.1 s calls in
+between answered from the held plan. The target point comes from the command.
 
 ### AlpaSim
 
