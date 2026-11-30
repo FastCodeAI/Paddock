@@ -112,13 +112,14 @@ up to 1.09 m.
 
 ## Switches
 
-Both are in `model.yaml`, so each run records them and the run id moves with
-them.
+All three are in `model.yaml`, so each run records them and the run id moves
+with them.
 
 | Key | Default | Meaning |
 |---|---|---|
 | `ACTWORLD_RERANK` | `on` | `on`: upstream's full pick, above. `off`: the base proposal with the highest base score (momentum-recalibrated when momentum is fed) — released Drive-JEPA's pick — bypassing the reranked score, the refinement and every selector. |
 | `DRIVEJEPA_MOMENTUM` | `on` | drivejepa's switch and bookkeeping (`drivejepa/momentum.py`), unchanged. |
+| `ACTWORLD_CRITIC_VARIANT` | `f2_base_residual` | The critic upstream builds: the release's `f2_base_residual`, or `legacy` (a gated fusion). The same checkpoint and stage (`actor`) either way, and the checkpoint fields supplied at load follow it. A diagnostic only: **`legacy` crashes with the released selectors.** The checkpoint loads, but the gain selector reads the F2 critic's residual logits, and upstream's forward fails on the first sample with `KeyError: "gain selector missing predictions: ['actworld_residual_logits']"`. Anything else is refused at start. |
 
 ## What paddock changes, and why
 
