@@ -822,7 +822,13 @@ AlpaSim's route as its two target points, and its 2.5 s plan is padded with its 
 the 3 s the bridge drives (mark P). `scene_score` 0.5966, +0.1090 against the floor: 0.8004 on the
 first ten scenes and 0.4947 on the twenty extra. Off-road is where it loses: 9 of 30 scenes (8 of
 them on the twenty extra), against 2 at-fault collisions. The run was resumed: 29 scenes came from
-earlier attempts and are recorded in `run.json`. See `docs/models/simlingo.md#alpasim`.
+earlier attempts and are recorded in `run.json`. `run.json` names paddock at `879b3ed`, the last
+attempt's commit; the other 29 scenes ran at earlier commits that lack the route fix (`4fec242`),
+which drops the empty (NaN) points AlpaSim pads a route's end with. Every scene ran on simulator
+image `alpasim-base:0.134.0` (`ab16bc78`), not the `1e0d5fea` of the one-camera rows or the
+`6dad7728` of Qwen-Drive's and Alpamayo 1.5's. Its scenes' `eval-config.yaml` has md5 `9a5ada9f…`,
+not the `68cf4aaa…` below; the two files have not been compared line by line. See
+`docs/models/simlingo.md#alpasim`.
 
 ### AlpaSim (nuRec)
 
