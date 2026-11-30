@@ -916,5 +916,5 @@ was first run on, for reference only.
 `HIPAD_HORIZON_S = 4.0`, which its model.yaml lists as ranked with a note). Trained only in CARLA, it sees
 real footage here: the six cameras, and a target point from the command, NAVSIM sending no route
 ([docs/models/hipad.md](../models/hipad.md#navsim-v2)). EPDMS 0.359, between VAD (0.452) and METEOR (0.303).
-Comfort is its weakest term (extended comfort 0.107, history comfort 0.560), then ego progress (0.425) and
-time to collision (0.660).
+Its comfort is what sets it apart: extended comfort 0.107 and history comfort 0.560, against VAD's 0.458 and
+0.885. Its lowest terms are extended comfort, then ego progress (0.425), then history comfort.
