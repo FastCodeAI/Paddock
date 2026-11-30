@@ -156,5 +156,6 @@ Not in this pull request.
   the route planner's choice of target point, the stand-in target points, the axes, the image pipeline's
   numbers, and the policy contract on a stub model.
 - **Each benchmark:** `paddock run --dry-run` (the pre-run checks) passes for every benchmark in
-  `model.yaml` except NAVSIM v2, whose metric cache this site's account cannot read, and nuPlan, whose
-  `mini` split is not on this site. nuScenes and KITScenes were driven end to end on 5 samples each.
+  `model.yaml` except NAVSIM v2, whose metric cache this site's account could not read at the time (read
+  access came later, and the full NAVSIM v2 run above was made), and nuPlan, whose `mini` split is not on
+  this site. nuScenes and KITScenes were driven end to end on 5 samples each.
