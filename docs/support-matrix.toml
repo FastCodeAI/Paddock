@@ -288,7 +288,7 @@ hugsim = { run = "hugsim/vad/fullplan-caffenorm-f7d8f9d4b9736ddd-9d698c", note =
 # --
 # neuroncap: added by its own results PR
 # --
-# alpasim: added by its own results PR
+alpasim = { run = "alpasim/hipad/20261129T112414-6dce72" }  # six cameras, re-rendered as nuScenes' rig
 # --
 # nuscenes: added by its own results PR
 # --

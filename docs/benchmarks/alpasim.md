@@ -231,6 +231,8 @@ the route, ±2 m sideways; `bev_planners.route_command`), logged with each plan
 in the per-replan log. Same warm-up, control step and 30 pinned scenes as
 Drive-JEPA's (rows below). What the models then read is in
 [docs/models/uniad.md](../models/uniad.md#benchmarks).
+HiP-AD's profile is VAD's flag for flag (`adapters/models/hipad/alpasim.yaml`); it
+takes its target point from the route rather than a command.
 
 ## Configuration
 
@@ -752,7 +754,7 @@ VisionPilot's run did not pass, are in the AlpaSim section below and in
 ¶¶ Camera count is recorded, not used to separate rows: Alpamayo ran 4 cameras
 at 20 Hz through paddock's bridge (`4cam-20Hz`), METEOR 6 (⬡), AutoE2E 6 through
 paddock's bridge (⬢), Qwen-Drive 3 through paddock's bridge, Alpamayo 2 Edge 6
-through paddock's bridge on their recorded lenses, UniAD and VAD 6 through
+through paddock's bridge on their recorded lenses, UniAD, VAD and HiP-AD 6 through
 paddock's bridge at 2 Hz (⬣), the other rows 1 camera at 20 Hz. Neither
 the number of cameras nor the bridge keeps a row out of the ranking; every row
 on the 30 scenes is ranked against the others and read against the one
@@ -802,6 +804,12 @@ rule the nuScenes training labels were made with. Ranked with the other 30-scene
 rows. See [docs/models/uniad.md](../models/uniad.md) and
 [docs/models/vad.md](../models/vad.md).
 
+HiP-AD's AlpaSim cell (`results/alpasim/hipad/20261129T112414-6dce72`, valid) is
+driven the same way, by VAD's profile flag for flag: the same 30 scenes, the same
+nuScenes rig every 0.5 s, asked every 0.5 s (its 2 Hz). It takes no command: its
+target point comes from the route AlpaSim sends. It was trained only in CARLA, so
+these scenes are zero-shot. See [docs/models/hipad.md](../models/hipad.md).
+
 Qwen-Drive's AlpaSim cell is the same 30 scenes, referee scorer and 20 Hz
 control step, driven through **paddock's bridge** with three f-theta cameras and
 a model call every **0.5 s**, its declared `planning_hz` 2.0. Ranked with the
@@ -840,6 +848,7 @@ support matrix quotes — the same drivers under the same referee score:
 | METEOR ⬡ | `6cam-20Hz` | 0.4232 | −0.0644 | 0.4301 | 0.469 | 1 / 30 | 10 / 30 | 5 / 30 |
 | Drive-JEPA | `1cam-20Hz` | 0.4209 | −0.0667 | 0.5091 | 0.465 | 7 / 30 | 12 / 30 | 5 / 30 |
 | VAD ⬣ | `6cam-2Hz` | 0.3455 | −0.1420 | 0.3975 | 0.331 | 5 / 30 | 15 / 30 | 7 / 30 |
+| HiP-AD ⬣ | `6cam-2Hz` | 0.3282 | −0.1594 | 0.4774 | 0.321 | 9 / 30 | 11 / 30 | 6 / 30 |
 | UniAD ⬣ | `6cam-2Hz` | 0.2841 | −0.2035 | 0.4151 | 0.337 | 3 / 30 | 8 / 30 | 13 / 30 |
 | AutoE2E ⬢ | `6cam-20Hz` | 0.1694 | −0.3182 | 0.2867 | 0.121 | 9 / 30 | 10 / 30 | 7 / 30 |
 
