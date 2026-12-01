@@ -36,7 +36,7 @@ Per-benchmark tables and notes: [nuScenes](docs/benchmarks/nuscenes.md#support-m
 [neuroNCAP](docs/benchmarks/neuroncap.md#support-matrix-results) ·
 [AlpaSim](docs/benchmarks/alpasim.md#support-matrix-results) ·
 [HUGSIM](docs/benchmarks/hugsim.md#support-matrix-results).
-[nuPlan](docs/benchmarks/nuplan.md) has no column yet: all eight models are ranked on its 351 anchors, and the column waits on a check of whether Qwen-Drive was trained on those logs.
+[nuPlan](docs/benchmarks/nuplan.md) has no column yet: all eleven models are ranked on its 351 anchors, and the column waits on a check of whether Qwen-Drive was trained on those logs.
 
 <details>
 <summary>Why each cell is marked, and what to check before comparing</summary>
@@ -69,7 +69,10 @@ it differs.
   once the car has stood 3 s with no lead.
 - **S — stale; a re-run will change it.** A VisionPilot figure marked S
   predates the `CURV_SCALE` fix; the others were re-run since, and AlpaSim's
-  driver never had the bug.
+  driver never had the bug. VAD's row was run again on 20–23 Nov 2026 with
+  the image normalisation its released weights were trained with; the earlier
+  runs, made with the config's, are superseded
+  ([vad.md](docs/models/vad.md#the-normalisation-and-every-vad-result-before-20-nov-2026)).
 - **V — stored `valid: false`, so not ranked.** No cell carries it now. UniAD's and VAD's
   NAVSIM cells hold their 3 s plan to NAVSIM's 4 s by a site setting (`UNIAD_HORIZON_S`,
   `VAD_HORIZON_S`), which their `model.yaml` lists as ranked with a note, as METEOR's is.
@@ -144,11 +147,12 @@ Before comparing numbers:
   start at rest, so there it holds a fixed 3 m/s target. On neuroNCAP every scenario is staged
   so that holding speed collides: 194 of its 200 runs do, and it scores 0.60.
 - **The AlpaSim rows come from AlpaSim's native drivers**, not paddock's bridge,
-  and were imported into `results/`; Alpamayo's, AutoE2E's, Qwen-Drive's, UniAD's and
-  VAD's are the exceptions, run through paddock's bridge (UniAD's and VAD's six cameras
-  re-rendered as nuScenes' rig). The 30-scene rows are ranked together; models
-  are given different numbers of cameras (OpenPilot, VisionPilot, Drive-JEPA
-  and the floor 1, Qwen-Drive 3, Alpamayo 4, METEOR, AutoE2E, UniAD and VAD 6).
+  and were imported into `results/`; Alpamayo's, AutoE2E's, Qwen-Drive's, UniAD's,
+  VAD's and HiP-AD's are the exceptions, run through paddock's bridge (UniAD's, VAD's
+  and HiP-AD's six cameras re-rendered as nuScenes' rig). The 30-scene rows are ranked
+  together; models are given different numbers of cameras (OpenPilot, VisionPilot,
+  Drive-JEPA and the floor 1, Qwen-Drive 3, Alpamayo 4, METEOR, AutoE2E, UniAD, VAD
+  and HiP-AD 6).
 
 </details>
 
@@ -254,6 +258,7 @@ benchmark is one new directory under `adapters/`. What crosses the wire:
 | [SimLingo](docs/models/simlingo.md) | University of Tuebingen's InternVL2-1B vision-language-action model, trained in CARLA on one wide front camera | [RenzKa/simlingo](https://github.com/RenzKa/simlingo) · Apache-2.0 | [SimLingo](https://arxiv.org/abs/2503.09594) |
 | [UniAD](docs/models/uniad.md) | OpenDriveLab's planning-oriented stack: tracking, mapping, motion, occupancy and planning on one BEV grid (nuScenes checkpoint) | [OpenDriveLab/UniAD](https://github.com/OpenDriveLab/UniAD) · Apache-2.0 | [UniAD](https://arxiv.org/abs/2212.10156) |
 | [VAD](docs/models/vad.md) | HUST's vectorised planner: agent and map queries on one BEV grid (nuScenes checkpoint) | [hustvl/VAD](https://github.com/hustvl/VAD) · Apache-2.0 | [VAD](https://arxiv.org/abs/2303.12077) |
+| [HiP-AD](docs/models/hipad.md) | Nullmax's Sparse4D-style planner: one decoder, planning deformable attention (Bench2Drive checkpoint) | [nullmax-vision/HiP-AD](https://github.com/nullmax-vision/HiP-AD) · Apache-2.0 | [HiP-AD](https://arxiv.org/abs/2503.08612) |
 | [VisionPilot](docs/models/visionpilot.md) | Autoware's lane and speed networks; Paddock builds the trajectory around them | [autowarefoundation/vision_pilot](https://github.com/autowarefoundation/vision_pilot) · Apache-2.0 | |
 | [WA-JEPA](docs/models/wajepa.md) | AFARI Research's V-JEPA world-action model | [AFARI-Research/WA-JEPA](https://github.com/AFARI-Research/WA-JEPA) · Apache-2.0 | [WA-JEPA](https://arxiv.org/abs/2608.20974) |
 | [Constant velocity](docs/models/constant_velocity.md) | A floor, not a model: it holds its speed in a straight line | in this repo | |
