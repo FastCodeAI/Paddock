@@ -1,0 +1,259 @@
+{
+  "run_id": "20261129T112414-6dce72",
+  "primary_metric": "scene_score",
+  "n": 30,
+  "metrics": {
+    "scene_score": {
+      "n": 30,
+      "n_missing": 0,
+      "mean": 0.328163,
+      "median": 0.1166,
+      "p90": 1.0,
+      "max": 1.0,
+      "std": 0.391122
+    },
+    "progress": {
+      "n": 30,
+      "n_missing": 0,
+      "mean": 0.477421,
+      "median": 0.377969,
+      "p90": 0.999814,
+      "max": 1.0,
+      "std": 0.299851
+    },
+    "collision_rate": {
+      "n": 30,
+      "n_missing": 0,
+      "mean": 0.366667,
+      "median": 0.0,
+      "p90": 1.0,
+      "max": 1.0,
+      "std": 0.481894
+    },
+    "collision_at_fault": {
+      "n": 30,
+      "n_missing": 0,
+      "mean": 0.3,
+      "median": 0.0,
+      "p90": 1.0,
+      "max": 1.0,
+      "std": 0.458258
+    },
+    "offroad": {
+      "n": 30,
+      "n_missing": 0,
+      "mean": 0.2,
+      "median": 0.0,
+      "p90": 1.0,
+      "max": 1.0,
+      "std": 0.4
+    },
+    "duration_frac_20s": {
+      "n": 30,
+      "n_missing": 0,
+      "mean": 0.321167,
+      "median": 0.23625,
+      "p90": 0.7735,
+      "max": 0.84,
+      "std": 0.258005
+    },
+    "dist_to_gt_trajectory": {
+      "n": 30,
+      "n_missing": 0,
+      "mean": 2.59907,
+      "median": 2.893396,
+      "p90": 4.200223,
+      "max": 4.477208,
+      "std": 1.520092
+    },
+    "open_loop_collision": {
+      "n": 30,
+      "n_missing": 0,
+      "mean": 0.319338,
+      "median": 0.182018,
+      "p90": 1.0,
+      "max": 1.0,
+      "std": 0.357194
+    },
+    "duration_s": {
+      "n": 30,
+      "n_missing": 0,
+      "mean": 279.933333,
+      "median": 269.6,
+      "p90": 359.3,
+      "max": 455.6,
+      "std": 56.391969
+    }
+  },
+  "by_split": {
+    "ext20": {
+      "n": 20,
+      "scene_score": {
+        "n": 20,
+        "n_missing": 0,
+        "mean": 0.336701,
+        "median": 0.128819,
+        "p90": 1.0,
+        "max": 1.0,
+        "std": 0.393923
+      },
+      "progress": {
+        "n": 20,
+        "n_missing": 0,
+        "mean": 0.478544,
+        "median": 0.362906,
+        "p90": 0.999745,
+        "max": 1.0,
+        "std": 0.311259
+      },
+      "collision_rate": {
+        "n": 20,
+        "n_missing": 0,
+        "mean": 0.3,
+        "median": 0.0,
+        "p90": 1.0,
+        "max": 1.0,
+        "std": 0.458258
+      },
+      "collision_at_fault": {
+        "n": 20,
+        "n_missing": 0,
+        "mean": 0.25,
+        "median": 0.0,
+        "p90": 1.0,
+        "max": 1.0,
+        "std": 0.433013
+      },
+      "offroad": {
+        "n": 20,
+        "n_missing": 0,
+        "mean": 0.25,
+        "median": 0.0,
+        "p90": 1.0,
+        "max": 1.0,
+        "std": 0.433013
+      },
+      "duration_frac_20s": {
+        "n": 20,
+        "n_missing": 0,
+        "mean": 0.34025,
+        "median": 0.26875,
+        "p90": 0.77925,
+        "max": 0.84,
+        "std": 0.274929
+      },
+      "dist_to_gt_trajectory": {
+        "n": 20,
+        "n_missing": 0,
+        "mean": 2.515026,
+        "median": 2.775661,
+        "p90": 4.157154,
+        "max": 4.357161,
+        "std": 1.554421
+      },
+      "open_loop_collision": {
+        "n": 20,
+        "n_missing": 0,
+        "mean": 0.339212,
+        "median": 0.182018,
+        "p90": 1.0,
+        "max": 1.0,
+        "std": 0.390466
+      },
+      "duration_s": {
+        "n": 20,
+        "n_missing": 0,
+        "mean": 298.715,
+        "median": 281.15,
+        "p90": 363.63,
+        "max": 455.6,
+        "std": 58.911877
+      }
+    },
+    "pilot10": {
+      "n": 10,
+      "scene_score": {
+        "n": 10,
+        "n_missing": 0,
+        "mean": 0.311087,
+        "median": 0.1166,
+        "p90": 1.0,
+        "max": 1.0,
+        "std": 0.384891
+      },
+      "progress": {
+        "n": 10,
+        "n_missing": 0,
+        "mean": 0.475175,
+        "median": 0.391138,
+        "p90": 0.999814,
+        "max": 1.0,
+        "std": 0.275608
+      },
+      "collision_rate": {
+        "n": 10,
+        "n_missing": 0,
+        "mean": 0.5,
+        "median": 0.5,
+        "p90": 1.0,
+        "max": 1.0,
+        "std": 0.5
+      },
+      "collision_at_fault": {
+        "n": 10,
+        "n_missing": 0,
+        "mean": 0.4,
+        "median": 0.0,
+        "p90": 1.0,
+        "max": 1.0,
+        "std": 0.489898
+      },
+      "offroad": {
+        "n": 10,
+        "n_missing": 0,
+        "mean": 0.1,
+        "median": 0.0,
+        "p90": 0.1,
+        "max": 1.0,
+        "std": 0.3
+      },
+      "duration_frac_20s": {
+        "n": 10,
+        "n_missing": 0,
+        "mean": 0.283,
+        "median": 0.2075,
+        "p90": 0.53725,
+        "max": 0.7825,
+        "std": 0.215273
+      },
+      "dist_to_gt_trajectory": {
+        "n": 10,
+        "n_missing": 0,
+        "mean": 2.767158,
+        "median": 3.021159,
+        "p90": 4.325391,
+        "max": 4.477208,
+        "std": 1.434297
+      },
+      "open_loop_collision": {
+        "n": 10,
+        "n_missing": 0,
+        "mean": 0.279589,
+        "median": 0.181818,
+        "p90": 0.552908,
+        "max": 0.84,
+        "std": 0.27471
+      },
+      "duration_s": {
+        "n": 10,
+        "n_missing": 0,
+        "mean": 242.37,
+        "median": 241.4,
+        "p90": 275.38,
+        "max": 277.0,
+        "std": 21.964474
+      }
+    }
+  },
+  "by_group": {}
+}

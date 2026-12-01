@@ -81,23 +81,62 @@ is asked on every 20 Hz tick, so Bench2Drive runs at about 0.02x real time.
 
 ### KITScenes
 
-Not in this pull request.
+All 223 keyframes (`kitscenes/simlingo/20261118T192528-539c66`), `valid: true`: **ADE 4.233 m**,
+FDE at 3 s 7.254 m; 3.712 m of error along the path and 1.290 m across it. Last of the twelve
+models, behind the constant-velocity floor (1.381). The camera is CAM_FRONT placed in SimLingo's
+110 deg frame; the route is the default `command_source = "straight"`, so every keyframe is told
+"Command: follow the road.". Most of the error is speed: SimLingo has only seen CARLA, and its
+2.5 s plan is padded to the 3 s scored.
 
 ### nuScenes
 
-Not in this pull request.
+All 5,119 val keyframes (`nuscenes/simlingo/20261119T044710-ba2294`), `valid: true`: **cumulative L2
+2.659 m** (the matrix's column), point L2 1.828 / 4.958 / 6.627 m at 1 / 2 / 3 s, point collision
+rate 4.62 %. Last of the twelve models, behind the constant-velocity floor (0.641). The camera is
+CAM_FRONT placed in SimLingo's 110 deg frame; each keyframe's command (left, right or straight)
+reaches it as its command sentence. The error grows with the horizon, so it is mostly speed:
+SimLingo has only seen CARLA, and its 2.5 s plan is padded to the 3 s scored.
 
 ### comma2k19
 
-Not in this pull request.
+All 10,165 keyframes (`comma2k19/simlingo/20261119T140738-46b00e`), `valid: true`: **ADE@3s 19.320 m**
+(median 21.478), eleventh of twelve, ahead of METEOR only. Its plans are far too short for highway
+speed: 29.2 m on average against 65.9 m driven, so nearly all the error is along the path
+(across it, 1.310 m). The road camera is placed in SimLingo's 110 deg frame; its 2.5 s plan is
+padded to the 3 s scored.
 
 ### navhard
 
-Not in this pull request.
+All 450 stage-one frames (`navhard/simlingo/20261118T193738-0d9b9a`), `valid: true`, the same frames as the
+other eleven rows: **EPDMS 0.128** (stage one 0.406, stage two 0.300), seventh of twelve, above the
+constant-velocity floor (0.115). Its plan is padded from 2.5 s to the 4 s scored
+(`SIMLINGO_HORIZON_S = 4.0`); collisions and traffic lights are good (no at-fault collision 0.929
+in stage one, traffic lights 0.998), comfort is not (two-frame extended comfort 0.027, the lowest of the
+twelve, and history comfort 0.249), which is what a plan that stops at 2.5 s scores as.
 
 ### NAVSIM v1
 
-Not in this pull request.
+All 12,146 navtest scenes (`navsim_v1/simlingo/20261119T164227-0ba221`), `valid: true`: **PDMS 0.558**,
+sixth of twelve, well above the constant-velocity floor (0.207). Its own run, not a replay of NAVSIM
+v2 plans as other rows are: it has no NAVSIM v2 run. Its plan is padded from 2.5 s to the 4 s scored
+(`SIMLINGO_HORIZON_S = 4.0`). Collisions and drivable area hold up (0.899, 0.833); comfort (0.439)
+and ego progress (0.507) are its weakest terms, as a plan that stops at 2.5 s scores.
+
+### HUGSIM
+
+All 420 scenarios (`hugsim/simlingo/20261124T041719-645041`), `valid: true`: **HD-Score 0.120**
+(PDMS 0.209, route completion 36.1%), ninth of twelve, ahead of VAD, openpilot and AutoE2E. It
+drives further than METEOR or VisionPilot but hits a vehicle in 59.8% of episodes, the most of any
+model, and its comfort (0.127) is second lowest. Asked every 4 Hz step; its 2.5 s plan is padded to
+the 3 s sent. One scenario needed a simulator fix (`patches/HUGSIM/0004`); see
+[hugsim.md](../benchmarks/hugsim.md).
+
+### NAVSIM v2
+
+All 12,146 navtest scenarios (`navsim/simlingo/20261127T151159-59cab1`), `valid: true`: **EPDMS 0.471**, between
+UniAD (0.478) and VAD (0.428). Its 2.5 s plan is padded with its last position to the 4 s scored
+(`SIMLINGO_HORIZON_S = 4.0`, ranked with a note). Comfort is its weakest term (history comfort 0.346, extended
+comfort 0.041), then ego progress (0.504).
 
 ### neuroNCAP
 
