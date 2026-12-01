@@ -146,6 +146,7 @@
 | uniad | 20261109T082536-b881a6 | 223 | 2.073 | 1.122 | 2.253 | 3.845 | - | - | - |
 | drivejepa [5] | 20261111T054224-9f8371 | 223 | 2.188 | 1.242 | 2.453 | 3.867 | - | - | - |
 | meteor | 20260914T185351-5e5223 | 223 | 4.784 | 2.334 | 5.542 | 9.011 | - | - | - |
+| hipad | 20261125T174440-e12ba8 | 223 | 5.345 | 2.292 | 6.154 | 10.314 | - | - | - |
 
 - [1] openpilot: desire input mode set to turn; the default, off, sends none
 - [2] openpilot: camera height taken as 1.22x openpilot's to fit this dataset's rig
@@ -278,6 +279,7 @@
 | drivejepa [1] | 20261111T061849-382fec | 5119 | 1.995 | 0.819 | 0.613 | 0.008 | 0.010 | 1.806 | 1.077 |
 | openpilot | 20260929T174538-b479ee | 5119 | 4.029 | 1.897 | 1.403 | 0.012 | 0.011 | 4.018 | 2.442 |
 | openpilot [2] [3] [4] | 20260908T110028-b71f4f | 5119 | 4.057 | 1.925 | 1.424 | 0.013 | 0.011 | 4.054 | 2.470 |
+| hipad | 20261125T174612-255a76 | 5119 | 5.376 | 2.219 | 1.585 | 0.015 | 0.011 | 5.426 | 3.093 |
 
 - [1] drivejepa: streamed (per_scene): samples fed in order to one node that keeps its state, not one at a time
 - [2] openpilot: driving model run as a site-compiled CUDA build of the same graph, not on the CPU
