@@ -69,6 +69,11 @@ ASSIGNED: dict[str, str] = {
     # truth under any colour blindness (alpamayo15, ground truth's blue), 3.9:1 on a white chart
     # surface and 4.3:1 on a dark one.
     "hipad": "#bb44ff",
+    # The hash gave simlingo #8c564b, wajepa's brown. A blue-violet, picked by the same
+    # measure from a grid of candidates: 12.6 from its nearest model or ground truth
+    # under any colour blindness (alpamayo2edge, the floor), 9.6:1 on a white chart
+    # surface and 2.0:1 on a dark one.
+    "simlingo": "#4411cc",
 }
 
 #: Drawn from for models with no assigned colour.
