@@ -18,6 +18,7 @@
 | meteor | meteor_011_published_30scenes | 30 | 0.423 | 0.430 | 0.333 | 0.033 | 0.167 | 0.469 | 1.694 |
 | drivejepa | drivejepa_014_20hz_30scenes | 30 | 0.421 | 0.509 | 0.400 | 0.233 | 0.167 | 0.465 | 2.056 |
 | vad | 20261121T020047-8124e8 | 30 | 0.346 | 0.397 | 0.500 | 0.167 | 0.233 | 0.331 | 1.404 |
+| hipad | 20261129T112414-6dce72 | 30 | 0.328 | 0.477 | 0.367 | 0.300 | 0.200 | 0.321 | 2.599 |
 | uniad | 20261110T120651-8ea842 | 30 | 0.284 | 0.415 | 0.267 | 0.100 | 0.433 | 0.337 | 2.351 |
 | autoe2e | 20261022T045847-86b955 | 30 | 0.169 | 0.287 | 0.333 | 0.300 | 0.233 | 0.121 | 2.855 |
 
@@ -98,6 +99,7 @@
 | vad | 20261121T043612-597a2d | 10165 | 13.850 | 7.815 | 15.808 | 23.932 | 3.000 | 5.852 | 9.826 |
 | uniad | 20261112T213250-a862cc | 10165 | 14.917 | 8.369 | 16.995 | 25.928 | 3.000 | 6.242 | 10.538 |
 | drivejepa [2] | 20261111T074533-0f26ee | 10165 | 18.740 | 10.322 | 21.631 | 32.869 | 4.000 | 7.469 | 13.070 |
+| hipad | 20261125T174735-904013 | 10165 | 26.725 | 13.929 | 30.531 | 47.939 | 3.000 | 10.276 | 18.246 |
 | meteor | 20261106T064120-226c00 | 10165 | 30.167 | 16.702 | 35.804 | 51.507 | 3.000 | 11.841 | 21.621 |
 
 - [1] alpamayo2edge: slots with no source camera fed black frames; the front and telephoto real
@@ -116,6 +118,7 @@
 | vad | fullplan-caffenorm-f7d8f9d4b9736ddd-9d698c | 420 | 0.175 | 0.333 | 33.380 | 0.442 | 0.896 | 0.355 | 0.966 |
 | visionpilot | fullplan-f7d8f9d4b9736ddd-92c0b7 | 420 | 0.163 | 0.352 | 34.545 | 0.676 | 0.943 | 0.489 | 0.078 |
 | meteor | fullplan-f7d8f9d4b9736ddd-241d7f | 420 | 0.162 | 0.307 | 32.460 | 0.483 | 0.814 | 0.357 | 0.532 |
+| hipad | 20261126T184259-a386b3 | 420 | 0.145 | 0.220 | 33.959 | 0.352 | 0.856 | 0.266 | 0.373 |
 | openpilot | fullplan-f7d8f9d4b9736ddd-cac3b5 | 420 | 0.061 | 0.735 | 6.996 | 0.841 | 0.883 | 0.826 | 1.000 |
 | autoe2e | fullplan-f7d8f9d4b9736ddd-4d9640 | 420 | 0.043 | 0.275 | 13.653 | 0.448 | 0.489 | 0.370 | 0.649 |
 
@@ -145,6 +148,7 @@
 | uniad | 20261109T082536-b881a6 | 223 | 2.073 | 1.122 | 2.253 | 3.845 | - | - | - |
 | drivejepa [5] | 20261111T054224-9f8371 | 223 | 2.188 | 1.242 | 2.453 | 3.867 | - | - | - |
 | meteor | 20260914T185351-5e5223 | 223 | 4.784 | 2.334 | 5.542 | 9.011 | - | - | - |
+| hipad | 20261125T174440-e12ba8 | 223 | 5.345 | 2.292 | 6.154 | 10.314 | - | - | - |
 
 - [1] openpilot: desire input mode set to turn; the default, off, sends none
 - [2] openpilot: camera height taken as 1.22x openpilot's to fit this dataset's rig
@@ -167,6 +171,7 @@
 | vad [6] | 20261120T184739-5e470a | 450 | 0.101 | 0.320 | 0.863 | 0.484 | 0.831 | 0.996 | 0.858 |
 | meteor [7] | 20261110T181854-9b4014 | 450 | 0.088 | 0.315 | 0.868 | 0.507 | 0.752 | 0.996 | 0.802 |
 | autoe2e | 20261110T192825-24d0b3 | 450 | 0.082 | 0.330 | 0.858 | 0.520 | 0.649 | 0.993 | 0.829 |
+| hipad [8] | 20261125T184400-1fa7d2 | 450 | 0.078 | 0.318 | 0.792 | 0.593 | 0.724 | 0.996 | 0.870 |
 
 - [1] drivejepa: streamed (per_log): samples fed in order to one node that keeps its state, not one at a time
 - [2] openpilot: driving model run as a site-compiled CUDA build of the same graph, not on the CPU
@@ -175,6 +180,7 @@
 - [5] uniad: plan continued to 4.0 s by paddock; the model itself plans 3 s
 - [6] vad: plan continued to 4.0 s by paddock; the model itself plans 3 s
 - [7] meteor: plan continued to 4.0 s by paddock; the model itself plans 3 s
+- [8] hipad: plan continued to 4.0 s by paddock; the model itself plans 3 s
 
 ## navsim
 
@@ -212,11 +218,13 @@
 | uniad | 20261112T130241-e02e88 | 12146 | 0.532 | 0.826 | 0.729 | 0.525 | 0.692 | 0.963 | 0.914 |
 | vad | 20261120T183501-625133 | 12146 | 0.494 | 0.805 | 0.741 | 0.505 | 0.663 | 0.938 | 0.893 |
 | visionpilot | 20261111T194001-cc5073 | 12146 | 0.472 | 0.756 | 0.802 | 0.442 | 0.605 | 0.997 | 0.902 |
-| meteor [2] | 20260915T005223-071c0b | 12146 | 0.366 | 0.693 | 0.687 | 0.340 | 0.582 | 0.997 | 0.800 |
+| hipad [2] | 20261126T140948-20ddbe | 12146 | 0.415 | 0.706 | 0.721 | 0.437 | 0.580 | 0.690 | 0.797 |
+| meteor [3] | 20260915T005223-071c0b | 12146 | 0.366 | 0.693 | 0.687 | 0.340 | 0.582 | 0.997 | 0.800 |
 | constant_velocity | 20260911T034553-8f28ac | 12146 | 0.207 | 0.680 | 0.578 | 0.194 | 0.500 | 1.000 | 0.799 |
 
 - [1] drivejepa: streamed (per_log): samples fed in order to one node that keeps its state, not one at a time
-- [2] meteor: plan continued to 4.0 s by paddock; the model itself plans 3 s
+- [2] hipad: plan continued to 4.0 s by paddock; the model itself plans 3 s
+- [3] meteor: plan continued to 4.0 s by paddock; the model itself plans 3 s
 
 ## neuroncap
 
@@ -278,6 +286,7 @@
 | drivejepa [1] | 20261111T061849-382fec | 5119 | 1.995 | 0.819 | 0.613 | 0.008 | 0.010 | 1.806 | 1.077 |
 | openpilot | 20260929T174538-b479ee | 5119 | 4.029 | 1.897 | 1.403 | 0.012 | 0.011 | 4.018 | 2.442 |
 | openpilot [2] [3] [4] | 20260908T110028-b71f4f | 5119 | 4.057 | 1.925 | 1.424 | 0.013 | 0.011 | 4.054 | 2.470 |
+| hipad | 20261125T174612-255a76 | 5119 | 5.376 | 2.219 | 1.585 | 0.015 | 0.011 | 5.426 | 3.093 |
 
 - [1] drivejepa: streamed (per_scene): samples fed in order to one node that keeps its state, not one at a time
 - [2] openpilot: driving model run as a site-compiled CUDA build of the same graph, not on the CPU
