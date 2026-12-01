@@ -145,6 +145,15 @@ The full official set, 20 scenario-scene pairs x 10 seeded runs (`neuroncap/siml
 (1.49). Stationary 2.72, frontal 1.18, side 1.00. CAM_FRONT is placed in SimLingo's 110 deg frame; its 2.5 s
 plan is padded to the 3 s sent, on every 0.1 s step.
 
+### AlpaSim
+
+The 30 scenes every ranked row uses (`alpasim/simlingo/20261125T092602-ca014b`), `valid: true`:
+**`scene_score` 0.597**, +0.109 against the constant-velocity floor (0.488); between VisionPilot
+(0.629) and Qwen-Drive (0.535). 0.800 on the first ten scenes, 0.495 on the twenty extra. 14 of 30
+scenes score 1.0; 9 go off-road and 2 end in an at-fault collision, each scored 0. Its camera is
+re-rendered as its CARLA agent's 110 deg pinhole, it is asked every 0.1 s with AlpaSim's route as
+its two target points, and its 2.5 s plan is padded to the 3 s the bridge drives.
+
 ### Bench2Drive
 
 Not in this pull request.

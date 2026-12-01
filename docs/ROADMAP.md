@@ -42,7 +42,9 @@ Report bugs and ask for models or benchmarks in GitHub issues.
   adapter.
 - **AlpaSim rows driven through paddock's bridge ran on a newer simulator image.**
   Qwen-Drive and Alpamayo 1.5 ran on image `6dad7728`, while the one-camera rows
-  they are ranked with ran on `1e0d5fea`. Nobody has shown the two images drive
+  they are ranked with ran on `1e0d5fea`, and SimLingo on `ab16bc78`
+  (`alpasim-base:0.134.0`), with an `eval-config.yaml` whose md5 is `9a5ada9f…` where
+  the page names `68cf4aaa…` for every row. Nobody has shown the two images drive
   identically, and no committed fixture yet compares the bridge's inputs with each
   model's native AlpaSim driver.
 - **Adding a model can mean editing `src/paddock/viz/palette.py`.** A model with no
