@@ -91,6 +91,11 @@ def test_uniad_and_vad_are_driven_alike() -> None:
     assert harness.profile_for("uniad") == harness.profile_for("vad")
 
 
+def test_hipad_is_driven_as_vad() -> None:
+    # docs/benchmarks/alpasim.md says HiP-AD's profile is VAD's flag for flag.
+    assert harness.profile_for("hipad") == harness.profile_for("vad")
+
+
 @pytest.mark.parametrize("model", MODELS)
 def test_the_six_renamed_cameras_are_the_six_the_model_reads(model: str) -> None:
     args = _args(model)
