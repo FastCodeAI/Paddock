@@ -156,7 +156,10 @@ ranked with a note), and its target point comes from the command.
 
 ### NAVSIM v2
 
-Not in this pull request.
+All 12,146 navtest scenarios (`navsim/hipad/20261127T154553-b8768d`), `valid: true`: **EPDMS 0.359**.
+Between VAD (0.452) and METEOR (0.303). Comfort (extended 0.107, history 0.560) and ego progress (0.425)
+are its weakest terms. Its plan is continued from 3 s to the 4 s scored (`HIPAD_HORIZON_S = 4.0`, ranked
+with a note), and its target point comes from the command.
 
 ### navhard
 
@@ -184,5 +187,6 @@ Not in this pull request.
   the route planner's choice of target point, the stand-in target points, the axes, the image pipeline's
   numbers, and the policy contract on a stub model.
 - **Each benchmark:** `paddock run --dry-run` (the pre-run checks) passes for every benchmark in
-  `model.yaml` except NAVSIM v2, whose metric cache this site's account cannot read, and nuPlan, whose
-  `mini` split is not on this site. nuScenes and KITScenes were driven end to end on 5 samples each.
+  `model.yaml` except NAVSIM v2, whose metric cache this site's account could not read at the time (read
+  access came later, and the full NAVSIM v2 run above was made), and nuPlan, whose `mini` split is not on
+  this site. nuScenes and KITScenes were driven end to end on 5 samples each.

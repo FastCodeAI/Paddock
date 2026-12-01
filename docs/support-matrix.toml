@@ -298,7 +298,7 @@ comma2k19 = { run = "comma2k19/hipad/20261125T174735-904013" }  # the road camer
 # --
 navsim_v1 = { run = "navsim_v1/hipad/20261126T140948-20ddbe", marks = "P" }
 # --
-# navsim: added by its own results PR
+navsim = { run = "navsim/hipad/20261127T154553-b8768d", marks = "P" }
 # --
 navhard = { run = "navhard/hipad/20261125T184400-1fa7d2", marks = "P" }
 # --

@@ -601,6 +601,7 @@ so nothing below the full split can be averaged or ranked against a real one.
 | alpamayo15, 2 Hz OpenScene | **0.6081** | 0.941 | 0.788 | 0.596 | `20260903T183818-5879c1` |
 | alpamayo2edge, 2 Hz OpenScene | **0.6257** | 0.924 | 0.801 | 0.654 | `20261111T052918-f9f90a` |
 | visionpilot | **0.4539** | 0.757 | 0.802 | 0.441 | `20261111T173726-ff827e` |
+| hipad | **0.3589** | 0.706 | 0.721 | 0.425 | `20261127T154553-b8768d` |
 | constant_velocity | **0.2385** | 0.681 | 0.578 | 0.209 | `20260902T175923-feba73` |
 
 ## Comparison figures
@@ -908,4 +909,12 @@ was first run on, for reference only.
 | AutoE2E, 10 Hz nuPlan history ☉ | 0.500 | 0.824 | 0.777 | 0.865 | 0.990 | 0.491 | 0.814 | 0.830 | 0.984 | 0.812 | — |
 | UniAD ⊟ | 0.478 | 0.826 | 0.729 | 0.919 | 0.984 | 0.517 | 0.792 | 0.842 | 0.877 | 0.389 | — |
 | VAD ⊟ | 0.452 | 0.806 | 0.741 | 0.897 | 0.980 | 0.492 | 0.780 | 0.883 | 0.885 | 0.458 | — |
+| HiP-AD ⊗ | 0.359 | 0.706 | 0.721 | 0.802 | 0.983 | 0.425 | 0.660 | 0.865 | 0.560 | 0.107 | — |
 | Baseline (Constant Velocity) | 0.239 | 0.681 | 0.578 | 0.805 | 0.981 | 0.209 | 0.669 | 0.827 | 0.979 | 0.567 | 0.257 |
+
+⊗ **HiP-AD plans 3 s, continued to the 4 s scored by repeating its last 0.5 s step** (`20261127T154553-b8768d`;
+`HIPAD_HORIZON_S = 4.0`, which its model.yaml lists as ranked with a note). Trained only in CARLA, it sees
+real footage here: the six cameras, and a target point from the command, NAVSIM sending no route
+([docs/models/hipad.md](../models/hipad.md#navsim-v2)). EPDMS 0.359, between VAD (0.452) and METEOR (0.303).
+Its comfort is what sets it apart: extended comfort 0.107 and history comfort 0.560, against VAD's 0.458 and
+0.885. Its lowest terms are extended comfort, then ego progress (0.425), then history comfort.
