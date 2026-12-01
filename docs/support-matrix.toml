@@ -313,7 +313,7 @@ navhard = { run = "navhard/hipad/20261125T184400-1fa7d2", marks = "P" }
 # --
 # nuscenes: added by its own results PR
 # --
-# kitscenes: added by its own results PR
+kitscenes = { run = "kitscenes/simlingo/20261118T192528-539c66", marks = "P" }
 # --
 # comma2k19: added by its own results PR
 # --

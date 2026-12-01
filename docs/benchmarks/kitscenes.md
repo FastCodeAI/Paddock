@@ -70,8 +70,9 @@ A run over any other list carries a different `sequences_sha256` in its
 | uniad | `20261109T082536-b881a6` | 223 | 2.073 | a paddock run; the six ring cameras, UniAD 1.0 base nuScenes checkpoint |
 | vad | `20261120T124311-06a1d5` | 223 | 1.619 | a paddock run; the six ring cameras, VAD-Base nuScenes checkpoint |
 | hipad | `20261125T174440-e12ba8` | 223 | 5.345 | a paddock run; the six ring cameras, the released Bench2Drive (CARLA) checkpoint; the target point from the command; see below |
+| simlingo | `20261118T192528-539c66` | 223 | 4.233 | a paddock run; CAM_FRONT placed at its true scale in SimLingo's 110 deg frame, the route as its command sentence (the default `command_source = "straight"`: "follow the road"); see below |
 
-All eleven carry `sequences_sha256: 80665529bea7f500` — the same 223 keyframes,
+All twelve carry `sequences_sha256: 80665529bea7f500` — the same 223 keyframes,
 so the column compares.
 
 openpilot's row is its configured run. Its other ranked runs on the same 223
@@ -643,13 +644,21 @@ nuScenes checkpoints, zero-shot here, given all six ring cameras.
 | UniAD | 2.073 | 3.845 |
 | VAD | 1.619 | 3.431 |
 | HiP-AD | 5.345 | 10.314 |
+| SimLingo | 4.233 | 7.254 |
 | Baseline (Constant Velocity) | 1.381 | 3.091 |
 
 **HiP-AD is trained only in CARLA, and this is its first real camera footage** (`20261125T174440-e12ba8`).
-It is last of the eleven here, far behind the constant-velocity floor (1.381): ADE 5.345, FDE at 3 s 10.314,
+It is last of the twelve here, far behind the constant-velocity floor (1.381): ADE 5.345, FDE at 3 s 10.314,
 of which 5.20 m along the path and 0.66 m across it, so nearly all the error is speed. It plans about the same
 distance whatever the car is doing: 15.6 m in 3 s on average where the car drove under 5 m, 20.3 m where it
 drove over 30 m. HiP-AD reads no speed; it has only its cameras and its memory of earlier frames to judge it
 by, and it was trained on CARLA's. KITScenes sends no route, so its target point comes from the command
 ([docs/models/hipad.md](../models/hipad.md#kitscenes)); on 20 keyframes, moving that point from 10 m to
 40 m ahead moved the planned 3 s distance by under 1 m.
+
+**SimLingo is trained only in CARLA, and this is its first real camera footage** (`20261118T192528-539c66`).
+It is eleventh of the twelve here, ahead of only HiP-AD and behind the constant-velocity floor (1.381): ADE 4.233, of which
+3.712 m along the path and 1.290 m across it, so most of the error is speed. Its 2.5 s plan is
+padded with its last position to the 3 s scored (the P mark), which shows here as speed error
+too. Its camera is CAM_FRONT placed at its true angular scale in SimLingo's 110 deg frame, the
+rest black ([docs/models/simlingo.md](../models/simlingo.md#kitscenes)).
