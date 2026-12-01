@@ -9,7 +9,7 @@
 | Environment | uv, Python 3.10 |
 | Cameras | `CAM_SIMLINGO`, `CAM_FRONT` |
 | Plan | waypoints, 0.25 s apart, 2.5 s ahead |
-| Paddock can run it on | [bench2drive](../benchmarks/bench2drive.md), [kitscenes](../benchmarks/kitscenes.md), [nuscenes](../benchmarks/nuscenes.md), [comma2k19](../benchmarks/comma2k19.md), [navsim](../benchmarks/navsim.md), [navsim_v1](../benchmarks/navsim_v1.md), [navhard](../benchmarks/navhard.md) |
+| Paddock can run it on | [bench2drive](../benchmarks/bench2drive.md), [kitscenes](../benchmarks/kitscenes.md), [nuscenes](../benchmarks/nuscenes.md), [comma2k19](../benchmarks/comma2k19.md), [navsim](../benchmarks/navsim.md), [navsim_v1](../benchmarks/navsim_v1.md), [navhard](../benchmarks/navhard.md), [hugsim](../benchmarks/hugsim.md), [neuroncap](../benchmarks/neuroncap.md), [alpasim](../benchmarks/alpasim.md), [nuplan](../benchmarks/nuplan.md) |
 
 <!-- /summary -->
 
@@ -81,11 +81,21 @@ is asked on every 20 Hz tick, so Bench2Drive runs at about 0.02x real time.
 
 ### KITScenes
 
-Not in this pull request.
+All 223 keyframes (`kitscenes/simlingo/20261118T192528-539c66`), `valid: true`: **ADE 4.233 m**,
+FDE at 3 s 7.254 m; 3.712 m of error along the path and 1.290 m across it. Last of the twelve
+models, behind the constant-velocity floor (1.381). The camera is CAM_FRONT placed in SimLingo's
+110 deg frame; the route is the default `command_source = "straight"`, so every keyframe is told
+"Command: follow the road.". Most of the error is speed: SimLingo has only seen CARLA, and its
+2.5 s plan is padded to the 3 s scored.
 
 ### nuScenes
 
-Not in this pull request.
+All 5,119 val keyframes (`nuscenes/simlingo/20261119T044710-ba2294`), `valid: true`: **cumulative L2
+2.659 m** (the matrix's column), point L2 1.828 / 4.958 / 6.627 m at 1 / 2 / 3 s, point collision
+rate 4.62 %. Last of the twelve models, behind the constant-velocity floor (0.641). The camera is
+CAM_FRONT placed in SimLingo's 110 deg frame; each keyframe's command (left, right or straight)
+reaches it as its command sentence. The error grows with the horizon, so it is mostly speed:
+SimLingo has only seen CARLA, and its 2.5 s plan is padded to the 3 s scored.
 
 ### comma2k19
 
