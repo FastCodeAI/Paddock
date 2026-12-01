@@ -321,6 +321,8 @@ navsim_v1 = { run = "navsim_v1/simlingo/20261119T164227-0ba221", marks = "P" }
 # --
 navhard = { run = "navhard/simlingo/20261118T193738-0d9b9a", marks = "P" }
 # --
+# Asked every 0.25 s step; driven by paddock run, not ingested (hugsim.md).
+hugsim = { run = "hugsim/simlingo/20261124T041719-645041" }
 
 [cells.constant_velocity]
 nuscenes = { run = "nuscenes/constant_velocity/20260914T225156-e5170c" }
