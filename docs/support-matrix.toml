@@ -317,7 +317,7 @@ kitscenes = { run = "kitscenes/simlingo/20261118T192528-539c66", marks = "P" }
 # --
 comma2k19 = { run = "comma2k19/simlingo/20261119T140738-46b00e", marks = "P" }
 # --
-# navsim_v1: added by its own results PR
+navsim_v1 = { run = "navsim_v1/simlingo/20261119T164227-0ba221", marks = "P" }
 # --
 navhard = { run = "navhard/simlingo/20261118T193738-0d9b9a", marks = "P" }
 # --
