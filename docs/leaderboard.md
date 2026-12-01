@@ -98,6 +98,7 @@
 | vad | 20261121T043612-597a2d | 10165 | 13.850 | 7.815 | 15.808 | 23.932 | 3.000 | 5.852 | 9.826 |
 | uniad | 20261112T213250-a862cc | 10165 | 14.917 | 8.369 | 16.995 | 25.928 | 3.000 | 6.242 | 10.538 |
 | drivejepa [2] | 20261111T074533-0f26ee | 10165 | 18.740 | 10.322 | 21.631 | 32.869 | 4.000 | 7.469 | 13.070 |
+| hipad | 20261125T174735-904013 | 10165 | 26.725 | 13.929 | 30.531 | 47.939 | 3.000 | 10.276 | 18.246 |
 | meteor | 20261106T064120-226c00 | 10165 | 30.167 | 16.702 | 35.804 | 51.507 | 3.000 | 11.841 | 21.621 |
 
 - [1] alpamayo2edge: slots with no source camera fed black frames; the front and telephoto real
@@ -145,6 +146,7 @@
 | uniad | 20261109T082536-b881a6 | 223 | 2.073 | 1.122 | 2.253 | 3.845 | - | - | - |
 | drivejepa [5] | 20261111T054224-9f8371 | 223 | 2.188 | 1.242 | 2.453 | 3.867 | - | - | - |
 | meteor | 20260914T185351-5e5223 | 223 | 4.784 | 2.334 | 5.542 | 9.011 | - | - | - |
+| hipad | 20261125T174440-e12ba8 | 223 | 5.345 | 2.292 | 6.154 | 10.314 | - | - | - |
 
 - [1] openpilot: desire input mode set to turn; the default, off, sends none
 - [2] openpilot: camera height taken as 1.22x openpilot's to fit this dataset's rig
@@ -167,6 +169,7 @@
 | vad [6] | 20261120T184739-5e470a | 450 | 0.101 | 0.320 | 0.863 | 0.484 | 0.831 | 0.996 | 0.858 |
 | meteor [7] | 20261110T181854-9b4014 | 450 | 0.088 | 0.315 | 0.868 | 0.507 | 0.752 | 0.996 | 0.802 |
 | autoe2e | 20261110T192825-24d0b3 | 450 | 0.082 | 0.330 | 0.858 | 0.520 | 0.649 | 0.993 | 0.829 |
+| hipad [8] | 20261125T184400-1fa7d2 | 450 | 0.078 | 0.318 | 0.792 | 0.593 | 0.724 | 0.996 | 0.870 |
 
 - [1] drivejepa: streamed (per_log): samples fed in order to one node that keeps its state, not one at a time
 - [2] openpilot: driving model run as a site-compiled CUDA build of the same graph, not on the CPU
@@ -175,6 +178,7 @@
 - [5] uniad: plan continued to 4.0 s by paddock; the model itself plans 3 s
 - [6] vad: plan continued to 4.0 s by paddock; the model itself plans 3 s
 - [7] meteor: plan continued to 4.0 s by paddock; the model itself plans 3 s
+- [8] hipad: plan continued to 4.0 s by paddock; the model itself plans 3 s
 
 ## navsim
 
@@ -279,6 +283,7 @@
 | drivejepa [1] | 20261111T061849-382fec | 5119 | 1.995 | 0.819 | 0.613 | 0.008 | 0.010 | 1.806 | 1.077 |
 | openpilot | 20260929T174538-b479ee | 5119 | 4.029 | 1.897 | 1.403 | 0.012 | 0.011 | 4.018 | 2.442 |
 | openpilot [2] [3] [4] | 20260908T110028-b71f4f | 5119 | 4.057 | 1.925 | 1.424 | 0.013 | 0.011 | 4.054 | 2.470 |
+| hipad | 20261125T174612-255a76 | 5119 | 5.376 | 2.219 | 1.585 | 0.015 | 0.011 | 5.426 | 3.093 |
 
 - [1] drivejepa: streamed (per_scene): samples fed in order to one node that keeps its state, not one at a time
 - [2] openpilot: driving model run as a site-compiled CUDA build of the same graph, not on the CPU

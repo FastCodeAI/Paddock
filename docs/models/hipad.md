@@ -112,15 +112,29 @@ Not in this pull request.
 
 ### nuScenes
 
-Not in this pull request.
+All 5,119 keyframes (`nuscenes/hipad/20261125T174612-255a76`), `valid: true`: **cumulative L2 3.108 m**,
+L2 2.219 / 5.426 / 8.484 m at 1 / 2 / 3 s, collisions 5.46%. Last of the eleven models. Mostly speed: at 3 s, on the
+keyframes where the car moved over 1 m, 7.22 m of error along the path and 1.34 m across it, and it plans 14.0 m in 3 s where the car moved under 5 m
+(correlation 0.50 with the distance driven). Two keyframes failed once and were scored on `--resume`. The
+target point comes from each keyframe's command, nuScenes sending no route.
 
 ### KITScenes
 
-Not in this pull request.
+All 223 keyframes (`kitscenes/hipad/20261125T174440-e12ba8`), `valid: true`: **ADE 5.345 m**, FDE at 3 s
+10.314 m; 5.20 m of error along the path and 0.66 m across it. Last of the eleven models, far behind the
+constant-velocity floor (1.381). It steers well and misjudges speed: it plans about 16-20 m in 3 s whatever
+the car is doing (correlation 0.18 with the distance driven). It reads no speed, and judges it from cameras
+and its memory of earlier frames, trained in CARLA. That memory is fed as HiP-AD's own agent feeds it (see
+*Verification*), and the command's stand-in target point does not set the speed: 10 m, 20 m or 40 m ahead,
+the planned 3 s distance moved by under 1 m on 20 keyframes.
 
 ### comma2k19
 
-Not in this pull request.
+All 10,165 keyframes (`comma2k19/hipad/20261125T174735-904013`), `valid: true`: **ADE@3s 26.725 m**, FDE@3s
+47.939 m. Tenth of eleven, ahead of METEOR only. A reach failure: its plans cover 20.9 m on average where the
+car drove 65.9 m on the highway, so 26.58 m of the error is along the path and 0.68 m across it; at matched
+arc length its lateral error is 0.185 m. The road camera is CAM_FRONT and its five other slots are black; the
+target point comes from the command. Four keyframes failed once and were scored on `--resume`.
 
 ### NAVSIM v1
 
@@ -135,7 +149,10 @@ Not in this pull request.
 
 ### navhard
 
-Not in this pull request.
+All 450 stage-one frames (`navhard/hipad/20261125T184400-1fa7d2`), `valid: true`: **EPDMS 0.078**, stage one
+0.318, stage two 0.215. Last of the twelve models. Its plan is continued from 3 s to the 4 s scored
+(`HIPAD_HORIZON_S = 4.0`, ranked with a note). Its weakest terms are drivable-area compliance (0.593 and
+0.566 by stage) and two-frame extended comfort (0.058 and 0.040). The target point comes from the command.
 
 ### nuPlan
 
