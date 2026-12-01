@@ -63,4 +63,4 @@ score_notes:
   SIMLINGO_HORIZON_S: "plan padded from the model's 2.5 s to {value} s by paddock with its last position"
 ranked_with_note: [SIMLINGO_HORIZON_S]
 
-benchmarks: [bench2drive, kitscenes, nuscenes, comma2k19, navsim, navsim_v1, navhard]
+benchmarks: [bench2drive, kitscenes, nuscenes, comma2k19, navsim, navsim_v1, navhard, hugsim, neuroncap, alpasim, nuplan]

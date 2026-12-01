@@ -141,6 +141,13 @@ def test_a_point_within_7_5_m_is_passed_and_stays_passed() -> None:
     np.testing.assert_allclose(targets, [[41.0, 0.0], [91.0, 0.0]])
 
 
+def test_nan_padding_on_the_route_is_dropped() -> None:
+    # AlpaSim pads short routes with NaN rows; one of them became the second target.
+    route = np.array([[-5.0, 0.0], [5.0, 0.0], [12.0, 0.0]] + [[np.nan, np.nan]] * 5)
+    targets = inputs.RouteTracker().targets(route, _pose(0.0))
+    assert np.isfinite(targets).all()
+
+
 def test_reset_starts_the_route_again() -> None:
     tracker = inputs.RouteTracker()
     tracker.targets(_ego(STRAIGHT, 35.0), _pose(35.0))

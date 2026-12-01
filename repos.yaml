@@ -76,6 +76,7 @@ repos:
       - 0001-traj2control-heading-pr57.patch
       - 0002-render-only-requested-cameras.patch
       - 0003-idm-one-point-lookahead.patch
+      - 0004-dense-cam-poses-last-command.patch
 
   kitscenes:
     url: https://github.com/KIT-MRT/kitscenes.git
@@ -128,6 +129,11 @@ repos:
     url: https://github.com/hustvl/VAD.git
     sha: 1688c4b
     description: VAD (hustvl, ICCV 2023) on the OpenMMLab 1.x stack; the nuScenes VAD-Base checkpoint runs on it unpatched
+
+  HiP-AD:
+    url: https://github.com/nullmax-vision/HiP-AD.git
+    sha: 9610ed8
+    description: HiP-AD (Nullmax, ICCV 2025) on the OpenMMLab 1.x stack; the released Bench2Drive checkpoint runs on it unpatched
 
   Bench2DriveZoo:
     url: https://github.com/Thinklab-SJTU/Bench2DriveZoo.git
