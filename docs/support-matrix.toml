@@ -292,7 +292,7 @@ hugsim = { run = "hugsim/vad/fullplan-caffenorm-f7d8f9d4b9736ddd-9d698c", note =
 # --
 # nuscenes: added by its own results PR
 # --
-# kitscenes: added by its own results PR
+kitscenes = { run = "kitscenes/hipad/20261125T174440-e12ba8" }
 # --
 # comma2k19: added by its own results PR
 # --
