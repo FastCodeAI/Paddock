@@ -146,11 +146,12 @@ Before comparing numbers:
   start at rest, so there it holds a fixed 3 m/s target. On neuroNCAP every scenario is staged
   so that holding speed collides: 194 of its 200 runs do, and it scores 0.60.
 - **The AlpaSim rows come from AlpaSim's native drivers**, not paddock's bridge,
-  and were imported into `results/`; Alpamayo's, AutoE2E's, Qwen-Drive's, UniAD's and
-  VAD's are the exceptions, run through paddock's bridge (UniAD's and VAD's six cameras
-  re-rendered as nuScenes' rig). The 30-scene rows are ranked together; models
-  are given different numbers of cameras (OpenPilot, VisionPilot, Drive-JEPA
-  and the floor 1, Qwen-Drive 3, Alpamayo 4, METEOR, AutoE2E, UniAD and VAD 6).
+  and were imported into `results/`; Alpamayo's, AutoE2E's, Qwen-Drive's, UniAD's,
+  VAD's and HiP-AD's are the exceptions, run through paddock's bridge (UniAD's, VAD's
+  and HiP-AD's six cameras re-rendered as nuScenes' rig). The 30-scene rows are ranked
+  together; models are given different numbers of cameras (OpenPilot, VisionPilot,
+  Drive-JEPA and the floor 1, Qwen-Drive 3, Alpamayo 4, METEOR, AutoE2E, UniAD, VAD
+  and HiP-AD 6).
 
 </details>
 

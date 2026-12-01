@@ -284,23 +284,23 @@ hugsim = { run = "hugsim/vad/fullplan-caffenorm-f7d8f9d4b9736ddd-9d698c", note =
 # --
 # bench2drive: added by its own results PR
 # --
-# hugsim: added by its own results PR
+hugsim = { run = "hugsim/hipad/20261126T184259-a386b3", note = "2 Hz" }
 # --
-# neuroncap: added by its own results PR
+neuroncap = { run = "neuroncap/hipad/20261128T150508-58b370" }
 # --
-# alpasim: added by its own results PR
+alpasim = { run = "alpasim/hipad/20261129T112414-6dce72" }  # six cameras, re-rendered as nuScenes' rig
 # --
-# nuscenes: added by its own results PR
+nuscenes = { run = "nuscenes/hipad/20261125T174612-255a76" }
 # --
-# kitscenes: added by its own results PR
+kitscenes = { run = "kitscenes/hipad/20261125T174440-e12ba8" }
 # --
-# comma2k19: added by its own results PR
+comma2k19 = { run = "comma2k19/hipad/20261125T174735-904013" }  # the road camera as CAM_FRONT, its five other slots black
 # --
-# navsim_v1: added by its own results PR
+navsim_v1 = { run = "navsim_v1/hipad/20261126T140948-20ddbe", marks = "P" }
 # --
 navsim = { run = "navsim/hipad/20261127T154553-b8768d", marks = "P" }
 # --
-# navhard: added by its own results PR
+navhard = { run = "navhard/hipad/20261125T184400-1fa7d2", marks = "P" }
 # --
 
 [cells.constant_velocity]
