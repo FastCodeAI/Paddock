@@ -112,7 +112,11 @@ Not in this pull request.
 
 ### AlpaSim
 
-Not in this pull request.
+All 30 scenes (`alpasim/hipad/20261129T112414-6dce72`), `valid: true`: **`scene_score` 0.328** (progress 0.477),
+0.159 below the constant-velocity floor (0.488) and between VAD (0.346) and UniAD (0.284). It has an at-fault
+collision in 9 of 30 scenes and leaves the road in 6. It is driven by VAD's AlpaSim profile flag for flag: six
+cameras re-rendered as nuScenes' rig, asked every 0.5 s (its 2 Hz). Unlike UniAD and VAD, it takes its target
+point from the route AlpaSim sends, not a command derived from it.
 
 ### nuScenes
 

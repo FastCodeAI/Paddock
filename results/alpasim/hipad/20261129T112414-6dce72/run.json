@@ -1,0 +1,156 @@
+{
+  "run_id": "20261129T112414-6dce72",
+  "site": "fastcode-shakaal-mitish",
+  "benchmark": "alpasim",
+  "model": "hipad",
+  "mode": "closed_loop",
+  "started_utc": "2026-11-29T11:24:14+00:00",
+  "duration_s": 8614.9,
+  "repo_sha": "9610ed83a89145433fe77da04a0077b42013994c",
+  "dataset": {
+    "name": "",
+    "n_samples": 30,
+    "sequences_sha256": "f110e944b9145544",
+    "n_expected": 30,
+    "n_failed": 0,
+    "n_reused": 0
+  },
+  "config": {
+    "scene": null,
+    "runs": 1,
+    "cameras": [
+      "CAM_FRONT",
+      "CAM_FRONT_LEFT",
+      "CAM_FRONT_RIGHT",
+      "CAM_BACK",
+      "CAM_BACK_LEFT",
+      "CAM_BACK_RIGHT"
+    ],
+    "scene_set": "public_2601_30scenes",
+    "startup_timeout_s": 900,
+    "scorer_repo_sha": "affc2ea",
+    "renderer": "nurec",
+    "topology": "1gpu",
+    "driver_profile": "hipad",
+    "driver_config": "paddock_bridge_nuscenes_rig",
+    "bridge_args": [
+      "--camera-name",
+      "camera_front_wide_120fov=CAM_FRONT",
+      "--camera-name",
+      "camera_cross_left_120fov=CAM_FRONT_LEFT",
+      "--camera-name",
+      "camera_cross_right_120fov=CAM_FRONT_RIGHT",
+      "--camera-name",
+      "camera_rear_left_70fov=CAM_BACK_LEFT",
+      "--camera-name",
+      "camera_front_tele_30fov=CAM_BACK",
+      "--camera-name",
+      "camera_rear_right_70fov=CAM_BACK_RIGHT",
+      "--pinhole-intrinsics",
+      "--replan-every-us",
+      "500000",
+      "--frame-interval-us",
+      "50000",
+      "--force-gt-us",
+      "3000000",
+      "--canbus-ego-frame",
+      "--canbus-acceleration",
+      "--send-route",
+      "--send-route-time"
+    ],
+    "scenes_csv": "public_2601_30scenes_26p01.csv",
+    "replan_log": true,
+    "declared_env": {
+      "HIPAD_CHECKPOINT": "{weights}/HiP-AD/hipad_stage2.pth",
+      "HIPAD_CONFIG": "{repo}/projects/configs/hipad_b2d_stage2.py",
+      "HIPAD_REPO": "{repo}",
+      "MPLBACKEND": "Agg",
+      "PYTHONNOUSERSITE": "1"
+    }
+  },
+  "hardware": {
+    "gpu_free_gb_at_start": null
+  },
+  "provenance": {
+    "repo": {
+      "repo": "HiP-AD",
+      "sha": "9610ed83a89145433fe77da04a0077b42013994c",
+      "pinned_sha": "9610ed8",
+      "at_pin": true
+    },
+    "paddock": {
+      "sha": "879b3edb0528bad3aded615bebf4be5210ab72d7",
+      "dirty": false
+    },
+    "policy": {
+      "episode": 31,
+      "blank_views": [],
+      "source_size": {
+        "CAM_FRONT": [
+          1600,
+          900
+        ],
+        "CAM_FRONT_LEFT": [
+          1600,
+          900
+        ],
+        "CAM_FRONT_RIGHT": [
+          1600,
+          900
+        ],
+        "CAM_BACK": [
+          1600,
+          900
+        ],
+        "CAM_BACK_LEFT": [
+          1600,
+          900
+        ],
+        "CAM_BACK_RIGHT": [
+          1600,
+          900
+        ]
+      },
+      "command": "LANEFOLLOW",
+      "target_source": "route",
+      "target_point": [
+        1.0440000295639038,
+        4.099999904632568
+      ],
+      "lidar_source": "nominal",
+      "plan_lidar": [
+        [
+          -0.002,
+          1.83
+        ],
+        [
+          -0.599,
+          3.194
+        ],
+        [
+          -1.148,
+          4.26
+        ],
+        [
+          -1.418,
+          5.282
+        ],
+        [
+          -1.688,
+          5.769
+        ],
+        [
+          -2.285,
+          6.066
+        ]
+      ],
+      "steps": 40,
+      "frames_fed": 1
+    }
+  },
+  "status": "complete",
+  "valid": true,
+  "superseded_by": "",
+  "notes": "",
+  "ingested_from": ""
+}

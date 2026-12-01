@@ -288,7 +288,7 @@ hugsim = { run = "hugsim/hipad/20261126T184259-a386b3", note = "2 Hz" }
 # --
 # neuroncap: added by its own results PR
 # --
-# alpasim: added by its own results PR
+alpasim = { run = "alpasim/hipad/20261129T112414-6dce72" }  # six cameras, re-rendered as nuScenes' rig
 # --
 nuscenes = { run = "nuscenes/hipad/20261125T174612-255a76" }
 # --
