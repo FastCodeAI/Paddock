@@ -323,6 +323,7 @@ navhard = { run = "navhard/simlingo/20261118T193738-0d9b9a", marks = "P" }
 # --
 # Asked every 0.25 s step; driven by paddock run, not ingested (hugsim.md).
 hugsim = { run = "hugsim/simlingo/20261124T041719-645041" }
+navsim = { run = "navsim/simlingo/20261127T151159-59cab1", marks = "P" }
 
 [cells.constant_velocity]
 nuscenes = { run = "nuscenes/constant_velocity/20260914T225156-e5170c" }
