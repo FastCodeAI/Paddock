@@ -294,7 +294,7 @@ nuscenes = { run = "nuscenes/hipad/20261125T174612-255a76" }
 # --
 kitscenes = { run = "kitscenes/hipad/20261125T174440-e12ba8" }
 # --
-# comma2k19: added by its own results PR
+comma2k19 = { run = "comma2k19/hipad/20261125T174735-904013" }  # the road camera as CAM_FRONT, its five other slots black
 # --
 # navsim_v1: added by its own results PR
 # --
