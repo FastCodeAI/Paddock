@@ -326,6 +326,7 @@ hugsim = { run = "hugsim/simlingo/20261124T041719-645041" }
 navsim = { run = "navsim/simlingo/20261127T151159-59cab1", marks = "P" }
 neuroncap = { run = "neuroncap/simlingo/20261127T150658-2d979d", marks = "P" }  # its scenes are nuScenes val scenes
 alpasim = { run = "alpasim/simlingo/20261125T092602-ca014b", marks = "P" }  # its own 110 deg camera, re-rendered; through the bridge
+bench2drive = { run = "bench2drive/simlingo/pooled220-86aa45e768a29a64-cfd28f", marks = "P" }  # every 20 Hz tick, its own 110 deg camera; the pool of one resumed paddock run
 
 [cells.constant_velocity]
 nuscenes = { run = "nuscenes/constant_velocity/20260914T225156-e5170c" }

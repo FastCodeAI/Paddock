@@ -1016,6 +1016,7 @@ its own rate. Each record is `paddock ingest`'s pool (`routes = "all"`); the sup
 
 | Model | Rate | Ends early | DS ↑ | RC ↑ (%) | Infraction penalty ↑ | With collision ↓ (%) | Record |
 |---|---|---|---:|---:|---:|---:|---|
+| SimLingo (P) | every tick | no | 81.35 | 96.72 | 0.842 | 32.27 | [`pooled220-86aa45e768a29a64-cfd28f`](../../results/bench2drive/simlingo/pooled220-86aa45e768a29a64-cfd28f/run.json) |
 | VisionPilot | every tick | no | 46.10 | 66.04 | 0.650 | 52.27 | [`pooled220-86aa45e768a29a64-9f3c17`](../../results/bench2drive/visionpilot/pooled220-86aa45e768a29a64-9f3c17/run.json) |
 | OpenPilot (P) | every tick | yes | 43.87 | 55.96 | 0.811 | 23.18 | [`full220-86aa45e768a29a64-102db6`](../../results/bench2drive/openpilot/full220-86aa45e768a29a64-102db6/run.json) |
 | Constant velocity (a fixed 3 m/s target, straight ahead) | every tick | no | 41.43 | 62.99 | 0.642 | 52.73 | [`full220-3mps-86aa45e768a29a64-c8f3e4`](../../results/bench2drive/constant_velocity/full220-3mps-86aa45e768a29a64-c8f3e4/run.json) |
@@ -1032,10 +1033,10 @@ What to read with them:
 
 - **Two ways of ending a route.** OpenPilot, Alpamayo 1.5, Alpamayo 2 Edge, AutoE2E and METEOR ran under the protocol above: a route
   ends 30 s after the car last made 3 m of progress, or at 4x Think2Drive's time (*Ending routes early*), and is
-  scored as it stood. VisionPilot, Drive-JEPA, Qwen-Drive, UniAD, VAD and constant velocity ran with no early stop: every route
+  scored as it stood. VisionPilot, Drive-JEPA, Qwen-Drive, UniAD, VAD, constant velocity and SimLingo ran with no early stop: every route
   ran until Bench2Drive's own rules ended it (blocked, off route, out of time or finished). For the first three
   that is because their sweep began before the rule was set; UniAD and VAD (9-12 Nov) were run the same way to
-  match them, and constant velocity (13 Nov) the same way. A route's
+  match them, constant velocity (13 Nov) and SimLingo (21 Nov-2 Dec) the same way. A route's
   score can differ between the two when a car that stalls for 30 s would have moved on.
 - **Two sites for five of them.** The early-stop records hold 216 routes driven at `a100-gpu-vm-002` (6-12 Nov 2026,
   Bench2Drive 7ec25d1 + patches 0001-0002), taken from each record's `upstream_scores.json` rows (*Routes from a
@@ -1048,10 +1049,20 @@ What to read with them:
   `driving_supercombo.onnx` and `modeld`; none of the 14 touches what the adapter imports.
 - **Patch 0003** acted (printed `ActorFlow: removed flow car` in `evaluator.log`) on Drive-JEPA's 11755 and five
   Town13 routes and VisionPilot's 11755; UniAD's 3785, 3800, 23670, 23708 and 24041; VAD's 3785, 3800, 11755, 23658,
-  23670, 23687, 23695 and 24041; constant velocity's 11755, 23695, 23708 and 24071; Alpamayo 1.5's 3800 and 23695; AutoE2E's 23695 and 24071; Alpamayo 2 Edge's 11715, 23695 and 24071; and on none of
+  23670, 23687, 23695 and 24041; constant velocity's 11755, 23695, 23708 and 24071; Alpamayo 1.5's 3800 and 23695; AutoE2E's 23695 and 24071; Alpamayo 2 Edge's 11715, 23695 and 24071; SimLingo's 23670; and on none of
   Qwen-Drive's, METEOR's or OpenPilot's. On every other route the code it adds is never reached or never acts.
 - **Up to three attempts per route.** An attempt that broke in the simulator or the client was set aside and the
   route driven again; a poor drive was always kept.
+- **SimLingo** is the pool of one `paddock run`, `20261121T161119-f93063` (21 Nov-2 Dec 2026, this machine),
+  resumed until every route scored; the pool has its scores route for route, and supersedes it so that the
+  column compares one scene set. Each route counts its last scored attempt. Attempts cut off by a restart, by
+  CARLA crashing (26393, 26408) or by the node stopping or answering too slowly on a busy GPU (25975, 28229)
+  were driven again; each attempt reuses the route's folder, so how many attempts a route took was not kept.
+  Three campaign workers started on 1 Dec were stopped before any of their routes scored, so the pool has one
+  source run. It is asked every 20 Hz tick on its own 110 deg camera (`CAM_SIMLINGO`), and its 2.5 s plan is
+  padded with its last position to the 3 s the controller reads (P). 26408 is long for a model at 0.02x real
+  time: its first scored attempt needed the site's `per_route_timeout_s` raised from 5400 to 14400 s, a
+  wall-clock cap that is not part of the run's config.
 - Drive-JEPA ran with momentum-aware selection and the OpenScene crop, as its `model.yaml` declares, from an SSD
   copy of the released checkpoint (sha256 `740335c8…`, the same bytes as the declared path). VisionPilot's plan
   tail is extrapolated, as everywhere (*Notes on the matrix cells*). Qwen-Drive's frames between plans were set
