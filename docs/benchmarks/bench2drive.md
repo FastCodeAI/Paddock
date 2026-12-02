@@ -1052,7 +1052,7 @@ What to read with them:
   23670, 23687, 23695 and 24041; constant velocity's 11755, 23695, 23708 and 24071; Alpamayo 1.5's 3800 and 23695; AutoE2E's 23695 and 24071; Alpamayo 2 Edge's 11715, 23695 and 24071; SimLingo's 23670; and on none of
   Qwen-Drive's, METEOR's or OpenPilot's. On every other route the code it adds is never reached or never acts.
 - **Up to three attempts per route.** An attempt that broke in the simulator or the client was set aside and the
-  route driven again; a poor drive was always kept.
+  route driven again; a poor drive was always kept. SimLingo's count of attempts was not kept (below).
 - **SimLingo** is the pool of one `paddock run`, `20261121T161119-f93063` (21 Nov-2 Dec 2026, this machine),
   resumed until every route scored; the pool has its scores route for route, and supersedes it so that the
   column compares one scene set. Each route counts its last scored attempt. Attempts cut off by a restart, by
