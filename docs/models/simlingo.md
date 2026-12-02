@@ -58,8 +58,9 @@ chain-of-thought one, ending "What should the ego do next?". What paddock does d
 - **Plan length.** SimLingo plans 2.5 s. Closed-loop clients need 3 s, so the plan is padded
   with its last position to `SIMLINGO_HORIZON_S` (3.0 s); NAVSIM and navhard score 4 s and set
   4.0. A padded point is a position the model did not predict, held still.
-- **Control.** The agent's own steering and speed controllers do not run: paddock's client
-  follows the plan, as for every model.
+- **Control.** The agent's own steering and speed controllers do not run, nor its stuck detector,
+  which pushes the car forward after it has stood still for a while: paddock's client follows the
+  plan, as for every model.
 - **History.** SimLingo plans from the current frame alone, so frames before the scored one cost
   no forward pass (`observe`).
 
