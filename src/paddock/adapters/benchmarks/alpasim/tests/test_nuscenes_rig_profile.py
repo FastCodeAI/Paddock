@@ -13,6 +13,7 @@ node under these flags is checked in test_bridge_switches.py, in AlpaSim's.
 
 from __future__ import annotations
 
+import dataclasses
 import json
 import math
 
@@ -92,8 +93,11 @@ def test_uniad_and_vad_are_driven_alike() -> None:
 
 
 def test_hipad_is_driven_as_vad() -> None:
-    # docs/benchmarks/alpasim.md says HiP-AD's profile is VAD's flag for flag.
-    assert harness.profile_for("hipad") == harness.profile_for("vad")
+    # docs/benchmarks/alpasim.md says HiP-AD's profile is VAD's flag for flag. Its one extra line names the
+    # six cameras VAD reads by declaring them: HiP-AD also declares its own Bench2Drive cameras.
+    hipad, vad = harness.profile_for("hipad"), harness.profile_for("vad")
+    assert dataclasses.replace(hipad, cameras=None) == vad
+    assert sorted(hipad.cameras) == sorted(Registry.load().models["vad"].cameras)
 
 
 @pytest.mark.parametrize("model", MODELS)

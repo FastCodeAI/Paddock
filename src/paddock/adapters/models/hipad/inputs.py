@@ -17,12 +17,13 @@ The fourth, where a source has no route, is paddock's (`command_target_point`).
 
 from __future__ import annotations
 
+import dataclasses
 import math
 from typing import Any
 
 import numpy as np
 
-from paddock.policy.protocol import Command
+from paddock.policy.protocol import Command, Observation
 
 #: HiP-AD's camera order (the agent's ``CAMERA``). Its deformable attention projects into each view by
 #: index, so the order is part of the model.
@@ -34,6 +35,41 @@ CAMERAS = (
     "CAM_BACK_LEFT",
     "CAM_BACK_RIGHT",
 )
+
+#: The same six as Bench2Drive's own rig mounts them, the rig HiP-AD's training data was recorded with:
+#: 1600x900, 1.6 m up, where paddock's six (nuScenes') sit elsewhere at half the size. Paddock's
+#: Bench2Drive renders them under these names for HiP-AD alone (bench2drive/rig.py), as it renders
+#: SimLingo its own camera; no other source has them, and there the six above are used.
+OWN_CAMERAS = tuple("CAM_HIPAD_" + camera[len("CAM_") :] for camera in CAMERAS)
+
+
+def own_rig(obs: Observation) -> Observation:
+    """`obs` with HiP-AD's own cameras in its six slots, where the source sends all six of them.
+
+    Each one's image (or path) and calibration replace the paddock camera of the same slot; a source
+    without all six is returned unchanged, so every other benchmark drives through its own cameras.
+    """
+    have = set(obs.images) | set(obs.image_paths)
+    if not all(own in have and own in obs.camera2ego and own in obs.camera2image for own in OWN_CAMERAS):
+        return obs
+
+    def moved(table):
+        out = {camera: value for camera, value in table.items() if camera not in OWN_CAMERAS}
+        for own, slot in zip(OWN_CAMERAS, CAMERAS):  # noqa: B905 - runs on Python 3.9
+            if own in table:
+                out[slot] = table[own]
+            else:
+                out.pop(slot, None)
+        return out
+
+    return dataclasses.replace(
+        obs,
+        images=moved(obs.images),
+        image_paths=moved(obs.image_paths),
+        camera2ego=moved(obs.camera2ego),
+        camera2image=moved(obs.camera2image),
+    )
+
 
 #: Bench2Drive's LIDAR_TOP in the ego frame (the agent's ``LIDAR2EGO``): x right, y forward, z up.
 LIDAR2EGO = np.array(

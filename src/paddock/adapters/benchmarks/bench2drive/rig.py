@@ -8,8 +8,11 @@ camera through the rig the route was driven with: the agent writes it beside the
 route's record as :data:`RECORD`).
 
 ``paddock`` is the default and the rig a ranked run uses: every model on this
-benchmark is compared through the same cameras. The others ask how much a model's
-drive depends on its cameras, and a run with one is ``valid: false``:
+benchmark is compared through the same cameras, nuScenes' six, except where those
+would show a model a rig it never trained on. openpilot, SimLingo and HiP-AD get
+their own as well, under their own names, rendered only for a model that declares
+them. The others ask how much a model's drive depends on its cameras, and a run
+with one is ``valid: false``:
 
 * ``bench2drive``: Bench2Drive's own rig, the one Think2Drive's dataset was recorded
   with (``tools/data_collect.py`` at 7ec25d1) -- the six nuScenes cameras at
@@ -65,6 +68,7 @@ _PADDOCK = {
     "CAM_SIMLINGO": _camera(-1.5, 0.0, 2.0, 0.0, 110.0, 1024, 512),
 }
 
+#: Bench2Drive's own six cameras (``tools/data_collect.py`` at 7ec25d1), which its dataset was recorded with.
 _BENCH2DRIVE = {
     "CAM_FRONT": _camera(0.80, 0.0, 1.60, 0.0, 70.0, 1600, 900),
     "CAM_FRONT_LEFT": _camera(0.27, -0.55, 1.60, -55.0, 70.0, 1600, 900),
@@ -73,6 +77,13 @@ _BENCH2DRIVE = {
     "CAM_BACK_LEFT": _camera(-0.32, -0.55, 1.60, -110.0, 70.0, 1600, 900),
     "CAM_BACK_RIGHT": _camera(-0.32, 0.55, 1.60, 110.0, 70.0, 1600, 900),
 }
+
+# HiP-AD's six cameras: Bench2Drive's own, under their own names. HiP-AD is the one six-camera model here
+# trained on Bench2Drive's data, recorded through these; UniAD and VAD trained on nuScenes, which paddock's
+# six above follow. Rendered only for a model that declares them, like openpilot's pair and SimLingo's one,
+# so every other model's drive is unchanged.
+_PADDOCK.update({"CAM_HIPAD_" + cid[len("CAM_") :]: dict(cam) for cid, cam in _BENCH2DRIVE.items()})
+
 
 _KITSCENES = {
     # camera_base_front_center: 5856x3104 at f 3022 px (88 x 54 deg), 0.42 m ahead of

@@ -174,7 +174,12 @@ def main(argv: list[str] | None = None) -> int:
         return out
 
     adapter_model.forward = adapter_recording
-    calibration = {c: rig_calibration(rigs._BENCH2DRIVE, c) for c in CAMERAS}
+    # The cameras as paddock's Bench2Drive sends them to HiP-AD: its own six (CAM_HIPAD_*, Bench2Drive's rig)
+    # and paddock's six, which it also declares, at paddock's mounts. The adapter must drive through its own.
+    ranked = rigs.cameras(rigs.DEFAULT)
+    own = {c: "CAM_HIPAD_" + c[len("CAM_") :] for c in CAMERAS}
+    calibration = {own[c]: rig_calibration(ranked, own[c]) for c in CAMERAS}
+    calibration.update({c: rig_calibration(ranked, c) for c in CAMERAS})
 
     failures: list[str] = []
     for i in range(args.frames):
@@ -201,13 +206,13 @@ def main(argv: list[str] | None = None) -> int:
         ego2world[0, 3] = x
         route = np.array([[rx - x, 0.0] for rx in route_x])
         obs = Observation(
-            images=rgb,
+            images={**rgb, **{own[c]: rgb[c] for c in CAMERAS}},
             ego2world=ego2world,
             canbus=np.zeros(18),
             timestamp_us=int(step / 20.0 * 1e6),
             command=Command.FOLLOW_REFERENCE,
-            camera2image={c: calibration[c][0] for c in CAMERAS},
-            camera2ego={c: calibration[c][1] for c in CAMERAS},
+            camera2image={c: k for c, (k, _) in calibration.items()},
+            camera2ego={c: pose for c, (_, pose) in calibration.items()},
             route_xy=route,
         )
         policy.infer(obs)
