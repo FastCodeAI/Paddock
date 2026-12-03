@@ -8,7 +8,7 @@
 | Dataset | rendered by the simulator |
 | Primary metric | `scene_score` |
 | Adapter | [`adapters/benchmarks/alpasim/`](../../src/paddock/adapters/benchmarks/alpasim/) |
-| Models paddock can run on it | [alpamayo15](../models/alpamayo15.md), [alpamayo2edge](../models/alpamayo2edge.md), [autoe2e](../models/autoe2e.md), [constant_velocity](../models/constant_velocity.md), [drivejepa](../models/drivejepa.md), [hipad](../models/hipad.md), [qwendrive](../models/qwendrive.md), [uniad](../models/uniad.md), [vad](../models/vad.md) |
+| Models paddock can run on it | [alpamayo15](../models/alpamayo15.md), [alpamayo2edge](../models/alpamayo2edge.md), [autoe2e](../models/autoe2e.md), [constant_velocity](../models/constant_velocity.md), [drivejepa](../models/drivejepa.md), [hipad](../models/hipad.md), [qwendrive](../models/qwendrive.md), [simlingo](../models/simlingo.md), [uniad](../models/uniad.md), [vad](../models/vad.md) |
 
 <!-- /summary -->
 
@@ -231,6 +231,8 @@ the route, ±2 m sideways; `bev_planners.route_command`), logged with each plan
 in the per-replan log. Same warm-up, control step and 30 pinned scenes as
 Drive-JEPA's (rows below). What the models then read is in
 [docs/models/uniad.md](../models/uniad.md#benchmarks).
+HiP-AD's profile is VAD's flag for flag (`adapters/models/hipad/alpasim.yaml`); it
+takes its target point from the route rather than a command.
 
 ## Configuration
 
@@ -736,7 +738,7 @@ suite (seeded, stratified by speed and turn). Scorer `affc2ea`, under the
 `eval-config.yaml` (md5 `68cf4aaa…`) across every row, so the rows differ by
 the model rather than by the harness. The files are in `results/alpasim/`, as
 the `…_30scenes` runs, and `paddock report` reads them. Against the
-constant-velocity floor (0.4876): Alpamayo 1.5 +0.3076 (through paddock's bridge, ¶¶), OpenPilot +0.2850, VisionPilot +0.1413,
+constant-velocity floor (0.4876): Alpamayo 1.5 +0.3076 (through paddock's bridge, ¶¶), OpenPilot +0.2850, VisionPilot +0.1413, SimLingo +0.1090 (through paddock's bridge, ⊕),
 Drive-JEPA −0.0667, Alpamayo 2 Edge −0.0510 (through paddock's bridge, ¶¶). With one rollout per scene these differences carry a
 paired standard error of about 0.08, so VisionPilot's margin and Drive-JEPA's
 deficit are both under two standard errors. The scene list is tracked as
@@ -752,8 +754,9 @@ VisionPilot's run did not pass, are in the AlpaSim section below and in
 ¶¶ Camera count is recorded, not used to separate rows: Alpamayo ran 4 cameras
 at 20 Hz through paddock's bridge (`4cam-20Hz`), METEOR 6 (⬡), AutoE2E 6 through
 paddock's bridge (⬢), Qwen-Drive 3 through paddock's bridge, Alpamayo 2 Edge 6
-through paddock's bridge on their recorded lenses, UniAD and VAD 6 through
-paddock's bridge at 2 Hz (⬣), the other rows 1 camera at 20 Hz. Neither
+through paddock's bridge on their recorded lenses, UniAD, VAD and HiP-AD 6 through
+paddock's bridge at 2 Hz (⬣), SimLingo 1 through paddock's bridge, re-rendered as its own
+110 deg pinhole (⊕), the other rows 1 camera at 20 Hz. Neither
 the number of cameras nor the bridge keeps a row out of the ranking; every row
 on the 30 scenes is ranked against the others and read against the one
 constant-velocity floor. Scene-level variance on Alpamayo is large enough that
@@ -764,7 +767,7 @@ no single-rollout mean here should be read to four figures.
 made by AlpaSim's own Alpamayo driver on the first 10 scenes only, scores
 0.9000, and the bridge run scores the same 0.9000 on those 10, scene for scene.
 On those same 10 scenes the other rows score: OpenPilot 0.9566, VisionPilot 0.8488, Drive-JEPA 0.5030,
-constant-velocity floor 0.8850, METEOR, on six cameras,
+constant-velocity floor 0.8850, SimLingo, through paddock's bridge, 0.8004, METEOR, on six cameras,
 0.6869, and Alpamayo 2 Edge, on six cameras through paddock's bridge, 0.6801.
 
 ⬡ METEOR's AlpaSim cell is the same 30 scenes, referee config and scorer as the
@@ -802,6 +805,12 @@ rule the nuScenes training labels were made with. Ranked with the other 30-scene
 rows. See [docs/models/uniad.md](../models/uniad.md) and
 [docs/models/vad.md](../models/vad.md).
 
+HiP-AD's AlpaSim cell (`results/alpasim/hipad/20261129T112414-6dce72`, valid) is
+driven the same way, by VAD's profile flag for flag: the same 30 scenes, the same
+nuScenes rig every 0.5 s, asked every 0.5 s (its 2 Hz). It takes no command: its
+target point comes from the route AlpaSim sends. It was trained only in CARLA, so
+these scenes are zero-shot. See [docs/models/hipad.md](../models/hipad.md).
+
 Qwen-Drive's AlpaSim cell is the same 30 scenes, referee scorer and 20 Hz
 control step, driven through **paddock's bridge** with three f-theta cameras and
 a model call every **0.5 s**, its declared `planning_hz` 2.0. Ranked with the
@@ -811,6 +820,23 @@ driver's setting, scored 0.7001 (`20261027T215528-d231d8`, superseded by the
 2 Hz run): 17 of 30 scenes at full score against 8, with five at-fault
 collisions in both. The 1.5 s run ran on simulator image `6dad7728`, where the
 one-camera rows ran on `1e0d5fea`. See `docs/models/qwendrive.md#on-alpasim-through-the-bridge`.
+
+⊕ SimLingo's AlpaSim cell (`results/alpasim/simlingo/20261125T092602-ca014b`, valid) is the
+same 30 scenes, referee scorer and 20 Hz control step, driven through **paddock's bridge**.
+SimLingo was trained only in CARLA, so these scenes are zero-shot. Its one camera is
+re-rendered as its CARLA agent's: a 1024x512 pinhole 110 deg across, from the scene's front-camera
+pose (`driver/paddock_bridge_simlingo.yaml` in its model folder). It is asked every 0.1 s, with
+AlpaSim's route as its two target points, and its 2.5 s plan is padded with its last position to
+the 3 s the bridge drives (mark P). `scene_score` 0.5966, +0.1090 against the floor: 0.8004 on the
+first ten scenes and 0.4947 on the twenty extra. Off-road is where it loses: 9 of 30 scenes (8 of
+them on the twenty extra), against 2 at-fault collisions. The run was resumed: 29 scenes came from
+earlier attempts and are recorded in `run.json`. `run.json` names paddock at `879b3ed`, the last
+attempt's commit; the other 29 scenes ran at earlier commits that lack the route fix (`4fec242`),
+which drops the empty (NaN) points AlpaSim pads a route's end with. Every scene ran on simulator
+image `alpasim-base:0.134.0` (`ab16bc78`), not the `1e0d5fea` of the one-camera rows or the
+`6dad7728` of Qwen-Drive's and Alpamayo 1.5's. Its scenes' `eval-config.yaml` has md5 `9a5ada9f…`,
+not the `68cf4aaa…` below; the two files have not been compared line by line. See
+`docs/models/simlingo.md#alpasim`.
 
 ### AlpaSim (nuRec)
 
@@ -834,12 +860,14 @@ support matrix quotes — the same drivers under the same referee score:
 | Alpamayo 1.5, through the bridge | `4cam-20Hz` | **0.7952** | **+0.3076** | 0.8434 | 0.657 | 1 / 30 | 3 / 30 | 4 / 30 |
 | OpenPilot | `1cam-20Hz` | 0.7726 | +0.2850 | 0.7238 | 0.671 | 0 / 30 | 6 / 30 | 3 / 30 |
 | VisionPilot | `1cam-20Hz` | 0.6289 | **+0.1413** | 0.6355 | 0.570 | 4 / 30 | 11 / 30 | 1 / 30 |
+| SimLingo ⊕, through the bridge | `1cam-20Hz` | 0.5966 | +0.1090 | 0.6851 | 0.482 | 2 / 30 | 5 / 30 | 9 / 30 |
 | Qwen-Drive, through the bridge, a call every 0.5 s | `3cam-20Hz` | 0.5350 | +0.0474 | 0.6022 | 0.564 | 5 / 30 | 13 / 30 | 3 / 30 |
 | *floor* | *`1cam-20Hz`* | *0.4876* | *—* | *0.5411* | *0.447* | *2 / 30* | *8 / 30* | *5 / 30* |
 | Alpamayo 2 Edge, through the bridge | `6cam-20Hz` | 0.4366 | −0.0510 | 0.6279 | 0.370 | 7 / 30 | 7 / 30 | 6 / 30 |
 | METEOR ⬡ | `6cam-20Hz` | 0.4232 | −0.0644 | 0.4301 | 0.469 | 1 / 30 | 10 / 30 | 5 / 30 |
 | Drive-JEPA | `1cam-20Hz` | 0.4209 | −0.0667 | 0.5091 | 0.465 | 7 / 30 | 12 / 30 | 5 / 30 |
 | VAD ⬣ | `6cam-2Hz` | 0.3455 | −0.1420 | 0.3975 | 0.331 | 5 / 30 | 15 / 30 | 7 / 30 |
+| HiP-AD ⬣ | `6cam-2Hz` | 0.3282 | −0.1594 | 0.4774 | 0.321 | 9 / 30 | 11 / 30 | 6 / 30 |
 | UniAD ⬣ | `6cam-2Hz` | 0.2841 | −0.2035 | 0.4151 | 0.337 | 3 / 30 | 8 / 30 | 13 / 30 |
 | AutoE2E ⬢ | `6cam-20Hz` | 0.1694 | −0.3182 | 0.2867 | 0.121 | 9 / 30 | 10 / 30 | 7 / 30 |
 
@@ -867,6 +895,7 @@ and every row is read against the one constant-velocity floor.
 | OpenPilot | `1cam-20Hz` | 0.9566 | **+0.0716** | 0.9010 | 0.777 | 0 / 10 | 1 / 10 | 0 / 10 |
 | *floor* | *`1cam-20Hz`* | *0.8850* | *—* | *0.8290* | *0.654* | *0 / 10* | *2 / 10* | *0 / 10* |
 | VisionPilot | `1cam-20Hz` | 0.8488 | −0.0362 | 0.8202 | 0.699 | 1 / 10 | 3 / 10 | 0 / 10 |
+| SimLingo ⊕ | `1cam-20Hz` | 0.8004 | −0.0846 | 0.7468 | 0.625 | 0 / 10 | 3 / 10 | 1 / 10 |
 | Drive-JEPA | `1cam-20Hz` | 0.5030 | **−0.3820** | 0.5652 | 0.462 | 2 / 10 | 4 / 10 | 1 / 10 |
 | Alpamayo 1.5 | `4cam-20Hz` | 0.9000 | +0.0150 | 0.9603 | 0.740 | 1 / 10 | 1 / 10 | 0 / 10 |
 | METEOR ⬡ | `6cam-20Hz` | 0.6869 | −0.1981 | 0.6073 | 0.589 | 0 / 10 | 3 / 10 | 0 / 10 |

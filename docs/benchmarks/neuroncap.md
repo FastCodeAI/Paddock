@@ -8,7 +8,7 @@
 | Dataset | `nuscenes` |
 | Primary metric | `ncap_score` |
 | Adapter | [`adapters/benchmarks/neuroncap/`](../../src/paddock/adapters/benchmarks/neuroncap/) |
-| Models paddock can run on it | [alpamayo15](../models/alpamayo15.md), [alpamayo2edge](../models/alpamayo2edge.md), [autoe2e](../models/autoe2e.md), [drivejepa](../models/drivejepa.md), [hipad](../models/hipad.md), [meteor](../models/meteor.md), [openpilot](../models/openpilot.md), [qwendrive](../models/qwendrive.md), [uniad](../models/uniad.md), [vad](../models/vad.md), [visionpilot](../models/visionpilot.md), [wajepa](../models/wajepa.md) |
+| Models paddock can run on it | [alpamayo15](../models/alpamayo15.md), [alpamayo2edge](../models/alpamayo2edge.md), [autoe2e](../models/autoe2e.md), [drivejepa](../models/drivejepa.md), [hipad](../models/hipad.md), [meteor](../models/meteor.md), [openpilot](../models/openpilot.md), [qwendrive](../models/qwendrive.md), [simlingo](../models/simlingo.md), [uniad](../models/uniad.md), [vad](../models/vad.md), [visionpilot](../models/visionpilot.md), [wajepa](../models/wajepa.md) |
 
 <!-- /summary -->
 
@@ -781,7 +781,9 @@ all 200 runs. Runs are seeded 0-9, so every model met identical scenario jitter.
 | METEOR | 2.44 ±2.42 | 3.20 ±2.39 | 2.50 ±2.50 | **2.64** | 48.0% |
 | Qwen-Drive 1.0 | 2.71 ±1.73 | 1.52 ±1.49 | 3.00 ±2.04 | **2.49** | 69.0% |
 | UniAD ⊡ | 3.23 ±2.29 | 0.77 ±1.52 | 1.62 ±2.34 | **2.21** | 59.0% |
+| SimLingo ⊕ | 2.72 ±2.19 | 1.18 ±1.93 | 1.00 ±2.00 | **1.91** | 68.0% |
 | VisionPilot | 2.39 ±1.63 | 1.11 ±1.39 | 0.05 ±0.13 | **1.49** | 86.0% |
+| HiP-AD ⊛ | 1.19 ±1.30 | 0.76 ±0.82 | 1.59 ±2.04 | **1.18** | 91.0% |
 | VAD ⊡ | 0.75 ±1.53 | 0.11 ±0.71 | 1.66 ±2.32 | **0.82** | 87.0% |
 | Baseline (Constant Velocity) § | 0.95 ±1.11 | 0.33 ±0.42 | 0.17 ±0.71 | **0.60** | 97.0% |
 
@@ -796,6 +798,21 @@ while the selection stage was off by default: 5.00 / 2.51 / 4.01, overall 4.13, 
 run. The camera-blind run (`20260905T220225-f11ac0`) scored 4.23 / 2.42 / 3.39, overall 3.57,
 with 45.5% collisions. Paired over the 20 scenario-scene pairs the fix is worth
 +0.56 (SE 0.44, t 1.28), mostly stationary (+0.77, SE 0.30) and side.
+
+⊛ **HiP-AD** (run `20261128T150508-58b370`), its Bench2Drive checkpoint, trained only in CARLA, so zero-shot on
+these rendered nuScenes scenes. It is given the six surround cameras and, as for UniAD and VAD, stepped every
+0.5 s, the 2 Hz its memory was trained at, the 0.1 s calls in between answered from the plan it holds; it plans
+3 s, the six waypoints sent. neuroNCAP sends no route, so its target point comes from the command. Overall
+1.18, between VisionPilot (1.49) and VAD (0.82), and it collides in 182 of 200 runs (91%), more than any model
+but the constant-velocity floor (97%). Side is its best column (1.59, 38 of 50 colliding); frontal is where it
+goes (0.76, 49 of 50) ([docs/models/hipad.md](../models/hipad.md#neuroncap)).
+
+⊕ **SimLingo** (run `20261127T150658-2d979d`), trained only in CARLA, so zero-shot on these rendered nuScenes
+scenes. It is fed CAM_FRONT placed at its true scale in its 110 deg frame, through the intrinsics every request
+carries, and asked on every 0.1 s step, as every model here is; its 2.5 s plan is padded with its last position
+to the 3 s sent. Overall 1.91, between UniAD (2.21) and VisionPilot (1.49), with collisions in 68% of runs. The
+stationary column is its best (2.72); frontal and side (1.18 and 1.00) are where it goes, 80% of those runs
+ending in a collision ([docs/models/simlingo.md](../models/simlingo.md#neuroncap)).
 
 **Alpamayo 2 Edge** (run `20261111T231934-33adca`) plans 64 points 0.1 s apart; the engine is sent
 its own points at 0.5 ... 3.0 s, every fifth (`Trajectory.to_wire`), the six it drives
