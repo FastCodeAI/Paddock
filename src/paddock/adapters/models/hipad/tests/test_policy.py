@@ -181,7 +181,50 @@ def test_the_adapter_obeys_the_policy_contract() -> None:
 def test_the_declaration_matches_the_policy() -> None:
     """model.yaml's cameras, plan grid, rate and settings are the ones the policy reads."""
     spec = Registry.load().models["hipad"]
-    assert tuple(spec.cameras) == hi.CAMERAS == POLICY.cameras
+    assert tuple(spec.cameras) == hi.OWN_CAMERAS + hi.CAMERAS == POLICY.cameras
+    assert POLICY.camera_slots == hi.CAMERAS
     assert spec.waypoint_dt == bp.PLAN_DT and spec.horizon_s == bp.PLAN_DT * bp.PLAN_STEPS
     assert spec.planning_hz == 1 / bp.PLAN_DT, "its temporal memory steps 0.5 s at a time"
     assert {POLICY.config_env, POLICY.checkpoint_env, "HIPAD_REPO"} <= set(spec.runtime.env)
+
+
+# -- its own cameras on Bench2Drive -------------------------------------------------------------------
+
+
+def test_paddocks_bench2drive_renders_hipad_its_own_rig() -> None:
+    """CAM_HIPAD_* are Bench2Drive's own six, mounted and sized as its dataset was recorded."""
+    from paddock.adapters.benchmarks.bench2drive import rig
+
+    ranked = rig.cameras(rig.DEFAULT)
+    own = rig.cameras("bench2drive")
+    for mine, slot in zip(hi.OWN_CAMERAS, hi.CAMERAS, strict=True):
+        assert ranked[mine] == own[slot]
+        assert ranked[mine]["size"] == [1600, 900]
+    # Paddock's own six, which every other model is driven through, are not moved.
+    assert ranked["CAM_FRONT"]["size"] == [800, 450]
+
+
+def _views(cameras: tuple[str, ...], tag: float) -> conformance.Observation:
+    obs = conformance.synthetic_observation(cameras=cameras)
+    for i, camera in enumerate(cameras):
+        obs.camera2ego[camera] = np.full((4, 4), tag + i)
+        obs.camera2image[camera] = np.full((3, 3), tag + i)
+    return obs
+
+
+def test_its_own_cameras_fill_its_six_slots_where_a_source_sends_them() -> None:
+    obs = _views(hi.OWN_CAMERAS + hi.CAMERAS, 0.0)
+    mapped = hi.own_rig(obs)
+    assert set(mapped.images) == set(hi.CAMERAS)
+    for i, slot in enumerate(hi.CAMERAS):
+        assert mapped.images[slot] is obs.images[hi.OWN_CAMERAS[i]]
+        np.testing.assert_array_equal(mapped.camera2ego[slot], obs.camera2ego[hi.OWN_CAMERAS[i]])
+        np.testing.assert_array_equal(mapped.camera2image[slot], obs.camera2image[hi.OWN_CAMERAS[i]])
+
+
+def test_a_source_without_all_six_of_its_own_cameras_is_used_as_sent() -> None:
+    """Every benchmark but paddock's Bench2Drive: nuScenes' six, or comma2k19's one with the rest black."""
+    paddock_six = _views(hi.CAMERAS, 0.0)
+    assert hi.own_rig(paddock_six) is paddock_six
+    partial = _views(hi.OWN_CAMERAS[:5] + hi.CAMERAS, 0.0)
+    assert hi.own_rig(partial) is partial

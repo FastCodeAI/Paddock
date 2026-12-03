@@ -62,7 +62,10 @@ def repoint(value: Any, old: str, new: str) -> Any:
 
 
 class HiPADPolicy(bp.BevPlannerPolicy):
-    cameras = hi.CAMERAS
+    # Its own Bench2Drive cameras first, where a source renders them (paddock's Bench2Drive); paddock's
+    # six (nuScenes') everywhere else. Either set fills the same six slots (`inputs.own_rig`).
+    cameras = hi.OWN_CAMERAS + hi.CAMERAS
+    camera_slots = hi.CAMERAS
     config_env = "HIPAD_CONFIG"
     checkpoint_env = "HIPAD_CHECKPOINT"
     horizon_env = "HIPAD_HORIZON_S"
@@ -75,7 +78,7 @@ class HiPADPolicy(bp.BevPlannerPolicy):
 
     def _prepare_frame(self, obs: Observation):
         # HiP-AD trained in one lidar mount only (`inputs.LIDAR2EGO`): a source's own lidar is not used.
-        return super()._prepare_frame(dataclasses.replace(obs, lidar2ego=None))
+        return super()._prepare_frame(dataclasses.replace(hi.own_rig(obs), lidar2ego=None))
 
     # -- the model's code base ----------------------------------------------
 
@@ -139,7 +142,7 @@ class HiPADPolicy(bp.BevPlannerPolicy):
         """What the agent's ``run_step`` hands its pipeline, from a paddock observation."""
         views = self._views(obs, self._frame)
         images, projections, lidar2cams = [], [], []
-        for camera, (image, k) in zip(self.cameras, views):  # noqa: B905 - runs on Python 3.9
+        for camera, (image, k) in zip(self.slots, views):  # noqa: B905 - runs on Python 3.9
             images.append(image)
             projections.append(bp.lidar2img(k, obs.camera2ego[camera], lidar2ego))
             lidar2cams.append(np.linalg.inv(obs.camera2ego[camera]) @ lidar2ego)
@@ -175,7 +178,7 @@ class HiPADPolicy(bp.BevPlannerPolicy):
             "l2g_r_mat": lidar2global[:3, :3],
             "l2g_t": lidar2global[:3, 3],
             "lidar2global": lidar2global,
-            "image_wh": np.array([hi.FINAL_SIZE for _ in self.cameras], dtype=np.float32),
+            "image_wh": np.array([hi.FINAL_SIZE for _ in self.slots], dtype=np.float32),
         }
 
     def _prepare(self, results: dict[str, Any]) -> dict[str, Any]:  # pragma: no cover - model env only

@@ -7,7 +7,7 @@
 | Upstream | [nullmax-vision/HiP-AD](https://github.com/nullmax-vision/HiP-AD) at `9610ed8` |
 | Adapter | [`adapters/models/hipad/`](../../src/paddock/adapters/models/hipad/) |
 | Environment | conda, Python 3.9 |
-| Cameras | `CAM_FRONT`, `CAM_FRONT_LEFT`, `CAM_FRONT_RIGHT`, `CAM_BACK`, `CAM_BACK_LEFT`, `CAM_BACK_RIGHT` |
+| Cameras | `CAM_HIPAD_FRONT`, `CAM_HIPAD_FRONT_LEFT`, `CAM_HIPAD_FRONT_RIGHT`, `CAM_HIPAD_BACK`, `CAM_HIPAD_BACK_LEFT`, `CAM_HIPAD_BACK_RIGHT`, `CAM_FRONT`, `CAM_FRONT_LEFT`, `CAM_FRONT_RIGHT`, `CAM_BACK`, `CAM_BACK_LEFT`, `CAM_BACK_RIGHT` |
 | Plan | waypoints, 0.5 s apart, 3 s ahead |
 | Paddock can run it on | [bench2drive](../benchmarks/bench2drive.md), [hugsim](../benchmarks/hugsim.md), [neuroncap](../benchmarks/neuroncap.md), [alpasim](../benchmarks/alpasim.md), [nuscenes](../benchmarks/nuscenes.md), [kitscenes](../benchmarks/kitscenes.md), [comma2k19](../benchmarks/comma2k19.md), [navsim](../benchmarks/navsim.md), [navsim_v1](../benchmarks/navsim_v1.md), [navhard](../benchmarks/navhard.md), [nuplan](../benchmarks/nuplan.md) |
 
@@ -80,9 +80,14 @@ file loader, fp16, the plugin imported from `plugin_dir`) and feeds it what it f
 - **The target point without a route.** Only Bench2Drive and AlpaSim send a route. Everywhere else the
   target point comes from the command: 20 m ahead, turned 45 degrees towards a LEFT or RIGHT, or 3.5 m to
   the side for a lane change (`inputs.command_target_point`). HiP-AD never trained with such a point.
-- **The camera rig on Bench2Drive.** Ranked runs use paddock's rig (`bench2drive/rig.py`), the same for
-  every model: 800x450 and mounted where HiP-AD's training rig is not. The projections follow the real
-  mounts. `camera_rig = "bench2drive"` drives HiP-AD's own rig, as a `valid: false` check.
+- **The cameras on Bench2Drive are HiP-AD's own, not paddock's six.** Paddock's six cameras follow
+  nuScenes' rig, which UniAD and VAD trained on. HiP-AD trained on Bench2Drive's data, recorded through
+  Bench2Drive's own rig: the same six views, at 1600x900, 1.6 m up and mounted elsewhere. So paddock's
+  Bench2Drive renders HiP-AD that rig, as `CAM_HIPAD_FRONT` and the other five (`bench2drive/rig.py`), the
+  way it renders SimLingo its own camera and openpilot its own pair; no other model sees them, and a run
+  with them ranks. `inputs.own_rig` puts them in HiP-AD's six slots. Every other source has only
+  paddock's six names, which HiP-AD also declares, and drives through those as before. Bench2Drive draws
+  both sets, twelve cameras, because a model's declared cameras are all rendered there.
 
 ## Benchmarks
 
@@ -183,6 +188,10 @@ Not in this pull request.
   temporal memory is fed what HiP-AD's own code feeds it. Plans are not bit-equal: fp16 and flash-attention
   are not bit-reproducible, and the memory carries the rounding on (one run differed by up to 4 cm; two
   runs of one model on one KITScenes set by up to 0.17 m). Run 26 Nov 2026. **verified**
+  Run again 3 Dec 2026 with the adapter fed the cameras paddock's Bench2Drive now sends it: its own six
+  (`CAM_HIPAD_*`, at Bench2Drive's mounts) beside paddock's six at paddock's mounts, on six frames of
+  nuScenes' `samples/`. Every input equal again, the projections exactly, so the adapter drove through its
+  own six; every plan within 1.4e-3 m. **verified**
 - **Paddock's own env** (`tests/test_policy.py`, in `make check`): the command and lane-change mapping,
   the route planner's choice of target point, the stand-in target points, the axes, the image pipeline's
   numbers, and the policy contract on a stub model.
