@@ -91,6 +91,19 @@ from paddock.policy.protocol import (
 
 SERVER = os.environ.get("PADDOCK_NODE_URL", "http://127.0.0.1:9000")
 CAMS = [c.strip() for c in os.environ.get("PADDOCK_CAMERAS", "CAM_FRONT").split(",") if c.strip()]
+
+
+def _own_first(cams: list) -> list:
+    """`cams` less each paddock camera the model also declares its own of (CAM_HIPAD_FRONT for CAM_FRONT).
+
+    A model that declares its own cameras reads them here and paddock's only on sources without them;
+    rendering both would ask the leaderboard for 12 RGB cameras, past its 8 (agent_wrapper.py).
+    """
+    own = {"CAM_" + c[len("CAM_HIPAD_") :] for c in cams if c.startswith("CAM_HIPAD_")}
+    return [c for c in cams if c not in own]
+
+
+CAMS = _own_first(CAMS)
 WAYPOINT_DT = float(os.environ.get("PADDOCK_WAYPOINT_DT", "0.5"))
 RECORD_DIR = os.environ.get("PADDOCK_RECORD_DIR") or None
 #: "1": also keep each tick's whole request under RECORD_DIR/inputs/ (recorder.write_inputs)
