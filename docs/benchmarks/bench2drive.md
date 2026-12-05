@@ -136,7 +136,11 @@ So do the `stop_*` settings, whose rules the run's notes also state, and a
 (`model.yaml`, `capabilities`). The client asks the node once per
 1/`planning_hz` seconds and follows the last plan unchanged in between; a model
 without it is asked every 0.05 s tick. Drive-JEPA declares 2 Hz, Qwen-Drive 2 Hz, AutoE2E 10 Hz,
-METEOR 5 Hz, Alpamayo 1.5 10 Hz, Alpamayo 2 Edge 10 Hz, UniAD and VAD 2 Hz. The rate is
+METEOR 5 Hz, Alpamayo 1.5 10 Hz, Alpamayo 2 Edge 10 Hz, UniAD and VAD 2 Hz. A model's own
+`bench2drive.yaml`, beside its `model.yaml`, may set another rate for Bench2Drive alone (`planning_hz`, 0
+for every tick; any other key is refused): HiP-AD's asks it every tick, as its own CARLA agent runs, and
+there its node also sends the control its agent's own PID computes (`extras["native_control"]`), which
+the client applies as it is (docs/models/hipad.md). The rate is
 recorded as `config.infer_hz` and hashed into the run id, and the host's
 `PADDOCK_INFER_HZ` overrides it for every model. Where that replaces the model's
 own rate, the run records the declared rate beside it (`config.planning_hz`) and

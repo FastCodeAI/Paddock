@@ -43,14 +43,20 @@ CAMERAS = (
 OWN_CAMERAS = tuple("CAM_HIPAD_" + camera[len("CAM_") :] for camera in CAMERAS)
 
 
+def has_own_rig(obs: Observation) -> bool:
+    """Whether `obs` sends all six of HiP-AD's own cameras, each with its calibration: paddock's
+    Bench2Drive, and no other source."""
+    have = set(obs.images) | set(obs.image_paths)
+    return all(own in have and own in obs.camera2ego and own in obs.camera2image for own in OWN_CAMERAS)
+
+
 def own_rig(obs: Observation) -> Observation:
     """`obs` with HiP-AD's own cameras in its six slots, where the source sends all six of them.
 
     Each one's image (or path) and calibration replace the paddock camera of the same slot; a source
     without all six is returned unchanged, so every other benchmark drives through its own cameras.
     """
-    have = set(obs.images) | set(obs.image_paths)
-    if not all(own in have and own in obs.camera2ego and own in obs.camera2image for own in OWN_CAMERAS):
+    if not has_own_rig(obs):
         return obs
 
     def moved(table):
@@ -253,4 +259,52 @@ def aug_config(load_size=LOAD_SIZE, final_size=FINAL_SIZE) -> dict[str, Any]:
         "flip": False,
         "rotate": 0,
         "rotate_3d": 0,
+    }
+
+
+# -- Bench2Drive, driven as its own agent drives it -------------------------------------------------------
+
+#: The plans the agent's controller follows (``run_step``): speed from the 5 Hz plan by time (six points
+#: 0.2 s apart), steering from the plan by distance (six points 2 m apart), both in the lidar frame.
+AGENT_SPEED_PLAN = "plan_speed_5hz"
+AGENT_PATH_PLAN = "plan_spat_2m"
+#: The agent's PIDController, as its ``setup`` builds it; the class is the repo's own
+#: (``team_code/pid_controller.py``), loaded by the policy.
+AGENT_PID = {
+    "turn_KP": 1.0,
+    "turn_KI": 0.75,
+    "turn_KD": 0.0,
+    "turn_n": 10,
+    "speed_KP": 5.0,
+    "speed_KI": 0.5,
+    "speed_KD": 1.0,
+    "speed_n": 10,
+    "waypoint_time": 0.2,
+}
+#: The agent's throttle ceiling (``run_step``: ``np.clip(throttle, 0, 0.75)``).
+AGENT_MAX_THROTTLE = 0.75
+
+
+def agent_control(pid: Any, speed_plan: np.ndarray, path_plan: np.ndarray, speed: float, target) -> dict:
+    """The control the agent's ``run_step`` hands CARLA: its PID on its two plans, then its own rules --
+    a brake under 0.05 is none, throttle above the brake releases it, throttle at most 0.75.
+
+    `pid` is one ``PIDController`` for the whole route (its windows carry over ticks); `speed` the
+    speedometer's m/s; `target` the target point it was fed, in the lidar frame (the PID reads it, then
+    does not aim at it).
+    """
+    # The plans as the model returned them (dtype and all), as the agent passes them on.
+    steer, throttle, brake, meta = pid.control_pid(
+        np.asarray(speed_plan).reshape(-1, 2), np.asarray(path_plan).reshape(-1, 2), np.float64(speed), target
+    )
+    brake = float(brake)
+    if brake < 0.05:
+        brake = 0.0
+    if float(throttle) > brake:
+        brake = 0.0
+    return {
+        "steer": float(np.clip(float(steer), -1.0, 1.0)),
+        "throttle": float(np.clip(float(throttle), 0.0, AGENT_MAX_THROTTLE)),
+        "brake": float(np.clip(brake, 0.0, 1.0)),
+        "desired_speed": float(meta["desired_speed"]),
     }

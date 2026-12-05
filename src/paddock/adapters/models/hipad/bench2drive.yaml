@@ -1,0 +1,7 @@
+# HiP-AD on paddock's Bench2Drive (bench2drive/harness.py, model_planning_hz).
+#
+# Asked on every 20 Hz tick, as its own CARLA agent runs it (team_code/hipad_b2d_agent.py). There the node
+# runs it as that agent does -- closed-loop memory, a model step each call, its own PID on its own plans
+# (policy.py, *Bench2Drive*) -- and paddock's client applies the control it returns. Everywhere else it
+# plans at model.yaml's 2 Hz.
+planning_hz: 0

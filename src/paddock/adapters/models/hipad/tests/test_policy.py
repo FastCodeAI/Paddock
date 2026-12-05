@@ -146,8 +146,22 @@ def test_the_authors_path_is_moved_to_the_checkout() -> None:
 # -- the policy contract and its declaration ----------------------------------------------------------
 
 
+class FakePID:
+    """The agent's PIDController's interface: records what it is fed, answers a fixed control."""
+
+    def __init__(self, **gains) -> None:
+        self.gains, self.fed = gains, []
+
+    def control_pid(self, speed_plan, path_plan, speed, target):
+        self.fed.append((speed_plan, path_plan, speed, target))
+        return 1.4, 0.9, False, {"desired_speed": np.float64(6.0)}
+
+
 class StubHiPAD(POLICY):
-    """The adapter with the model replaced: plans 4 m every 0.5 s ahead in the lidar frame."""
+    """The adapter with the model replaced: plans 4 m every 0.5 s ahead in the lidar frame, and the two
+    plans its agent's PID reads (paddock's Bench2Drive)."""
+
+    _pid_class = FakePID
 
     def __init__(self) -> None:
         super().__init__()
@@ -166,9 +180,14 @@ class StubHiPAD(POLICY):
         return results
 
     def _run(self, prepared, results):
+        self.agent_plans = (np.full((6, 2), 1.0), np.full((6, 2), 2.0))
+        self.agent_target = np.array([0.0, 30.0])
         return self._forward(prepared)
 
     def _reset_model(self) -> None:
+        pass
+
+    def _switch_memory(self, on: bool) -> None:
         pass
 
 
@@ -228,3 +247,83 @@ def test_a_source_without_all_six_of_its_own_cameras_is_used_as_sent() -> None:
     assert hi.own_rig(paddock_six) is paddock_six
     partial = _views(hi.OWN_CAMERAS[:5] + hi.CAMERAS, 0.0)
     assert hi.own_rig(partial) is partial
+
+
+# -- Bench2Drive, driven as its own agent drives it -----------------------------------------------------
+
+
+class StubAgentHiPAD(StubHiPAD):
+    """The stub, counting its model steps and memory switches."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.forwards, self.switches = 0, []
+
+    def _run(self, prepared, results):
+        self.forwards += 1
+        return super()._run(prepared, results)
+
+    def _switch_memory(self, on: bool) -> None:
+        self.switches.append(on)
+
+
+def _ticks(cameras: tuple[str, ...], n: int, dt_s: float = 0.05):
+    for i in range(n):
+        obs = _views(cameras, 0.0)
+        obs.timestamp_us = int(i * dt_s * 1e6)
+        yield obs
+
+
+def test_on_bench2drive_it_steps_on_every_tick_and_sends_its_agents_control() -> None:
+    """Its own six cameras arrive only from paddock's Bench2Drive: there the agent's closed-loop memory, a
+    model step on every tick, and its PID, one for the route, on its own two plans."""
+    policy = StubAgentHiPAD()
+    policy.load()
+    policy.reset()
+    replies = [policy.infer(obs) for obs in _ticks(hi.OWN_CAMERAS + hi.CAMERAS, 5)]
+    assert policy.forwards == 5, "no plan held between ticks"
+    assert policy.closed_loop and policy.switches == [True]
+    assert policy.pid.gains == hi.AGENT_PID and len(policy.pid.fed) == 5, "one controller for the route"
+    speed_plan, path_plan, _, target = policy.pid.fed[-1]
+    assert speed_plan[0, 0] == 1.0 and path_plan[0, 0] == 2.0 and target.tolist() == [0.0, 30.0]
+    # The agent's rules: steer clipped to 1, throttle to 0.75, no brake (False) is 0.
+    assert replies[-1].extras["native_control"] == {
+        "steer": 1.0,
+        "throttle": 0.75,
+        "brake": 0.0,
+        "desired_speed": 6.0,
+    }
+
+
+def test_elsewhere_it_plans_at_2hz_on_one_memory_and_sends_no_control() -> None:
+    """Every other source sends paddock's six: unchanged, a model step every 0.5 s, the plan held between."""
+    policy = StubAgentHiPAD()
+    policy.load()
+    policy.reset()
+    replies = [policy.infer(obs) for obs in _ticks(hi.CAMERAS, 10)]
+    assert policy.forwards == 1 and not policy.closed_loop and policy.switches == []
+    assert all("native_control" not in (r.extras or {}) for r in replies)
+
+
+@pytest.mark.parametrize(
+    ("answer", "expected"),
+    [
+        ((0.2, 0.3, True), (0.2, 0.3, 1.0)),  # throttle under the brake leaves it on
+        ((0.2, 0.0, 0.03), (0.2, 0.0, 0.0)),  # a brake under 0.05 is none
+        ((-1.7, 0.9, 0.5), (-1.0, 0.75, 0.0)),  # throttle above the brake releases it; clips
+    ],
+)
+def test_the_agents_rules_on_its_pids_answer(answer, expected) -> None:
+    class Answers(FakePID):
+        def control_pid(self, *fed):
+            return (*answer, {"desired_speed": np.float64(3.0)})
+
+    control = hi.agent_control(Answers(), np.zeros((6, 2)), np.zeros((6, 2)), 4.0, np.zeros(2))
+    assert (control["steer"], control["throttle"], control["brake"]) == expected
+
+
+def test_bench2drive_asks_it_on_every_tick() -> None:
+    from paddock.adapters.benchmarks.bench2drive.harness import model_planning_hz
+
+    assert model_planning_hz("hipad", 2.0) == 0.0
+    assert model_planning_hz("vad", 2.0) == 2.0, "no profile: model.yaml's rate"

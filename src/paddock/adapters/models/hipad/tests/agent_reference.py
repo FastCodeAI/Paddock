@@ -15,12 +15,12 @@ compass, speedometer and the six cameras, as CARLA would hand them. The adapter 
 as paddock's Bench2Drive client sends it: the rig's calibration as ``agent.py`` builds it, the pose, and
 the route around the car.
 
-Compared on every frame: the camera projections, the image tensor, the command, the target point, the
-frame's pose and its timestamp; and on every frame, the plan. HiP-AD's agent keeps ten temporal memories
-(``with_close_loop``), each stepped every tenth call; the adapter keeps one, stepped every call (policy.py,
-*Rate*). Here the agent
-is switched to one memory after it is built, so both step one memory 0.5 s at a time and every plan is
-comparable: the frames after the first check what the memory is fed, its timestamps and poses.
+The frames come one CARLA tick (0.05 s) apart, as paddock's Bench2Drive asks HiP-AD on every tick, and
+there the adapter runs as the agent does (policy.py, *Bench2Drive*): ten temporal memories
+(``with_close_loop``), a model step on every tick, and the agent's PID on its two plans. Compared on every
+frame: the camera projections, the image tensor, the command, the target point and the frame's pose; the
+three plans (``plan_speed_2hz``, and the ``plan_speed_5hz`` and ``plan_spat_2m`` the PID reads); and the
+steer, throttle and brake each side hands CARLA.
 """
 
 from __future__ import annotations
@@ -38,7 +38,7 @@ import numpy as np
 CAMERAS = ("CAM_FRONT", "CAM_FRONT_LEFT", "CAM_FRONT_RIGHT", "CAM_BACK", "CAM_BACK_LEFT", "CAM_BACK_RIGHT")
 EARTH_RADIUS = 6378137.0
 SPEED = 5.0
-TICKS_PER_FRAME = 10  # 0.5 s at CARLA's 20 Hz
+TICKS_PER_FRAME = 1  # every 20 Hz CARLA tick, as paddock's Bench2Drive asks HiP-AD (bench2drive.yaml)
 
 
 def _stub_carla() -> None:
@@ -97,7 +97,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("repo")
     parser.add_argument("checkpoint")
     parser.add_argument("frames_dir")
-    parser.add_argument("--frames", type=int, default=6)
+    parser.add_argument("--frames", type=int, default=12)
     args = parser.parse_args(argv)
 
     import cv2
@@ -105,7 +105,7 @@ def main(argv: list[str] | None = None) -> int:
 
     from paddock.adapters.benchmarks.bench2drive import rig as rigs
     from paddock.adapters.models.hipad.policy import HiPADPolicy
-    from paddock.policy.protocol import Command, Observation
+    from paddock.policy.protocol import CANBUS_VELOCITY, Command, Observation
 
     repo = Path(args.repo)
     frames = {camera: sorted((Path(args.frames_dir) / camera).iterdir())[: args.frames] for camera in CAMERAS}
@@ -135,10 +135,6 @@ def main(argv: list[str] | None = None) -> int:
     agent_module.Config.fromfile = staticmethod(fromfile)
     agent = agent_module.SparseAgent()
     agent.setup(f"{config}+{args.checkpoint}+reference")
-    # One temporal memory, as the adapter runs HiP-AD (policy.py, *Rate*): HiP-AD's own open-loop mode.
-    head = agent.model.head.onedecoder_head
-    head.with_close_loop = False
-    head.init_instance_bank_list()
     agent.lat_ref, agent.lon_ref = 0.0, 0.0
     # A straight route east (CARLA +x), points 10 m behind to 200 m ahead, every 50 m, LANEFOLLOW.
     route_x = [-10.0, 0.0, 50.0, 100.0, 150.0, 200.0]
@@ -200,7 +196,7 @@ def main(argv: list[str] | None = None) -> int:
             }
         )
         agent.step = step - 1
-        agent.run_step(input_data, step / 20.0)
+        control = agent.run_step(input_data, step / 20.0)
 
         ego2world = np.eye(4)
         ego2world[0, 3] = x
@@ -208,14 +204,14 @@ def main(argv: list[str] | None = None) -> int:
         obs = Observation(
             images={**rgb, **{own[c]: rgb[c] for c in CAMERAS}},
             ego2world=ego2world,
-            canbus=np.zeros(18),
+            canbus=np.eye(18)[CANBUS_VELOCITY] * SPEED,
             timestamp_us=int(step / 20.0 * 1e6),
             command=Command.FOLLOW_REFERENCE,
             camera2image={c: k for c, (k, _) in calibration.items()},
             camera2ego={c: pose for c, (_, pose) in calibration.items()},
             route_xy=route,
         )
-        policy.infer(obs)
+        sent = policy.infer(obs).extras["native_control"]
 
         a, b = seen[-1]["inputs"], fed[-1]["inputs"]
 
@@ -235,16 +231,13 @@ def main(argv: list[str] | None = None) -> int:
         compare("gt_ego_fut_cmd", a["gt_ego_fut_cmd"], b["gt_ego_fut_cmd"], 0)
         compare("target_point", a["target_point"], b["target_point"], 1e-3)
         compare("T_global", a["img_metas"][0]["T_global"], b["img_metas"][0]["T_global"], 1e-6)
-        compare("timestamp", a["timestamp"], b["timestamp"], 1e-9)
-        compare(
-            "plan_speed_2hz",
-            seen[-1]["outputs"][0]["img_bbox"]["plan_speed_2hz"],
-            fed[-1]["outputs"][0]["img_bbox"]["plan_speed_2hz"],
-            # Equal inputs, but not bit-equal plans: fp16 and flash-attention are not bit-reproducible,
-            # and the memory carries a frame's rounding into the next. Two runs of one model on one
-            # KITScenes set differed by up to 0.17 m; a wrong timestamp or pose moves a plan by metres.
-            0.1,
-        )
+        # fp16 and flash-attention are not bit-reproducible, and the memories carry the rounding on.
+        for plan in ("plan_speed_2hz", "plan_speed_5hz", "plan_spat_2m"):
+            compare(
+                plan, seen[-1]["outputs"][0]["img_bbox"][plan], fed[-1]["outputs"][0]["img_bbox"][plan], 0.05
+            )
+        for key in ("steer", "throttle", "brake"):
+            compare(key, getattr(control, key), sent[key], 0.02)
     print("PASS" if not failures else f"FAIL: {', '.join(failures)}")
     return 0 if not failures else 1
 
