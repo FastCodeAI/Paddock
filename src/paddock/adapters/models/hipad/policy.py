@@ -23,6 +23,15 @@ same 0.5 s steps either way; the plan is replaced every 0.5 s instead of every 0
 ``plan_speed_5hz`` the agent's PID controller follows (six points 0.2 s apart, 1.2 s). Paddock's wire
 carries 0.5 s points, and its closed-loop clients each drive a plan with their own controller.
 
+*Bench2Drive.* Where its own six cameras arrive -- paddock's Bench2Drive alone renders them
+(`inputs.has_own_rig`), and asks it on every tick there (``bench2drive.yaml``) -- it is driven as its
+agent drives it: ``with_close_loop`` on, a model step on every call, and the agent's own PID
+(``team_code/pid_controller.py``, loaded from the checkout) on the agent's own two plans,
+``plan_speed_5hz`` for speed and ``plan_spat_2m`` for steering (`inputs.agent_control`). The control
+travels in ``extras["native_control"]`` and paddock's client applies it as it is; the 2 Hz plan above
+still goes with it, for the record. Run through paddock's controller on the 2 Hz plan instead, it scored
+62.8 on 20 routes where its own agent scored 81.9 (docs/models/hipad.md).
+
 *Not the agent's.* The target point where a source has no route (`inputs.command_target_point`); lane
 changes recovered from ``nav_lane_change``, because paddock's Bench2Drive client sends them as STRAIGHT.
 """
@@ -37,7 +46,7 @@ import numpy as np
 
 from paddock.adapters.models.hipad import inputs as hi
 from paddock.adapters.models.uniad import bev_planners as bp
-from paddock.policy.protocol import Observation
+from paddock.policy.protocol import Observation, Trajectory
 
 #: The config's absolute ``project_dir`` at the pinned sha, the authors' own path; its ``data/kmeans``
 #: anchors ship in the repo, so the prefix is moved to the checkout (`repoint`).
@@ -71,10 +80,54 @@ class HiPADPolicy(bp.BevPlannerPolicy):
     horizon_env = "HIPAD_HORIZON_S"
     nominal_lidar2ego = hi.LIDAR2EGO
 
+    #: Whether the model's memory is the agent's closed-loop one (`_use_closed_loop`); built open-loop.
+    closed_loop = False
+
     def _begin_episode(self) -> None:
         super()._begin_episode()
         self.route = hi.RouteTracker()
         self._t0_us: int | None = None
+        #: The agent's controller for this route, made at its first tick on Bench2Drive (`_infer_as_agent`).
+        self.pid: Any = None
+        #: The last step's two plans the agent's controller reads, and the target point it was fed.
+        self.agent_plans: tuple[np.ndarray, np.ndarray] | None = None
+        self.agent_target: np.ndarray | None = None
+
+    def infer(self, obs: Observation):
+        if not hi.has_own_rig(obs):
+            self._use_closed_loop(False)
+            return super().infer(obs)
+        self._use_closed_loop(True)
+        return self._infer_as_agent(obs)
+
+    def _infer_as_agent(self, obs: Observation):
+        """One tick of paddock's Bench2Drive, as the agent's ``run_step``: a model step, then its PID."""
+        if self.model is None:
+            raise RuntimeError("load() must be called before infer()")
+        self._pending = []
+        plan, lidar2ego = self._step(obs)
+        xy = bp.lidar_plan_to_ego(plan, lidar2ego)
+        self._held = (xy, np.asarray(obs.ego2world, dtype=np.float64).copy(), int(obs.timestamp_us))
+        if self.agent_plans is None or self.agent_target is None:
+            raise RuntimeError(f"HiP-AD returned no {hi.AGENT_SPEED_PLAN} and {hi.AGENT_PATH_PLAN} to drive")
+        if self.pid is None:
+            self.pid = self._pid_class(**hi.AGENT_PID)
+        control = hi.agent_control(self.pid, *self.agent_plans, obs.speed, self.agent_target)
+        self.last["native_control"] = control
+        extras: dict[str, Any] = {"native_control": control}
+        record = self.last.get("command_record")
+        if record is not None and record["source"] == "route":
+            extras["route_command"] = record
+        return Trajectory(bp.extend_horizon(xy, bp.PLAN_DT, self.horizon_s), dt=bp.PLAN_DT, extras=extras)
+
+    def _use_closed_loop(self, on: bool) -> None:
+        """Switch the model's memory between open-loop (one bank) and the agent's closed-loop one (ten
+        banks, stepped in turn), emptied either way; nothing to do when it is already so."""
+        if on == self.closed_loop:
+            return
+        self.closed_loop = on
+        if self.model is not None:
+            self._switch_memory(on)
 
     def _prepare_frame(self, obs: Observation):
         # HiP-AD trained in one lidar mount only (`inputs.LIDAR2EGO`): a source's own lidar is not used.
@@ -84,6 +137,7 @@ class HiPADPolicy(bp.BevPlannerPolicy):
 
     def _build(self) -> None:  # pragma: no cover - model environment only
         import importlib
+        import importlib.util
 
         import cv2
         import torch
@@ -122,8 +176,23 @@ class HiPADPolicy(bp.BevPlannerPolicy):
         aug = cfg.data_aug_conf
         self.aug = hi.aug_config((aug["W"], aug["H"]), tuple(aug["final_dim"][::-1]))
         self._torch, self._collate, self._dc, self._cv2 = torch, collate, DataContainer, cv2
+        # The agent's own controller class, from the checkout (*Bench2Drive*); numpy only, no CARLA.
+        spec = importlib.util.spec_from_file_location(
+            "hipad_pid_controller",
+            os.path.join(repo, "bench2drive", "leaderboard", "team_code", "pid_controller.py"),
+        )
+        pid_module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(pid_module)
+        self._pid_class = pid_module.PIDController
 
     def _reset_model(self) -> None:  # pragma: no cover - model environment only
+        reset_hipad_state(self.model)
+
+    def _switch_memory(self, on: bool) -> None:  # pragma: no cover - model environment only
+        head = self.model.head.onedecoder_head
+        reset_hipad_state(self.model)
+        head.with_close_loop = on
+        head.init_instance_bank_list()
         reset_hipad_state(self.model)
 
     def _frame(self, rgb: np.ndarray, k: np.ndarray) -> tuple[np.ndarray, np.ndarray]:  # pragma: no cover
@@ -209,8 +278,12 @@ class HiPADPolicy(bp.BevPlannerPolicy):
                 rescale=True,
                 return_loss=False,
             )
-        plan = outputs[0]["img_bbox"][PLAN_KEY]
-        return plan.float().cpu().numpy().reshape(-1, 2)
+        out = outputs[0]["img_bbox"]
+        if hi.AGENT_SPEED_PLAN in out and hi.AGENT_PATH_PLAN in out:
+            # As the agent takes them for its PID: on the CPU, dtype as returned.
+            self.agent_plans = (out[hi.AGENT_SPEED_PLAN].cpu().numpy(), out[hi.AGENT_PATH_PLAN].cpu().numpy())
+        self.agent_target = np.asarray(results["target_point"])
+        return out[PLAN_KEY].float().cpu().numpy().reshape(-1, 2)
 
 
 def reset_hipad_state(model) -> None:  # pragma: no cover - model environment only

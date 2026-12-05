@@ -848,8 +848,12 @@ class PaddockB2DAgent(AutonomousAgent):
         whole = payload["plan"]
         points = on_grid(whole["waypoints"], float(whole["dt"]), WAYPOINT_DT, N_WAYPOINTS)
         plan = Trajectory(points, dt=WAYPOINT_DT)
-        native = (payload.get("extras") or {}).get("native_long")
-        if native:
+        extras = payload.get("extras") or {}
+        own = extras.get("native_control")
+        native = extras.get("native_long")
+        if own:
+            control, desired_speed = self._control_own(own)
+        elif native:
             control, desired_speed = self._control_native(plan.xy, speed, native)
         else:
             control, desired_speed = self._control(plan.xy, speed)
@@ -1060,6 +1064,22 @@ class PaddockB2DAgent(AutonomousAgent):
         c.throttle = throttle
         c.brake = brake
         return c, desired_speed
+
+    @staticmethod
+    def _control_own(own):
+        """The control a model's own controller computed on the node (``extras["native_control"]``),
+        applied as it is, as that model's own CARLA agent applies it (HiP-AD: its PID on its own plans,
+        hipad/policy.py). Checked first: a NaN or an out-of-range value is an error, not a control CARLA
+        clamps silently."""
+        values = {}
+        for key, (low, high) in (("steer", (-1.0, 1.0)), ("throttle", (0.0, 1.0)), ("brake", (0.0, 1.0))):
+            value = float(own[key])
+            if not (math.isfinite(value) and low <= value <= high):
+                raise ValueError(f"native_control {key}={value!r} is not in [{low:g}, {high:g}]")
+            values[key] = value
+        c = carla.VehicleControl()
+        c.steer, c.throttle, c.brake = values["steer"], values["throttle"], values["brake"]
+        return c, float(own.get("desired_speed", 0.0))
 
     def _control_native(self, wps, speed, native):
         """Model-native longitudinal control (openpilot), structured like its
