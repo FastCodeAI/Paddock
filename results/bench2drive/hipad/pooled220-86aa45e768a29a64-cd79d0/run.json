@@ -258,6 +258,6 @@
   "status": "complete",
   "valid": true,
   "superseded_by": "",
-  "notes": "HiP-AD's one Bench2Drive run 20261205T034303-e7ef06, pooled so its 220 routes hash as the other 220-route rows do 1 of 1 source runs kept no run.json, so their routes are attributed to hipad on the tree they were found in; config.model_env and the rest of config are what 1/1 source runs recorded.",
+  "notes": "HiP-AD (hipad_stage2.pth, its Bench2Drive checkpoint, HiP-AD 9610ed8) on all 220 Bench2Drive routes, 5-7 Dec 2026, at fastcode-shakaal (one RTX PRO 6000 Blackwell, shared with other users' jobs), one paddock run (20261205T034303-e7ef06) resumed until every route scored, from Paddock 6ee0602 (a local commit; its driving code is this record's PR's). Driven as its own agent drives it: asked every 20 Hz tick on its own six cameras (CAM_HIPAD_*), its closed-loop memory, and the steer, throttle and brake of its own PID controller on its own plans (bench2drive.yaml, native_control). Bench2Drive 7ec25d1 + patches 0001-0003, no early stop. Each route keeps its last scored attempt; attempts cut off when the machine's out-of-memory killer (systemd-oomd) stopped the run, or when a route hung until the per-route timeout (24330), were driven again. 1 of 1 source runs kept no run.json, so their routes are attributed to hipad on the tree they were found in; config.model_env and the rest of config are what 1/1 source runs recorded.",
   "ingested_from": "bench2drive/hipad/20261205T034303-e7ef06"
 }
