@@ -26,7 +26,7 @@ from pathlib import Path
 
 import pytest
 
-from paddock.adapters.benchmarks.bench2drive.harness import SET_ASIDE, every_tick
+from paddock.adapters.benchmarks.bench2drive.harness import SET_ASIDE, every_tick, model_planning_hz
 from paddock.registry import Registry
 from paddock.results.ingest.bench2drive import _driven_off_protocol
 from tools.readme_figures import load_matrix, matrix_cell, rank
@@ -442,7 +442,8 @@ def test_the_bench2drive_column_is_every_route_at_each_model_s_own_rate() -> Non
         stop = config.get("early_stop")
         if stop:
             assert {k: stop[k] for k in PROTOCOL_STOP} == PROTOCOL_STOP and "collision" not in stop, cell.run
-        declared = registry[row.key].planning_hz
+        # A model's Bench2Drive profile (bench2drive.yaml) overrides model.yaml's rate there.
+        declared = model_planning_hz(row.key, registry[row.key].planning_hz)
         assert (config.get("infer_hz") or 0.0) == (declared or 0.0), f"{cell.run}: not its model's own rate"
         assert cell.rank is not None and "R" not in row.marks + cell.marks
         if declared:

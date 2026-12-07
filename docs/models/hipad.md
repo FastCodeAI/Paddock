@@ -7,7 +7,7 @@
 | Upstream | [nullmax-vision/HiP-AD](https://github.com/nullmax-vision/HiP-AD) at `9610ed8` |
 | Adapter | [`adapters/models/hipad/`](../../src/paddock/adapters/models/hipad/) |
 | Environment | conda, Python 3.9 |
-| Cameras | `CAM_FRONT`, `CAM_FRONT_LEFT`, `CAM_FRONT_RIGHT`, `CAM_BACK`, `CAM_BACK_LEFT`, `CAM_BACK_RIGHT` |
+| Cameras | `CAM_HIPAD_FRONT`, `CAM_HIPAD_FRONT_LEFT`, `CAM_HIPAD_FRONT_RIGHT`, `CAM_HIPAD_BACK`, `CAM_HIPAD_BACK_LEFT`, `CAM_HIPAD_BACK_RIGHT`, `CAM_FRONT`, `CAM_FRONT_LEFT`, `CAM_FRONT_RIGHT`, `CAM_BACK`, `CAM_BACK_LEFT`, `CAM_BACK_RIGHT` |
 | Plan | waypoints, 0.5 s apart, 3 s ahead |
 | Paddock can run it on | [bench2drive](../benchmarks/bench2drive.md), [hugsim](../benchmarks/hugsim.md), [neuroncap](../benchmarks/neuroncap.md), [alpasim](../benchmarks/alpasim.md), [nuscenes](../benchmarks/nuscenes.md), [kitscenes](../benchmarks/kitscenes.md), [comma2k19](../benchmarks/comma2k19.md), [navsim](../benchmarks/navsim.md), [navsim_v1](../benchmarks/navsim_v1.md), [navhard](../benchmarks/navhard.md), [nuplan](../benchmarks/nuplan.md) |
 
@@ -70,19 +70,33 @@ file loader, fp16, the plugin imported from `plugin_dir`) and feeds it what it f
 
 ### What is paddock's, not HiP-AD's
 
-- **The rate.** The agent runs the model every CARLA tick (20 Hz) with ten temporal memories, each
-  stepped every 0.5 s (`with_close_loop`). Paddock runs HiP-AD's open-loop mode, one memory stepped every
-  0.5 s (`planning_hz: 2`, the plan held between steps), as for UniAD and VAD. Each memory sees the same
-  0.5 s steps either way; the plan is replaced every 0.5 s instead of every 0.05 s.
-- **The plan.** `plan_speed_2hz`, six points 0.5 s apart (3 s), the 2 Hz twin of the `plan_speed_5hz`
-  (1.2 s) that the agent's PID controller follows. Each closed-loop benchmark drives it with its own
-  controller, not the agent's.
+- **On Bench2Drive, nothing: it drives as its own agent.** Where its own six cameras arrive (paddock's
+  Bench2Drive alone renders them), the node runs the agent's way: the model every CARLA tick (20 Hz,
+  `bench2drive.yaml`), with ten temporal memories each stepped every 0.5 s (`with_close_loop`), and the
+  agent's own PID controller (`team_code/pid_controller.py`, loaded from the checkout, with the agent's
+  gains) on the agent's own two plans: speed from `plan_speed_5hz`, steering from `plan_spat_2m`, points
+  every 2 m along the road. The node sends that control and paddock's client applies it as it is. Driven
+  instead through paddock's controller on the 2 Hz plan, HiP-AD scored 62.8 on 20 random routes where its
+  own agent, run unchanged, scored 81.9 (5 Dec 2026): paddock's controller steers from the plan by time,
+  whose points bunch up in front of a slow car.
+- **The rate elsewhere.** On every other closed-loop benchmark, paddock runs HiP-AD's open-loop mode, one
+  memory stepped every 0.5 s (`planning_hz: 2`, the plan held between steps), as for UniAD and VAD. Each
+  memory sees the same 0.5 s steps either way; the plan is replaced every 0.5 s instead of every 0.05 s.
+- **The plan elsewhere.** `plan_speed_2hz`, six points 0.5 s apart (3 s), the 2 Hz twin of the
+  `plan_speed_5hz` (1.2 s) that the agent's PID controller follows. Each closed-loop benchmark but
+  Bench2Drive drives it with its own controller, not the agent's.
 - **The target point without a route.** Only Bench2Drive and AlpaSim send a route. Everywhere else the
   target point comes from the command: 20 m ahead, turned 45 degrees towards a LEFT or RIGHT, or 3.5 m to
   the side for a lane change (`inputs.command_target_point`). HiP-AD never trained with such a point.
-- **The camera rig on Bench2Drive.** Ranked runs use paddock's rig (`bench2drive/rig.py`), the same for
-  every model: 800x450 and mounted where HiP-AD's training rig is not. The projections follow the real
-  mounts. `camera_rig = "bench2drive"` drives HiP-AD's own rig, as a `valid: false` check.
+- **The cameras on Bench2Drive are HiP-AD's own, not paddock's six.** Paddock's six cameras follow
+  nuScenes' rig, which UniAD and VAD trained on. HiP-AD trained on Bench2Drive's data, recorded through
+  Bench2Drive's own rig: the same six views, at 1600x900, 1.6 m up and mounted elsewhere. So paddock's
+  Bench2Drive renders HiP-AD that rig, as `CAM_HIPAD_FRONT` and the other five (`bench2drive/rig.py`), the
+  way it renders SimLingo its own camera and openpilot its own pair; no other model sees them, and a run
+  with them ranks. `inputs.own_rig` puts them in HiP-AD's six slots. Every other source has only
+  paddock's six names, which HiP-AD also declares, and drives through those as before. Bench2Drive draws
+  only its own six: it allows at most 8 cameras per agent, so the client leaves out paddock's six where
+  HiP-AD's own six are declared (`agent._own_first`).
 
 ## Benchmarks
 
@@ -96,7 +110,17 @@ comma2k19 sends one camera; the other five are black. AlpaSim re-renders its cam
 
 ### Bench2Drive
 
-Not in this pull request.
+All 220 routes (`bench2drive/hipad/pooled220-86aa45e768a29a64-cd79d0`), `valid: true`: **driving score 83.91**,
+route completion 95.09%, infraction penalty 0.880, first in the column (VisionPilot, next on main, 46.10).
+Driven as its own agent drives it (*What is paddock's, not HiP-AD's*): every 20 Hz tick, its own six cameras,
+its closed-loop memory and its own PID controller. 195 routes are completed and 141 of them with no
+infraction but minimum speed (counted from each route's `results.json`, not by Bench2Drive's own scripts);
+13 end at the 4000-tick cap, 10 blocked and 2 off route. Of the 16.1 points it loses, 6.8 are completed
+routes with a collision (33 routes, 23 of them with a vehicle). Its paper has it at 86.77. Before this
+change, through paddock's controller on the 2 Hz plan in open-loop mode, two full runs scored 64.58 (paddock's
+six cameras) and 60.81 (its own six); neither was kept. The pool of one `paddock run`
+(`20261205T034303-e7ef06`), resumed until every route scored; see
+[bench2drive.md](../benchmarks/bench2drive.md#bench2drive--220-routes).
 
 ### HUGSIM
 
@@ -183,6 +207,15 @@ Not in this pull request.
   temporal memory is fed what HiP-AD's own code feeds it. Plans are not bit-equal: fp16 and flash-attention
   are not bit-reproducible, and the memory carries the rounding on (one run differed by up to 4 cm; two
   runs of one model on one KITScenes set by up to 0.17 m). Run 26 Nov 2026. **verified**
+  Run again 3 Dec 2026 with the adapter fed the cameras paddock's Bench2Drive now sends it: its own six
+  (`CAM_HIPAD_*`, at Bench2Drive's mounts) beside paddock's six at paddock's mounts, on six frames of
+  nuScenes' `samples/`. Every input equal again, the projections exactly, so the adapter drove through its
+  own six; every plan within 1.4e-3 m. **verified**
+  Run again 5 Dec 2026 as paddock's Bench2Drive now drives it: twelve frames one CARLA tick (0.05 s)
+  apart, the agent unchanged (ten memories) and the adapter in its agent mode (ten memories, a step every
+  tick, the agent's PID). On every frame every input equal as before; all three plans (`plan_speed_2hz`,
+  `plan_speed_5hz`, `plan_spat_2m`) within 1.1e-3 m; steer within 1e-5, throttle within 7e-4, brake
+  exactly. **verified**
 - **Paddock's own env** (`tests/test_policy.py`, in `make check`): the command and lane-change mapping,
   the route planner's choice of target point, the stand-in target points, the axes, the image pipeline's
   numbers, and the policy contract on a stub model.

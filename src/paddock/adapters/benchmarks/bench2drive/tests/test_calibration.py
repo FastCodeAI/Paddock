@@ -102,14 +102,19 @@ def sent(load_agent, monkeypatch):
         for key in ROUTE_ENV:
             monkeypatch.delenv(key, raising=False)
         cameras = rig.cameras(name)
-        agent = load_agent(PADDOCK_CAMERAS=",".join(cameras), PADDOCK_CAMERA_RIG=name)
-        for attr, stand_in in (("Transform", _Transform), ("Location", _Location), ("Rotation", _Rotation)):
-            monkeypatch.setattr(agent.carla, attr, stand_in, raising=False)
-        monkeypatch.setattr(agent, "requests", types.SimpleNamespace(Session=_Session))
-        client = agent.PaddockB2DAgent()
-        client.setup("")
-        cam2ego = {cid: np.array(m) for cid, m in client._cam2ego.items()}
-        cam2img = {cid: np.array(k) for cid, k in client._cam2img.items()}
+        cam2ego, cam2img = {}, {}
+        # Two loads: a model's own cameras (CAM_HIPAD_*) are rendered in place of paddock's of the same slot.
+        own = [cid for cid in cameras if cid.startswith("CAM_HIPAD_")]
+        for loaded in ([cid for cid in cameras if cid not in own], own):
+            agent = load_agent(PADDOCK_CAMERAS=",".join(loaded), PADDOCK_CAMERA_RIG=name)
+            stand_ins = (("Transform", _Transform), ("Location", _Location), ("Rotation", _Rotation))
+            for attr, stand_in in stand_ins:
+                monkeypatch.setattr(agent.carla, attr, stand_in, raising=False)
+            monkeypatch.setattr(agent, "requests", types.SimpleNamespace(Session=_Session))
+            client = agent.PaddockB2DAgent()
+            client.setup("")
+            cam2ego.update({cid: np.array(m) for cid, m in client._cam2ego.items()})
+            cam2img.update({cid: np.array(k) for cid, k in client._cam2img.items()})
         return cameras, cam2ego, cam2img
 
     return build

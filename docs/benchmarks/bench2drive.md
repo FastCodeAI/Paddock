@@ -136,7 +136,11 @@ So do the `stop_*` settings, whose rules the run's notes also state, and a
 (`model.yaml`, `capabilities`). The client asks the node once per
 1/`planning_hz` seconds and follows the last plan unchanged in between; a model
 without it is asked every 0.05 s tick. Drive-JEPA declares 2 Hz, Qwen-Drive 2 Hz, AutoE2E 10 Hz,
-METEOR 5 Hz, Alpamayo 1.5 10 Hz, Alpamayo 2 Edge 10 Hz, UniAD and VAD 2 Hz. The rate is
+METEOR 5 Hz, Alpamayo 1.5 10 Hz, Alpamayo 2 Edge 10 Hz, UniAD and VAD 2 Hz. A model's own
+`bench2drive.yaml`, beside its `model.yaml`, may set another rate for Bench2Drive alone (`planning_hz`, 0
+for every tick; any other key is refused): HiP-AD's asks it every tick, as its own CARLA agent runs, and
+there its node also sends the control its agent's own PID computes (`extras["native_control"]`), which
+the client applies as it is (docs/models/hipad.md). The rate is
 recorded as `config.infer_hz` and hashed into the run id, and the host's
 `PADDOCK_INFER_HZ` overrides it for every model. Where that replaces the model's
 own rate, the run records the declared rate beside it (`config.planning_hz`) and
@@ -199,15 +203,19 @@ contains the flag. If a site genuinely needs Low, make it a patch under
 ## Camera rig
 
 Every model is driven through the same cameras: paddock's rig, nuScenes' six
-views at half nuScenes' 1600x900, plus two models' own: openpilot's pair, and
+views at half nuScenes' 1600x900, plus three models' own: openpilot's pair,
 SimLingo's one 110 deg 1024x512 front camera, 1.5 m behind the vehicle origin and
-2.0 m up (`CAM_SIMLINGO`), each rendered only for the model that declares it
-(`rig.py`). A site can
+2.0 m up (`CAM_SIMLINGO`), and HiP-AD's six, Bench2Drive's own rig at 1600x900 and
+1.6 m up (`CAM_HIPAD_FRONT` and the other five), each rendered only for the model
+that declares it (`rig.py`). A model gets its own cameras when paddock's would show
+it a rig it never trained on: HiP-AD is the one six-camera model here trained on
+Bench2Drive's data, where UniAD and VAD trained on nuScenes, which paddock's six
+follow. A site can
 name another rig to ask how much a model's drive depends on its cameras:
 
 | `camera_rig` | what it renders |
 |---|---|
-| `paddock` (default) | six 800x450 views, 70 deg (back 110), 1.5 m up; openpilot's and SimLingo's own cameras for those models |
+| `paddock` (default) | six 800x450 views, 70 deg (back 110), 1.5 m up; openpilot's, SimLingo's and HiP-AD's own cameras for those models |
 | `bench2drive` | Bench2Drive's own rig, which its dataset was recorded with (`tools/data_collect.py` at 7ec25d1): the same six at 1600x900, 1.6 m up |
 | `kitscenes` | KITScenes' roof pod, approximated from the calibration in `kitscenes.md`: an 88 x 54 deg front 1.8 m up and 87 x 63 deg side and rear views 2.0 m up |
 
@@ -1016,6 +1024,7 @@ its own rate. Each record is `paddock ingest`'s pool (`routes = "all"`); the sup
 
 | Model | Rate | Ends early | DS ↑ | RC ↑ (%) | Infraction penalty ↑ | With collision ↓ (%) | Record |
 |---|---|---|---:|---:|---:|---:|---|
+| HiP-AD (driven as its own agent) | every tick | no | 83.91 | 95.09 | 0.880 | 20.91 | [`pooled220-86aa45e768a29a64-cd79d0`](../../results/bench2drive/hipad/pooled220-86aa45e768a29a64-cd79d0/run.json) |
 | VisionPilot | every tick | no | 46.10 | 66.04 | 0.650 | 52.27 | [`pooled220-86aa45e768a29a64-9f3c17`](../../results/bench2drive/visionpilot/pooled220-86aa45e768a29a64-9f3c17/run.json) |
 | OpenPilot (P) | every tick | yes | 43.87 | 55.96 | 0.811 | 23.18 | [`full220-86aa45e768a29a64-102db6`](../../results/bench2drive/openpilot/full220-86aa45e768a29a64-102db6/run.json) |
 | Constant velocity (a fixed 3 m/s target, straight ahead) | every tick | no | 41.43 | 62.99 | 0.642 | 52.73 | [`full220-3mps-86aa45e768a29a64-c8f3e4`](../../results/bench2drive/constant_velocity/full220-3mps-86aa45e768a29a64-c8f3e4/run.json) |
@@ -1032,10 +1041,10 @@ What to read with them:
 
 - **Two ways of ending a route.** OpenPilot, Alpamayo 1.5, Alpamayo 2 Edge, AutoE2E and METEOR ran under the protocol above: a route
   ends 30 s after the car last made 3 m of progress, or at 4x Think2Drive's time (*Ending routes early*), and is
-  scored as it stood. VisionPilot, Drive-JEPA, Qwen-Drive, UniAD, VAD and constant velocity ran with no early stop: every route
+  scored as it stood. VisionPilot, Drive-JEPA, Qwen-Drive, UniAD, VAD, constant velocity and HiP-AD ran with no early stop: every route
   ran until Bench2Drive's own rules ended it (blocked, off route, out of time or finished). For the first three
   that is because their sweep began before the rule was set; UniAD and VAD (9-12 Nov) were run the same way to
-  match them, and constant velocity (13 Nov) the same way. A route's
+  match them, constant velocity (13 Nov) and HiP-AD (5-7 Dec) the same way. A route's
   score can differ between the two when a car that stalls for 30 s would have moved on.
 - **Two sites for five of them.** The early-stop records hold 216 routes driven at `a100-gpu-vm-002` (6-12 Nov 2026,
   Bench2Drive 7ec25d1 + patches 0001-0002), taken from each record's `upstream_scores.json` rows (*Routes from a
@@ -1048,10 +1057,17 @@ What to read with them:
   `driving_supercombo.onnx` and `modeld`; none of the 14 touches what the adapter imports.
 - **Patch 0003** acted (printed `ActorFlow: removed flow car` in `evaluator.log`) on Drive-JEPA's 11755 and five
   Town13 routes and VisionPilot's 11755; UniAD's 3785, 3800, 23670, 23708 and 24041; VAD's 3785, 3800, 11755, 23658,
-  23670, 23687, 23695 and 24041; constant velocity's 11755, 23695, 23708 and 24071; Alpamayo 1.5's 3800 and 23695; AutoE2E's 23695 and 24071; Alpamayo 2 Edge's 11715, 23695 and 24071; and on none of
+  23670, 23687, 23695 and 24041; constant velocity's 11755, 23695, 23708 and 24071; Alpamayo 1.5's 3800 and 23695; AutoE2E's 23695 and 24071; Alpamayo 2 Edge's 11715, 23695 and 24071; HiP-AD's 3800 and 23670; and on none of
   Qwen-Drive's, METEOR's or OpenPilot's. On every other route the code it adds is never reached or never acts.
 - **Up to three attempts per route.** An attempt that broke in the simulator or the client was set aside and the
-  route driven again; a poor drive was always kept.
+  route driven again; a poor drive was always kept. HiP-AD's count of attempts was not kept (below).
+- **HiP-AD** is the pool of one `paddock run`, `20261205T034303-e7ef06` (5-7 Dec 2026, this machine, Paddock
+  `6ee0602`), resumed until every route scored; the pool has its scores route for route, and supersedes it so
+  that the column compares one scene set. Each route counts its last scored attempt. Attempts cut off when the
+  machine's out-of-memory killer (`systemd-oomd`) stopped the run, or when a route hung until the per-route timeout (24330),
+  were driven again; each attempt reuses the route's folder, so how many attempts a route took was not kept.
+  It is driven as its own agent: every 20 Hz tick, its own six cameras (`CAM_HIPAD_*`), closed-loop memory,
+  and the control its own PID controller computes (`bench2drive.yaml`, `docs/models/hipad.md`).
 - Drive-JEPA ran with momentum-aware selection and the OpenScene crop, as its `model.yaml` declares, from an SSD
   copy of the released checkpoint (sha256 `740335c8…`, the same bytes as the declared path). VisionPilot's plan
   tail is extrapolated, as everywhere (*Notes on the matrix cells*). Qwen-Drive's frames between plans were set

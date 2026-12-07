@@ -99,6 +99,20 @@ CAMERA_VIEW = {
     # Not a camera anyone renders: alpamayo crops its 30 deg slot out of CAM_FRONT.
     "CAM_FRONT_TELE": ("front tele", 0, 30),
 }
+# HiP-AD's own six on Bench2Drive (bench2drive/rig.py) are the same views as paddock's six, mounted elsewhere.
+CAMERA_VIEW.update(
+    {
+        "CAM_HIPAD_" + cam[len("CAM_") :]: CAMERA_VIEW[cam]
+        for cam in (
+            "CAM_FRONT",
+            "CAM_FRONT_LEFT",
+            "CAM_FRONT_RIGHT",
+            "CAM_BACK",
+            "CAM_BACK_LEFT",
+            "CAM_BACK_RIGHT",
+        )
+    }
+)
 
 #: Short names for `trained_on` datasets. Anything missing prints its key.
 DATASET_LABEL = {
