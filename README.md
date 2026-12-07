@@ -126,7 +126,7 @@ Before comparing numbers:
   navhard is served at 2 Hz for every model, so OpenPilot, which wants 10 Hz
   (`min_input_hz`), is scored at 2 Hz there with each frame held (see its page).
 - **Bench2Drive is all 220 routes,** every route scored, each model at its own
-  rate and up to three tries per route. Two ways of ending a route are in it:
+  rate and up to three tries per route (HiP-AD's count of tries was not kept). Two ways of ending a route are in it:
   OpenPilot, Alpamayo 1.5, Alpamayo 2 Edge, AutoE2E and METEOR ran under the protocol that ends a
   route 30 s after the car last made progress or at 4x the expert's time
   ([The 220-route protocol](docs/benchmarks/bench2drive.md#the-220-route-protocol)),

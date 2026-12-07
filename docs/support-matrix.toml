@@ -286,7 +286,7 @@ hugsim = { run = "hugsim/vad/fullplan-caffenorm-f7d8f9d4b9736ddd-9d698c", note =
 # Trained only in Bench2Drive's CARLA set, so every cell but bench2drive is zero-shot on real camera footage.
 # Where a benchmark sends no route, the target point comes from the command (docs/models/hipad.md).
 # --
-# bench2drive: added by its own results PR
+bench2drive = { run = "bench2drive/hipad/pooled220-86aa45e768a29a64-cd79d0" }  # every 20 Hz tick as its own agent: its own six cameras, closed-loop memory and controller; the pool of one resumed paddock run
 # --
 hugsim = { run = "hugsim/hipad/20261126T184259-a386b3", note = "2 Hz" }
 # --

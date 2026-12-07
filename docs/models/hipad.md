@@ -109,7 +109,17 @@ comma2k19 sends one camera; the other five are black. AlpaSim re-renders its cam
 
 ### Bench2Drive
 
-Not in this pull request.
+All 220 routes (`bench2drive/hipad/pooled220-86aa45e768a29a64-cd79d0`), `valid: true`: **driving score 83.91**,
+route completion 95.09%, infraction penalty 0.880, first in the column (VisionPilot, next on main, 46.10).
+Driven as its own agent drives it (*What is paddock's, not HiP-AD's*): every 20 Hz tick, its own six cameras,
+its closed-loop memory and its own PID controller. 195 routes are completed and 141 of them with no
+infraction but minimum speed (counted from each route's `results.json`, not by Bench2Drive's own scripts);
+13 end at the 4000-tick cap, 10 blocked and 2 off route. Of the 16.1 points it loses, 6.8 are completed
+routes with a collision (33 routes, 23 of them with a vehicle). Its paper has it at 86.77. Before this
+change, through paddock's controller on the 2 Hz plan in open-loop mode, two full runs scored 64.58 (paddock's
+six cameras) and 60.81 (its own six); neither was kept. The pool of one `paddock run`
+(`20261205T034303-e7ef06`), resumed until every route scored; see
+[bench2drive.md](../benchmarks/bench2drive.md#bench2drive--220-routes).
 
 ### HUGSIM
 
