@@ -18,9 +18,9 @@ the route around the car.
 The frames come one CARLA tick (0.05 s) apart, as paddock's Bench2Drive asks HiP-AD on every tick, and
 there the adapter runs as the agent does (policy.py, *Bench2Drive*): ten temporal memories
 (``with_close_loop``), a model step on every tick, and the agent's PID on its two plans. Compared on every
-frame: the camera projections, the image tensor, the command, the target point and the frame's pose; the
-three plans (``plan_speed_2hz``, and the ``plan_speed_5hz`` and ``plan_spat_2m`` the PID reads); and the
-steer, throttle and brake each side hands CARLA.
+frame: the camera projections, the image tensor, the command, the target point, the frame's pose and its
+timestamp; the three plans (``plan_speed_2hz``, and the ``plan_speed_5hz`` and ``plan_spat_2m`` the PID
+reads); and the steer, throttle and brake each side hands CARLA.
 """
 
 from __future__ import annotations
@@ -231,6 +231,7 @@ def main(argv: list[str] | None = None) -> int:
         compare("gt_ego_fut_cmd", a["gt_ego_fut_cmd"], b["gt_ego_fut_cmd"], 0)
         compare("target_point", a["target_point"], b["target_point"], 1e-3)
         compare("T_global", a["img_metas"][0]["T_global"], b["img_metas"][0]["T_global"], 1e-6)
+        compare("timestamp", a["timestamp"], b["timestamp"], 1e-9)
         # fp16 and flash-attention are not bit-reproducible, and the memories carry the rounding on.
         for plan in ("plan_speed_2hz", "plan_speed_5hz", "plan_spat_2m"):
             compare(
