@@ -1,0 +1,62 @@
+name: dawam
+description: DA-WAM (arXiv 2608.19085) -- Drive-JEPA planner scoring each proposal on its own predicted future, V-JEPA 2.1 + LoRA, NAVSIM v1
+repo: da-wam
+
+runtime:
+  kind: conda
+  python: "3.9"
+  # setup.sh builds nothing (see there): DA-WAM needs torch, mmcv-full 1.7.2 and
+  # the nuPlan devkit built for the site's GPU, so a site names the env it trained
+  # with in paddock.toml [models.dawam] venv.
+  venv: "{repos}/.conda-envs/da-wam"
+  # navsim_v1 holds the agent; navsim_v1/vjepa2 is DA-WAM's vendored V-JEPA src/;
+  # V-JEPA 2.1's model (app/vjepa_2_1) is not vendored and comes from Meta's repo,
+  # after the vendored copy so src/ stays DA-WAM's -- the order its launcher uses.
+  pythonpath: ["{repo}/navsim_v1", "{repo}/navsim_v1/vjepa2", "{repos}/vjepa2"]
+  # The agent loads its anchors from ./data/8192.npy when none is named.
+  cwd: "{repo}/navsim_v1"
+  env:
+    NAVSIM_DEVKIT_ROOT: "{repo}/navsim_v1"
+    NAVSIM_EXP_ROOT: "{data.navsim.exp}"
+    OPENSCENE_DATA_ROOT: "{data.navsim}"
+    NUPLAN_MAPS_ROOT: "{data.navsim}/maps"
+    NUPLAN_MAP_VERSION: "nuplan-maps-v1.0"
+    # The released SafetyFinal checkpoint (README: shared by NAVSIM v1 and v2) and
+    # the V-JEPA 2.1 ViT-L weights the encoder is built from before it loads.
+    DAWAM_CHECKPOINT: "{weights}/DA-WAM/navsim_final.ckpt"
+    DAWAM_PRETRAIN: "{weights}/DA-WAM/vjepa2_1_vitl.pt"
+    # DA-WAM's model has no momentum stage (no calibrate_score at 2a97caf); its
+    # paper selects on the plain score. Off, so the pick is the paper's.
+    DRIVEJEPA_MOMENTUM: "off"
+    # The same camera handling as drivejepa: crop and rescale onto the OpenScene
+    # camera the checkpoint trained on.
+    DRIVEJEPA_IMAGE_GEOMETRY: "openscene"
+    PYTHONNOUSERSITE: "1"
+
+capabilities:
+  cameras: [CAM_FRONT, CAM_FRONT_LEFT, CAM_FRONT_RIGHT, CAM_BACK]
+  vram_gb: 12
+  startup_timeout_s: 900
+  waypoint_dt: 0.5
+  # As drivejepa: it plans every 0.5 s, the spacing of its training plans.
+  planning_hz: 2.0
+
+  # -- model card (docs/models/comparison.md) --
+  architecture: "V-JEPA 2.1 ViT-L (frozen + LoRA r32) + proposal planner + per-proposal future predictor scorer"
+  precision: fp32
+  input_size: [512, 256]
+  history_frames: 2
+  # Two front frames 0.5 s apart (sensor config cam_f0 [2, 3]); the BEV stage
+  # reads all four cameras at the current frame (cam_l0/r0/b0 [3]).
+  camera_hz: 2.0
+  ego_history_steps: 4
+  ego_history_hz: 2.0
+  output_kind: waypoints
+  horizon_s: 4.0
+  plan_points_hz: 2.0
+  trained_on:
+    # V-JEPA 2.1 pretraining (Meta), then the planner on NAVSIM navtrain
+    # (da-wam @ 2a97caf, scripts/training: TRAIN_TEST_SPLIT=navtrain).
+    - dataset: navsim
+      split: navtrain
+benchmarks: [navsim_v1, navsim, navhard, kitscenes, nuscenes, neuroncap, bench2drive, alpasim]

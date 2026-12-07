@@ -155,6 +155,14 @@ own checkpoint, because the perception-based adapter then required a lidar
 mounting that comma2k19 does not have. That agent's rows stay in `results/`,
 retired; see [drivejepa.md](drivejepa.md#on-comma2k19).
 
+### DA-WAM × navsim
+
+**DA-WAM is Drive-JEPA's planner retrained on NAVSIM `navtrain`**, so it reads
+NAVSIM the way Drive-JEPA does (section above): trained on the benchmark's own
+data, with `navtest`'s logs held out. Its planner, LoRA and future predictor saw
+`navtrain` (da-wam @ `2a97caf`, `scripts/training`, `TRAIN_TEST_SPLIT=navtrain`);
+what V-JEPA 2.1's pretraining saw is not declared in model.yaml.
+
 ### Drive-JEPA × nuplan — most of nuPlan mini is in its training logs
 
 **Drive-JEPA's nuPlan runs are adapted, not zero-shot.** Paddock's nuPlan
