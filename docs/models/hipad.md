@@ -95,7 +95,8 @@ file loader, fp16, the plugin imported from `plugin_dir`) and feeds it what it f
   way it renders SimLingo its own camera and openpilot its own pair; no other model sees them, and a run
   with them ranks. `inputs.own_rig` puts them in HiP-AD's six slots. Every other source has only
   paddock's six names, which HiP-AD also declares, and drives through those as before. Bench2Drive draws
-  both sets, twelve cameras, because a model's declared cameras are all rendered there.
+  only its own six: it allows at most 8 cameras per agent, so the client leaves out paddock's six where
+  HiP-AD's own six are declared (`agent._own_first`).
 
 ## Benchmarks
 
