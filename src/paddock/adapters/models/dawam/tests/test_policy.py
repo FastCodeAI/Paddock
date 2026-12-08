@@ -67,3 +67,30 @@ def test_a_config_missing_a_field_is_refused(monkeypatch) -> None:
     monkeypatch.delenv("DRIVEJEPA_MOMENTUM", raising=False)
     with pytest.raises(RuntimeError, match="pinned sha"):
         POLICY(checkpoint="ck", pretrain="p").build_config()
+
+
+def test_lateral_velocity_and_acceleration_reach_the_model(monkeypatch) -> None:
+    # Drive-JEPA's adapter zeroes them; DA-WAM's picks changed in turns without them.
+    import numpy as np
+
+    from paddock.adapters.models.drivejepa.policy import DriveJepaPolicy
+    from paddock.policy.protocol import CANBUS_ACCEL, CANBUS_VELOCITY
+
+    class Status:
+        def __init__(self) -> None:
+            self.ego_velocity = np.array([5.0, 0.0], dtype=np.float32)
+            self.ego_acceleration = np.array([0.5, 0.0], dtype=np.float32)
+
+    class Input:
+        ego_statuses = [Status()]
+
+    monkeypatch.delenv("DRIVEJEPA_MOMENTUM", raising=False)
+    monkeypatch.setattr(DriveJepaPolicy, "_record", lambda self, obs: self.history.append({"timestamp": 0}))
+    monkeypatch.setattr(DriveJepaPolicy, "_agent_input", lambda self: Input())
+    policy = POLICY(checkpoint="ck", pretrain="p")
+    canbus = np.zeros(18)
+    canbus[CANBUS_VELOCITY + 1], canbus[CANBUS_ACCEL + 1] = 0.3, 2.5
+    policy._record(types.SimpleNamespace(canbus=canbus))
+    status = policy._agent_input().ego_statuses[0]
+    assert status.ego_velocity.tolist() == pytest.approx([5.0, 0.3])
+    assert status.ego_acceleration.tolist() == pytest.approx([0.5, 2.5])

@@ -16,8 +16,11 @@ from __future__ import annotations
 
 import os
 
+import numpy as np
+
 from paddock.adapters.models.drivejepa import momentum
 from paddock.adapters.models.drivejepa.policy import DriveJepaPolicy
+from paddock.policy.protocol import CANBUS_ACCEL, CANBUS_VELOCITY
 
 #: scripts/eval_navsim_v1.sh's agent.config overrides, in its order. Each one is
 #: a setting the released checkpoint was trained with; a different value builds
@@ -84,6 +87,30 @@ class DawamPolicy(DriveJepaPolicy):
         self.agent.eval().to(self.device)
         self.feature_builder = self.agent.get_feature_builders()[0]
         self.reset()
+
+    def _record(self, obs) -> None:
+        # Kept here: `_decode` drops each frame's Observation once its images are read.
+        super()._record(obs)
+        canbus = np.asarray(obs.canbus, dtype=np.float64)
+        self.history[-1]["lateral"] = (canbus[CANBUS_VELOCITY + 1], canbus[CANBUS_ACCEL + 1])
+
+    def _agent_input(self):
+        """Drive-JEPA's AgentInput, with the sideways velocity and acceleration kept.
+
+        `DriveJepaPolicy._agent_input` sets both to zero. Fed that way on 40 navtest
+        scenes, DA-WAM picked a different proposal than with NAVSIM's own AgentInput
+        on 9 (gaps up to 3 m, all in turns, where lateral acceleration reaches
+        2-3 m/s^2); images and everything else matched. NAVSIM's proxy does send
+        both (`navsim/convert.canbus`), so they are read back from the CAN bus here.
+        The forward terms stay Drive-JEPA's (`_accel` handles a source with no
+        acceleration channel); a source that leaves the lateral slots at zero
+        gets zero, as before.
+        """
+        agent_input = super()._agent_input()
+        frames = self._select_history()  # the frames super() built the statuses from, in order
+        for i, status in enumerate(agent_input.ego_statuses):  # python 3.9 env: no zip(strict=)
+            status.ego_velocity[1], status.ego_acceleration[1] = frames[i]["lateral"]
+        return agent_input
 
 
 #: Paddock looks for this name when loading an adapter.
