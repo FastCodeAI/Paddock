@@ -48,8 +48,10 @@ from pathlib import Path
 #: module docstring -- this is the difference between a run and a mystery.
 DEFAULT_STARTUP_TIMEOUT_S = 900
 
-#: How long to wait for the bridge to accept connections before giving up.
-BRIDGE_READY_TIMEOUT_S = 60.0
+#: How long to wait for the bridge to accept connections before giving up. 300 s, not 60: on a box
+#: loaded by other jobs (load ~100 on 32 cores) the bridge's imports alone took over a minute, and 9
+#: of 16 scenes of a 30-scene run failed to start on 60 s.
+BRIDGE_READY_TIMEOUT_S = 300.0
 
 #: How long the node may take to say which model it serves, once per scene
 #: before the scene starts. 60 s, not 10: on a box whose disk is saturated a
