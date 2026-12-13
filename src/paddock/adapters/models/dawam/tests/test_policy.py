@@ -94,3 +94,14 @@ def test_lateral_velocity_and_acceleration_reach_the_model(monkeypatch) -> None:
     status = policy._agent_input().ego_statuses[0]
     assert status.ego_velocity.tolist() == pytest.approx([5.0, 0.3])
     assert status.ego_acceleration.tolist() == pytest.approx([0.5, 2.5])
+
+
+def test_the_encoder_is_the_released_one_unless_named(monkeypatch) -> None:
+    monkeypatch.delenv("DRIVEJEPA_MOMENTUM", raising=False)
+    monkeypatch.delenv("DAWAM_ENCODER", raising=False)
+    assert POLICY().encoder == "2.1-lora"
+    monkeypatch.setenv("DAWAM_ENCODER", "2.0")  # a checkpoint trained on released Drive-JEPA's encoder
+    assert POLICY().encoder == "2.0"
+    monkeypatch.setenv("DAWAM_ENCODER", "2.1")
+    with pytest.raises(ValueError, match="DAWAM_ENCODER"):
+        POLICY()

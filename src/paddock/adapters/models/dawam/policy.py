@@ -50,6 +50,14 @@ EVAL_CONFIG = {
 }
 
 
+#: The encoder the checkpoint was trained on, by DAWAM_ENCODER. "2.1-lora" is the released
+#: DA-WAM; "2.0" is released Drive-JEPA's, for DA-WAM's parts trained on a frozen Drive-JEPA.
+ENCODERS = {
+    "2.1-lora": {"vjepa_version": "2.1", "image_architecture": "vjepa2_1_vit_large_384", "use_lora": True},
+    "2.0": {"vjepa_version": "2.0", "image_architecture": "vit_large", "use_lora": False},
+}
+
+
 class DawamPolicy(DriveJepaPolicy):
     def __init__(
         self, checkpoint: str | None = None, device: str = "cuda", pretrain: str | None = None
@@ -61,12 +69,15 @@ class DawamPolicy(DriveJepaPolicy):
                 "recorded as momentum on while selecting on the plain score"
             )
         self.pretrain = pretrain or os.environ.get("DAWAM_PRETRAIN")
+        self.encoder = os.environ.get("DAWAM_ENCODER", "2.1-lora")
+        if self.encoder not in ENCODERS:
+            raise ValueError(f"DAWAM_ENCODER={self.encoder!r}: one of {sorted(ENCODERS)}")
 
     def build_config(self):  # noqa: ANN201 - navsim's type exists only in the model env
         from navsim.agents.drive_jepa_perception_based.drive_jepa_config import DriveJEPAConfig
 
         config = DriveJEPAConfig()
-        for key, value in EVAL_CONFIG.items():
+        for key, value in {**EVAL_CONFIG, **ENCODERS[self.encoder]}.items():
             if not hasattr(config, key):
                 # The eval script adds these with hydra's "+", but a config that
                 # lacks one is a different release than the one pinned.
@@ -79,7 +90,7 @@ class DawamPolicy(DriveJepaPolicy):
         if not self.checkpoint:
             raise RuntimeError("no checkpoint: set DAWAM_CHECKPOINT (model.yaml supplies it from {weights})")
         if not self.pretrain:
-            raise RuntimeError("no V-JEPA 2.1 weights: set DAWAM_PRETRAIN (model.yaml supplies it)")
+            raise RuntimeError("no V-JEPA weights: set DAWAM_PRETRAIN (model.yaml supplies it)")
         from navsim.agents.drive_jepa_perception_based.drive_jepa_agent import DriveJEPAAgent
 
         self.agent = DriveJEPAAgent(config=self.build_config(), lr=1e-4, checkpoint_path=self.checkpoint)

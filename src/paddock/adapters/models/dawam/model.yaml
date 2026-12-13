@@ -25,6 +25,9 @@ runtime:
     # the V-JEPA 2.1 ViT-L weights the encoder is built from before it loads.
     DAWAM_CHECKPOINT: "{weights}/DA-WAM/navsim_final.ckpt"
     DAWAM_PRETRAIN: "{weights}/DA-WAM/vjepa2_1_vitl.pt"
+    # The checkpoint's encoder (policy.ENCODERS): "2.1-lora" for the release; "2.0" for a
+    # checkpoint trained on released Drive-JEPA's encoder (a site overrides it with the checkpoint).
+    DAWAM_ENCODER: "2.1-lora"
     # DA-WAM's model has no momentum stage (no calibrate_score at 2a97caf); its
     # paper selects on the plain score. Off, so the pick is the paper's.
     DRIVEJEPA_MOMENTUM: "off"
