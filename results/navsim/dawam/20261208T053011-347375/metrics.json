@@ -1,0 +1,235 @@
+{
+  "run_id": "20261208T053011-347375",
+  "primary_metric": "epdms",
+  "n": 1018,
+  "metrics": {
+    "no_at_fault_collisions": {
+      "n": 1018,
+      "n_missing": 0,
+      "mean": 0.98723,
+      "median": 1.0,
+      "p90": 1.0,
+      "max": 1.0,
+      "std": 0.112281
+    },
+    "drivable_area_compliance": {
+      "n": 1018,
+      "n_missing": 0,
+      "mean": 0.983301,
+      "median": 1.0,
+      "p90": 1.0,
+      "max": 1.0,
+      "std": 0.128143
+    },
+    "driving_direction_compliance": {
+      "n": 1018,
+      "n_missing": 0,
+      "mean": 0.928291,
+      "median": 1.0,
+      "p90": 1.0,
+      "max": 1.0,
+      "std": 0.223311
+    },
+    "traffic_light_compliance": {
+      "n": 1018,
+      "n_missing": 0,
+      "mean": 0.996071,
+      "median": 1.0,
+      "p90": 1.0,
+      "max": 1.0,
+      "std": 0.062561
+    },
+    "ego_progress": {
+      "n": 1018,
+      "n_missing": 0,
+      "mean": 0.839982,
+      "median": 0.96309,
+      "p90": 1.0,
+      "max": 1.0,
+      "std": 0.265612
+    },
+    "time_to_collision_within_bound": {
+      "n": 1018,
+      "n_missing": 0,
+      "mean": 0.984283,
+      "median": 1.0,
+      "p90": 1.0,
+      "max": 1.0,
+      "std": 0.124379
+    },
+    "lane_keeping": {
+      "n": 1018,
+      "n_missing": 0,
+      "mean": 0.90275,
+      "median": 1.0,
+      "p90": 1.0,
+      "max": 1.0,
+      "std": 0.296297
+    },
+    "history_comfort": {
+      "n": 1018,
+      "n_missing": 0,
+      "mean": 0.951866,
+      "median": 1.0,
+      "p90": 1.0,
+      "max": 1.0,
+      "std": 0.214048
+    },
+    "epdms": {
+      "n": 1018,
+      "n_missing": 0,
+      "mean": 0.795192,
+      "median": 0.930431,
+      "p90": 1.0,
+      "max": 1.0,
+      "std": 0.31233
+    },
+    "two_frame_extended_comfort": {
+      "n": 145,
+      "n_missing": 873,
+      "mean": 0.289655,
+      "median": 0.0,
+      "p90": 1.0,
+      "max": 1.0,
+      "std": 0.453602
+    }
+  },
+  "by_split": {
+    "navtest": {
+      "n": 1018,
+      "no_at_fault_collisions": {
+        "n": 1018,
+        "n_missing": 0,
+        "mean": 0.98723,
+        "median": 1.0,
+        "p90": 1.0,
+        "max": 1.0,
+        "std": 0.112281
+      },
+      "drivable_area_compliance": {
+        "n": 1018,
+        "n_missing": 0,
+        "mean": 0.983301,
+        "median": 1.0,
+        "p90": 1.0,
+        "max": 1.0,
+        "std": 0.128143
+      },
+      "driving_direction_compliance": {
+        "n": 1018,
+        "n_missing": 0,
+        "mean": 0.928291,
+        "median": 1.0,
+        "p90": 1.0,
+        "max": 1.0,
+        "std": 0.223311
+      },
+      "traffic_light_compliance": {
+        "n": 1018,
+        "n_missing": 0,
+        "mean": 0.996071,
+        "median": 1.0,
+        "p90": 1.0,
+        "max": 1.0,
+        "std": 0.062561
+      },
+      "ego_progress": {
+        "n": 1018,
+        "n_missing": 0,
+        "mean": 0.839982,
+        "median": 0.96309,
+        "p90": 1.0,
+        "max": 1.0,
+        "std": 0.265612
+      },
+      "time_to_collision_within_bound": {
+        "n": 1018,
+        "n_missing": 0,
+        "mean": 0.984283,
+        "median": 1.0,
+        "p90": 1.0,
+        "max": 1.0,
+        "std": 0.124379
+      },
+      "lane_keeping": {
+        "n": 1018,
+        "n_missing": 0,
+        "mean": 0.90275,
+        "median": 1.0,
+        "p90": 1.0,
+        "max": 1.0,
+        "std": 0.296297
+      },
+      "history_comfort": {
+        "n": 1018,
+        "n_missing": 0,
+        "mean": 0.951866,
+        "median": 1.0,
+        "p90": 1.0,
+        "max": 1.0,
+        "std": 0.214048
+      },
+      "epdms": {
+        "n": 1018,
+        "n_missing": 0,
+        "mean": 0.795192,
+        "median": 0.930431,
+        "p90": 1.0,
+        "max": 1.0,
+        "std": 0.31233
+      },
+      "two_frame_extended_comfort": {
+        "n": 145,
+        "n_missing": 873,
+        "mean": 0.289655,
+        "median": 0.0,
+        "p90": 1.0,
+        "max": 1.0,
+        "std": 0.453602
+      }
+    }
+  },
+  "by_group": {
+    "source_aggregates": {
+      "average_all_frames": {
+        "no_at_fault_collisions": 0.9872298624754421,
+        "drivable_area_compliance": 0.9833005893909627,
+        "driving_direction_compliance": 0.9282907662082515,
+        "traffic_light_compliance": 0.9960707269155207,
+        "ego_progress": 0.8399818779391175,
+        "time_to_collision_within_bound": 0.9842829076620825,
+        "lane_keeping": 0.9027504911591355,
+        "history_comfort": 0.9518664047151277,
+        "two_frame_extended_comfort": 0.2896551724137931,
+        "score": 0.7951920446534152
+      },
+      "pseudo_closed_loop": {
+        "no_at_fault_collisions": 0.493614931237721,
+        "drivable_area_compliance": 0.4916502946954813,
+        "driving_direction_compliance": 0.46414538310412573,
+        "traffic_light_compliance": 0.4980353634577603,
+        "ego_progress": 0.41999093896955875,
+        "time_to_collision_within_bound": 0.49214145383104124,
+        "lane_keeping": 0.4513752455795678,
+        "history_comfort": 0.47593320235756387,
+        "two_frame_extended_comfort": 0.020628683693516697,
+        "score": 0.39759602232670754
+      },
+      "average_expert_frames": {
+        "no_at_fault_collisions": 0.9872298624754421,
+        "drivable_area_compliance": 0.9833005893909627,
+        "driving_direction_compliance": 0.9282907662082515,
+        "traffic_light_compliance": 0.9960707269155207,
+        "ego_progress": 0.8399818779391175,
+        "time_to_collision_within_bound": 0.9842829076620825,
+        "lane_keeping": 0.9027504911591355,
+        "history_comfort": 0.9518664047151277,
+        "two_frame_extended_comfort": 0.2896551724137931,
+        "score": 0.7951920446534152
+      }
+    },
+    "source_reported": {
+      "final_average_valid": 0.7948026264141138
+    }
+  }
+}

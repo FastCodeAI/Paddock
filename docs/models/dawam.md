@@ -63,3 +63,29 @@ vendored `src/`.
 - `paddock verify --model dawam`: 9 ok, 0 failures, with the released weights.
 - `paddock run --model dawam --bench navsim_v1 --limit 5`: ran, PDMS 0.768 on 5
   scenes. A pipeline check only (`valid: false`), not a result.
+- The frozen variant below: `paddock verify`, 9 ok, 0 failures.
+
+## The frozen variant
+
+Gallops' H23 also trained DA-WAM's future predictor and scorer on a frozen released
+Drive-JEPA. That checkpoint uses Drive-JEPA's own encoder, so it runs with three
+settings:
+
+```bash
+DAWAM_CHECKPOINT=<the trained checkpoint>
+DAWAM_ENCODER=2.0
+DAWAM_PRETRAIN=<Drive-JEPA's vitl_merge_3dataset_e50.pt>
+```
+
+Paddock marks these runs `valid: false`, because the settings change what was
+measured; they stay off the leaderboard. The da-wam clone needs
+[patch 0001](../../patches/README.md) for the 2.0 encoder's config.
+
+## Results here
+
+`results/*/dawam/` holds the released weights' and the frozen variant's final runs.
+Most are the gate's subsets, not full benchmark scores. The comparison with
+Drive-JEPA, and what it does and does not show, is Gallops' H23 record.
+
+**Not a like-for-like input.** This adapter keeps the car's lateral velocity and
+acceleration; Drive-JEPA's sets both to zero. Drive-JEPA also runs with momentum on.

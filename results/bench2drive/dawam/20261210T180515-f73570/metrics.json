@@ -1,0 +1,1213 @@
+{
+  "run_id": "20261210T180515-f73570",
+  "primary_metric": "driving_score",
+  "n": 30,
+  "metrics": {
+    "driving_score": {
+      "n": 30,
+      "n_missing": 0,
+      "mean": 56.164387,
+      "median": 50.0,
+      "p90": 100.0,
+      "max": 100.0,
+      "std": 33.4825
+    },
+    "route_completion": {
+      "n": 30,
+      "n_missing": 0,
+      "mean": 72.642333,
+      "median": 97.345,
+      "p90": 100.0,
+      "max": 100.0,
+      "std": 31.672059
+    },
+    "infraction_penalty": {
+      "n": 30,
+      "n_missing": 0,
+      "mean": 0.787417,
+      "median": 0.98705,
+      "p90": 1.0,
+      "max": 1.0,
+      "std": 0.26931
+    },
+    "collision_rate": {
+      "n": 30,
+      "n_missing": 0,
+      "mean": 0.266667,
+      "median": 0.0,
+      "p90": 1.0,
+      "max": 1.0,
+      "std": 0.442217
+    },
+    "n_crashed": {
+      "n": 30,
+      "n_missing": 0,
+      "mean": 0.0,
+      "median": 0.0,
+      "p90": 0.0,
+      "max": 0.0,
+      "std": 0.0
+    },
+    "duration_s": {
+      "n": 1,
+      "n_missing": 29,
+      "mean": 871.6,
+      "median": 871.6,
+      "p90": 871.6,
+      "max": 871.6,
+      "std": 0.0
+    }
+  },
+  "by_split": {
+    "Accident": {
+      "n": 1,
+      "driving_score": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 36.3,
+        "median": 36.3,
+        "p90": 36.3,
+        "max": 36.3,
+        "std": 0.0
+      },
+      "route_completion": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 36.3,
+        "median": 36.3,
+        "p90": 36.3,
+        "max": 36.3,
+        "std": 0.0
+      },
+      "infraction_penalty": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 1.0,
+        "median": 1.0,
+        "p90": 1.0,
+        "max": 1.0,
+        "std": 0.0
+      },
+      "collision_rate": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 0.0,
+        "median": 0.0,
+        "p90": 0.0,
+        "max": 0.0,
+        "std": 0.0
+      },
+      "n_crashed": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 0.0,
+        "median": 0.0,
+        "p90": 0.0,
+        "max": 0.0,
+        "std": 0.0
+      },
+      "duration_s": {
+        "n": 0,
+        "n_missing": 1
+      }
+    },
+    "BlockedIntersection": {
+      "n": 1,
+      "driving_score": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 52.14,
+        "median": 52.14,
+        "p90": 52.14,
+        "max": 52.14,
+        "std": 0.0
+      },
+      "route_completion": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 52.14,
+        "median": 52.14,
+        "p90": 52.14,
+        "max": 52.14,
+        "std": 0.0
+      },
+      "infraction_penalty": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 1.0,
+        "median": 1.0,
+        "p90": 1.0,
+        "max": 1.0,
+        "std": 0.0
+      },
+      "collision_rate": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 0.0,
+        "median": 0.0,
+        "p90": 0.0,
+        "max": 0.0,
+        "std": 0.0
+      },
+      "n_crashed": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 0.0,
+        "median": 0.0,
+        "p90": 0.0,
+        "max": 0.0,
+        "std": 0.0
+      },
+      "duration_s": {
+        "n": 0,
+        "n_missing": 1
+      }
+    },
+    "ConstructionObstacle": {
+      "n": 1,
+      "driving_score": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 68.9631,
+        "median": 68.9631,
+        "p90": 68.9631,
+        "max": 68.9631,
+        "std": 0.0
+      },
+      "route_completion": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 100.0,
+        "median": 100.0,
+        "p90": 100.0,
+        "max": 100.0,
+        "std": 0.0
+      },
+      "infraction_penalty": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 0.6896,
+        "median": 0.6896,
+        "p90": 0.6896,
+        "max": 0.6896,
+        "std": 0.0
+      },
+      "collision_rate": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 0.0,
+        "median": 0.0,
+        "p90": 0.0,
+        "max": 0.0,
+        "std": 0.0
+      },
+      "n_crashed": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 0.0,
+        "median": 0.0,
+        "p90": 0.0,
+        "max": 0.0,
+        "std": 0.0
+      },
+      "duration_s": {
+        "n": 0,
+        "n_missing": 1
+      }
+    },
+    "DynamicObjectCrossing": {
+      "n": 1,
+      "driving_score": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 50.0,
+        "median": 50.0,
+        "p90": 50.0,
+        "max": 50.0,
+        "std": 0.0
+      },
+      "route_completion": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 100.0,
+        "median": 100.0,
+        "p90": 100.0,
+        "max": 100.0,
+        "std": 0.0
+      },
+      "infraction_penalty": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 0.5,
+        "median": 0.5,
+        "p90": 0.5,
+        "max": 0.5,
+        "std": 0.0
+      },
+      "collision_rate": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 1.0,
+        "median": 1.0,
+        "p90": 1.0,
+        "max": 1.0,
+        "std": 0.0
+      },
+      "n_crashed": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 0.0,
+        "median": 0.0,
+        "p90": 0.0,
+        "max": 0.0,
+        "std": 0.0
+      },
+      "duration_s": {
+        "n": 0,
+        "n_missing": 1
+      }
+    },
+    "EnterActorFlow": {
+      "n": 1,
+      "driving_score": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 27.78,
+        "median": 27.78,
+        "p90": 27.78,
+        "max": 27.78,
+        "std": 0.0
+      },
+      "route_completion": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 27.78,
+        "median": 27.78,
+        "p90": 27.78,
+        "max": 27.78,
+        "std": 0.0
+      },
+      "infraction_penalty": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 1.0,
+        "median": 1.0,
+        "p90": 1.0,
+        "max": 1.0,
+        "std": 0.0
+      },
+      "collision_rate": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 0.0,
+        "median": 0.0,
+        "p90": 0.0,
+        "max": 0.0,
+        "std": 0.0
+      },
+      "n_crashed": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 0.0,
+        "median": 0.0,
+        "p90": 0.0,
+        "max": 0.0,
+        "std": 0.0
+      },
+      "duration_s": {
+        "n": 0,
+        "n_missing": 1
+      }
+    },
+    "HardBreakRoute": {
+      "n": 1,
+      "driving_score": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 100.0,
+        "median": 100.0,
+        "p90": 100.0,
+        "max": 100.0,
+        "std": 0.0
+      },
+      "route_completion": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 100.0,
+        "median": 100.0,
+        "p90": 100.0,
+        "max": 100.0,
+        "std": 0.0
+      },
+      "infraction_penalty": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 1.0,
+        "median": 1.0,
+        "p90": 1.0,
+        "max": 1.0,
+        "std": 0.0
+      },
+      "collision_rate": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 0.0,
+        "median": 0.0,
+        "p90": 0.0,
+        "max": 0.0,
+        "std": 0.0
+      },
+      "n_crashed": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 0.0,
+        "median": 0.0,
+        "p90": 0.0,
+        "max": 0.0,
+        "std": 0.0
+      },
+      "duration_s": {
+        "n": 0,
+        "n_missing": 1
+      }
+    },
+    "HazardAtSideLaneTwoWays": {
+      "n": 1,
+      "driving_score": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 23.3784,
+        "median": 23.3784,
+        "p90": 23.3784,
+        "max": 23.3784,
+        "std": 0.0
+      },
+      "route_completion": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 64.94,
+        "median": 64.94,
+        "p90": 64.94,
+        "max": 64.94,
+        "std": 0.0
+      },
+      "infraction_penalty": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 0.36,
+        "median": 0.36,
+        "p90": 0.36,
+        "max": 0.36,
+        "std": 0.0
+      },
+      "collision_rate": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 1.0,
+        "median": 1.0,
+        "p90": 1.0,
+        "max": 1.0,
+        "std": 0.0
+      },
+      "n_crashed": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 0.0,
+        "median": 0.0,
+        "p90": 0.0,
+        "max": 0.0,
+        "std": 0.0
+      },
+      "duration_s": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 871.6,
+        "median": 871.6,
+        "p90": 871.6,
+        "max": 871.6,
+        "std": 0.0
+      }
+    },
+    "HighwayCutIn": {
+      "n": 1,
+      "driving_score": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 100.0,
+        "median": 100.0,
+        "p90": 100.0,
+        "max": 100.0,
+        "std": 0.0
+      },
+      "route_completion": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 100.0,
+        "median": 100.0,
+        "p90": 100.0,
+        "max": 100.0,
+        "std": 0.0
+      },
+      "infraction_penalty": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 1.0,
+        "median": 1.0,
+        "p90": 1.0,
+        "max": 1.0,
+        "std": 0.0
+      },
+      "collision_rate": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 0.0,
+        "median": 0.0,
+        "p90": 0.0,
+        "max": 0.0,
+        "std": 0.0
+      },
+      "n_crashed": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 0.0,
+        "median": 0.0,
+        "p90": 0.0,
+        "max": 0.0,
+        "std": 0.0
+      },
+      "duration_s": {
+        "n": 0,
+        "n_missing": 1
+      }
+    },
+    "MergerIntoSlowTraffic": {
+      "n": 1,
+      "driving_score": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 100.0,
+        "median": 100.0,
+        "p90": 100.0,
+        "max": 100.0,
+        "std": 0.0
+      },
+      "route_completion": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 100.0,
+        "median": 100.0,
+        "p90": 100.0,
+        "max": 100.0,
+        "std": 0.0
+      },
+      "infraction_penalty": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 1.0,
+        "median": 1.0,
+        "p90": 1.0,
+        "max": 1.0,
+        "std": 0.0
+      },
+      "collision_rate": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 0.0,
+        "median": 0.0,
+        "p90": 0.0,
+        "max": 0.0,
+        "std": 0.0
+      },
+      "n_crashed": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 0.0,
+        "median": 0.0,
+        "p90": 0.0,
+        "max": 0.0,
+        "std": 0.0
+      },
+      "duration_s": {
+        "n": 0,
+        "n_missing": 1
+      }
+    },
+    "NonSignalizedJunctionRightTurn": {
+      "n": 1,
+      "driving_score": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 31.71,
+        "median": 31.71,
+        "p90": 31.71,
+        "max": 31.71,
+        "std": 0.0
+      },
+      "route_completion": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 52.85,
+        "median": 52.85,
+        "p90": 52.85,
+        "max": 52.85,
+        "std": 0.0
+      },
+      "infraction_penalty": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 0.6,
+        "median": 0.6,
+        "p90": 0.6,
+        "max": 0.6,
+        "std": 0.0
+      },
+      "collision_rate": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 1.0,
+        "median": 1.0,
+        "p90": 1.0,
+        "max": 1.0,
+        "std": 0.0
+      },
+      "n_crashed": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 0.0,
+        "median": 0.0,
+        "p90": 0.0,
+        "max": 0.0,
+        "std": 0.0
+      },
+      "duration_s": {
+        "n": 0,
+        "n_missing": 1
+      }
+    },
+    "OppositeVehicleRunningRedLight": {
+      "n": 3,
+      "driving_score": {
+        "n": 3,
+        "n_missing": 0,
+        "mean": 43.194533,
+        "median": 18.1665,
+        "p90": 81.5649,
+        "max": 97.4145,
+        "std": 38.376973
+      },
+      "route_completion": {
+        "n": 3,
+        "n_missing": 0,
+        "mean": 82.873333,
+        "median": 100.0,
+        "p90": 100.0,
+        "max": 100.0,
+        "std": 24.220764
+      },
+      "infraction_penalty": {
+        "n": 3,
+        "n_missing": 0,
+        "mean": 0.481267,
+        "median": 0.288,
+        "p90": 0.83688,
+        "max": 0.9741,
+        "std": 0.351177
+      },
+      "collision_rate": {
+        "n": 3,
+        "n_missing": 0,
+        "mean": 0.666667,
+        "median": 1.0,
+        "p90": 1.0,
+        "max": 1.0,
+        "std": 0.471405
+      },
+      "n_crashed": {
+        "n": 3,
+        "n_missing": 0,
+        "mean": 0.0,
+        "median": 0.0,
+        "p90": 0.0,
+        "max": 0.0,
+        "std": 0.0
+      },
+      "duration_s": {
+        "n": 0,
+        "n_missing": 3
+      }
+    },
+    "ParkedObstacleTwoWays": {
+      "n": 1,
+      "driving_score": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 44.2697,
+        "median": 44.2697,
+        "p90": 44.2697,
+        "max": 44.2697,
+        "std": 0.0
+      },
+      "route_completion": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 94.69,
+        "median": 94.69,
+        "p90": 94.69,
+        "max": 94.69,
+        "std": 0.0
+      },
+      "infraction_penalty": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 0.4675,
+        "median": 0.4675,
+        "p90": 0.4675,
+        "max": 0.4675,
+        "std": 0.0
+      },
+      "collision_rate": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 0.0,
+        "median": 0.0,
+        "p90": 0.0,
+        "max": 0.0,
+        "std": 0.0
+      },
+      "n_crashed": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 0.0,
+        "median": 0.0,
+        "p90": 0.0,
+        "max": 0.0,
+        "std": 0.0
+      },
+      "duration_s": {
+        "n": 0,
+        "n_missing": 1
+      }
+    },
+    "ParkingCrossingPedestrian": {
+      "n": 2,
+      "driving_score": {
+        "n": 2,
+        "n_missing": 0,
+        "mean": 75.0,
+        "median": 75.0,
+        "p90": 95.0,
+        "max": 100.0,
+        "std": 25.0
+      },
+      "route_completion": {
+        "n": 2,
+        "n_missing": 0,
+        "mean": 100.0,
+        "median": 100.0,
+        "p90": 100.0,
+        "max": 100.0,
+        "std": 0.0
+      },
+      "infraction_penalty": {
+        "n": 2,
+        "n_missing": 0,
+        "mean": 0.75,
+        "median": 0.75,
+        "p90": 0.95,
+        "max": 1.0,
+        "std": 0.25
+      },
+      "collision_rate": {
+        "n": 2,
+        "n_missing": 0,
+        "mean": 0.5,
+        "median": 0.5,
+        "p90": 0.9,
+        "max": 1.0,
+        "std": 0.5
+      },
+      "n_crashed": {
+        "n": 2,
+        "n_missing": 0,
+        "mean": 0.0,
+        "median": 0.0,
+        "p90": 0.0,
+        "max": 0.0,
+        "std": 0.0
+      },
+      "duration_s": {
+        "n": 0,
+        "n_missing": 2
+      }
+    },
+    "ParkingCutIn": {
+      "n": 1,
+      "driving_score": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 100.0,
+        "median": 100.0,
+        "p90": 100.0,
+        "max": 100.0,
+        "std": 0.0
+      },
+      "route_completion": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 100.0,
+        "median": 100.0,
+        "p90": 100.0,
+        "max": 100.0,
+        "std": 0.0
+      },
+      "infraction_penalty": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 1.0,
+        "median": 1.0,
+        "p90": 1.0,
+        "max": 1.0,
+        "std": 0.0
+      },
+      "collision_rate": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 0.0,
+        "median": 0.0,
+        "p90": 0.0,
+        "max": 0.0,
+        "std": 0.0
+      },
+      "n_crashed": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 0.0,
+        "median": 0.0,
+        "p90": 0.0,
+        "max": 0.0,
+        "std": 0.0
+      },
+      "duration_s": {
+        "n": 0,
+        "n_missing": 1
+      }
+    },
+    "ParkingExit": {
+      "n": 2,
+      "driving_score": {
+        "n": 2,
+        "n_missing": 0,
+        "mean": 0.0,
+        "median": 0.0,
+        "p90": 0.0,
+        "max": 0.0,
+        "std": 0.0
+      },
+      "route_completion": {
+        "n": 2,
+        "n_missing": 0,
+        "mean": 0.0,
+        "median": 0.0,
+        "p90": 0.0,
+        "max": 0.0,
+        "std": 0.0
+      },
+      "infraction_penalty": {
+        "n": 2,
+        "n_missing": 0,
+        "mean": 1.0,
+        "median": 1.0,
+        "p90": 1.0,
+        "max": 1.0,
+        "std": 0.0
+      },
+      "collision_rate": {
+        "n": 2,
+        "n_missing": 0,
+        "mean": 0.0,
+        "median": 0.0,
+        "p90": 0.0,
+        "max": 0.0,
+        "std": 0.0
+      },
+      "n_crashed": {
+        "n": 2,
+        "n_missing": 0,
+        "mean": 0.0,
+        "median": 0.0,
+        "p90": 0.0,
+        "max": 0.0,
+        "std": 0.0
+      },
+      "duration_s": {
+        "n": 0,
+        "n_missing": 2
+      }
+    },
+    "PedestrianCrossing": {
+      "n": 2,
+      "driving_score": {
+        "n": 2,
+        "n_missing": 0,
+        "mean": 45.01,
+        "median": 45.01,
+        "p90": 49.018,
+        "max": 50.02,
+        "std": 5.01
+      },
+      "route_completion": {
+        "n": 2,
+        "n_missing": 0,
+        "mean": 75.01,
+        "median": 75.01,
+        "p90": 95.002,
+        "max": 100.0,
+        "std": 24.99
+      },
+      "infraction_penalty": {
+        "n": 2,
+        "n_missing": 0,
+        "mean": 0.7,
+        "median": 0.7,
+        "p90": 0.94,
+        "max": 1.0,
+        "std": 0.3
+      },
+      "collision_rate": {
+        "n": 2,
+        "n_missing": 0,
+        "mean": 0.5,
+        "median": 0.5,
+        "p90": 0.9,
+        "max": 1.0,
+        "std": 0.5
+      },
+      "n_crashed": {
+        "n": 2,
+        "n_missing": 0,
+        "mean": 0.0,
+        "median": 0.0,
+        "p90": 0.0,
+        "max": 0.0,
+        "std": 0.0
+      },
+      "duration_s": {
+        "n": 0,
+        "n_missing": 2
+      }
+    },
+    "SequentialLaneChange": {
+      "n": 2,
+      "driving_score": {
+        "n": 2,
+        "n_missing": 0,
+        "mean": 100.0,
+        "median": 100.0,
+        "p90": 100.0,
+        "max": 100.0,
+        "std": 0.0
+      },
+      "route_completion": {
+        "n": 2,
+        "n_missing": 0,
+        "mean": 100.0,
+        "median": 100.0,
+        "p90": 100.0,
+        "max": 100.0,
+        "std": 0.0
+      },
+      "infraction_penalty": {
+        "n": 2,
+        "n_missing": 0,
+        "mean": 1.0,
+        "median": 1.0,
+        "p90": 1.0,
+        "max": 1.0,
+        "std": 0.0
+      },
+      "collision_rate": {
+        "n": 2,
+        "n_missing": 0,
+        "mean": 0.0,
+        "median": 0.0,
+        "p90": 0.0,
+        "max": 0.0,
+        "std": 0.0
+      },
+      "n_crashed": {
+        "n": 2,
+        "n_missing": 0,
+        "mean": 0.0,
+        "median": 0.0,
+        "p90": 0.0,
+        "max": 0.0,
+        "std": 0.0
+      },
+      "duration_s": {
+        "n": 0,
+        "n_missing": 2
+      }
+    },
+    "SignalizedJunctionLeftTurn": {
+      "n": 1,
+      "driving_score": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 53.52,
+        "median": 53.52,
+        "p90": 53.52,
+        "max": 53.52,
+        "std": 0.0
+      },
+      "route_completion": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 53.52,
+        "median": 53.52,
+        "p90": 53.52,
+        "max": 53.52,
+        "std": 0.0
+      },
+      "infraction_penalty": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 1.0,
+        "median": 1.0,
+        "p90": 1.0,
+        "max": 1.0,
+        "std": 0.0
+      },
+      "collision_rate": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 0.0,
+        "median": 0.0,
+        "p90": 0.0,
+        "max": 0.0,
+        "std": 0.0
+      },
+      "n_crashed": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 0.0,
+        "median": 0.0,
+        "p90": 0.0,
+        "max": 0.0,
+        "std": 0.0
+      },
+      "duration_s": {
+        "n": 0,
+        "n_missing": 1
+      }
+    },
+    "T_Junction": {
+      "n": 2,
+      "driving_score": {
+        "n": 2,
+        "n_missing": 0,
+        "mean": 73.32835,
+        "median": 73.32835,
+        "p90": 94.66567,
+        "max": 100.0,
+        "std": 26.67165
+      },
+      "route_completion": {
+        "n": 2,
+        "n_missing": 0,
+        "mean": 76.1,
+        "median": 76.1,
+        "p90": 95.22,
+        "max": 100.0,
+        "std": 23.9
+      },
+      "infraction_penalty": {
+        "n": 2,
+        "n_missing": 0,
+        "mean": 0.9469,
+        "median": 0.9469,
+        "p90": 0.98938,
+        "max": 1.0,
+        "std": 0.0531
+      },
+      "collision_rate": {
+        "n": 2,
+        "n_missing": 0,
+        "mean": 0.0,
+        "median": 0.0,
+        "p90": 0.0,
+        "max": 0.0,
+        "std": 0.0
+      },
+      "n_crashed": {
+        "n": 2,
+        "n_missing": 0,
+        "mean": 0.0,
+        "median": 0.0,
+        "p90": 0.0,
+        "max": 0.0,
+        "std": 0.0
+      },
+      "duration_s": {
+        "n": 0,
+        "n_missing": 2
+      }
+    },
+    "VanillaSignalizedTurnEncounterRedLight": {
+      "n": 1,
+      "driving_score": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 30.807,
+        "median": 30.807,
+        "p90": 30.807,
+        "max": 30.807,
+        "std": 0.0
+      },
+      "route_completion": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 44.01,
+        "median": 44.01,
+        "p90": 44.01,
+        "max": 44.01,
+        "std": 0.0
+      },
+      "infraction_penalty": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 0.7,
+        "median": 0.7,
+        "p90": 0.7,
+        "max": 0.7,
+        "std": 0.0
+      },
+      "collision_rate": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 0.0,
+        "median": 0.0,
+        "p90": 0.0,
+        "max": 0.0,
+        "std": 0.0
+      },
+      "n_crashed": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 0.0,
+        "median": 0.0,
+        "p90": 0.0,
+        "max": 0.0,
+        "std": 0.0
+      },
+      "duration_s": {
+        "n": 0,
+        "n_missing": 1
+      }
+    },
+    "VehicleOpensDoorTwoWays": {
+      "n": 1,
+      "driving_score": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 89.4189,
+        "median": 89.4189,
+        "p90": 89.4189,
+        "max": 89.4189,
+        "std": 0.0
+      },
+      "route_completion": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 100.0,
+        "median": 100.0,
+        "p90": 100.0,
+        "max": 100.0,
+        "std": 0.0
+      },
+      "infraction_penalty": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 0.8942,
+        "median": 0.8942,
+        "p90": 0.8942,
+        "max": 0.8942,
+        "std": 0.0
+      },
+      "collision_rate": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 0.0,
+        "median": 0.0,
+        "p90": 0.0,
+        "max": 0.0,
+        "std": 0.0
+      },
+      "n_crashed": {
+        "n": 1,
+        "n_missing": 0,
+        "mean": 0.0,
+        "median": 0.0,
+        "p90": 0.0,
+        "max": 0.0,
+        "std": 0.0
+      },
+      "duration_s": {
+        "n": 0,
+        "n_missing": 1
+      }
+    },
+    "VehicleTurningRoute": {
+      "n": 2,
+      "driving_score": {
+        "n": 2,
+        "n_missing": 0,
+        "mean": 30.1921,
+        "median": 30.1921,
+        "p90": 39.36322,
+        "max": 41.656,
+        "std": 11.4639
+      },
+      "route_completion": {
+        "n": 2,
+        "n_missing": 0,
+        "mean": 51.1,
+        "median": 51.1,
+        "p90": 51.876,
+        "max": 52.07,
+        "std": 0.97
+      },
+      "infraction_penalty": {
+        "n": 2,
+        "n_missing": 0,
+        "mean": 0.5868,
+        "median": 0.5868,
+        "p90": 0.75736,
+        "max": 0.8,
+        "std": 0.2132
+      },
+      "collision_rate": {
+        "n": 2,
+        "n_missing": 0,
+        "mean": 0.5,
+        "median": 0.5,
+        "p90": 0.9,
+        "max": 1.0,
+        "std": 0.5
+      },
+      "n_crashed": {
+        "n": 2,
+        "n_missing": 0,
+        "mean": 0.0,
+        "median": 0.0,
+        "p90": 0.0,
+        "max": 0.0,
+        "std": 0.0
+      },
+      "duration_s": {
+        "n": 0,
+        "n_missing": 2
+      }
+    }
+  },
+  "by_group": {}
+}

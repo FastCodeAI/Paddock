@@ -1,0 +1,76 @@
+{
+  "run_id": "20261213T083228-565f90",
+  "site": "fastcode-shakaal-mitish",
+  "benchmark": "neuroncap",
+  "model": "dawam",
+  "mode": "closed_loop",
+  "started_utc": "2026-12-13T08:32:28+00:00",
+  "duration_s": 2259.5,
+  "repo_sha": "2a97cafde7d75f9d2e7642dc027e1432f3600cc1",
+  "dataset": {
+    "name": "nuscenes",
+    "n_samples": 20,
+    "sequences_sha256": "fbcef99d28ed7db9",
+    "n_expected": 20,
+    "n_failed": 0,
+    "n_reused": 0
+  },
+  "config": {
+    "scene": "0099,0101,0103,0106,0108,0110,0278,0331,0346,0783,0796,0921,0923,0966",
+    "runs": 1,
+    "cameras": [
+      "CAM_FRONT",
+      "CAM_FRONT_LEFT",
+      "CAM_FRONT_RIGHT",
+      "CAM_BACK"
+    ],
+    "declared_env": {
+      "DAWAM_CHECKPOINT": "{weights}/DA-WAM/navsim_final.ckpt",
+      "DAWAM_ENCODER": "2.1-lora",
+      "DAWAM_PRETRAIN": "{weights}/DA-WAM/vjepa2_1_vitl.pt",
+      "DRIVEJEPA_IMAGE_GEOMETRY": "openscene",
+      "DRIVEJEPA_MOMENTUM": "off",
+      "NAVSIM_DEVKIT_ROOT": "{repo}/navsim_v1",
+      "NAVSIM_EXP_ROOT": "{data.navsim.exp}",
+      "NUPLAN_MAPS_ROOT": "{data.navsim}/maps",
+      "NUPLAN_MAP_VERSION": "nuplan-maps-v1.0",
+      "OPENSCENE_DATA_ROOT": "{data.navsim}",
+      "PYTHONNOUSERSITE": "1"
+    },
+    "model_env": {
+      "DAWAM_CHECKPOINT": "<site path:1c196f64>",
+      "DAWAM_ENCODER": "2.0",
+      "DAWAM_PRETRAIN": "<site path:c6d6dcff>"
+    }
+  },
+  "hardware": {
+    "gpu_free_gb_at_start": null
+  },
+  "provenance": {
+    "repo": {
+      "repo": "da-wam",
+      "sha": "2a97cafde7d75f9d2e7642dc027e1432f3600cc1",
+      "pinned_sha": "2a97caf",
+      "at_pin": true
+    },
+    "paddock": {
+      "sha": "be04b3985e6c14ee34cf109bda6d7e42b05acec1",
+      "dirty": false
+    },
+    "policy": {
+      "image_geometry": "openscene",
+      "camera_frame": "ego",
+      "momentum": "off",
+      "frames_recorded": 94,
+      "history_span_s": 1.5,
+      "history_target_s": 1.5,
+      "blank_views": [],
+      "accel_source": "canbus"
+    }
+  },
+  "status": "complete",
+  "valid": false,
+  "superseded_by": "",
+  "notes": "site env override may change what was measured: DAWAM_CHECKPOINT, DAWAM_ENCODER, DAWAM_PRETRAIN (values in config.model_env)",
+  "ingested_from": ""
+}

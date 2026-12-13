@@ -1,0 +1,80 @@
+{
+  "run_id": "20261211T042406-8d2206",
+  "site": "fastcode-shakaal-mitish",
+  "benchmark": "bench2drive",
+  "model": "drivejepa",
+  "mode": "closed_loop",
+  "started_utc": "2026-12-11T15:54:06+00:00",
+  "duration_s": 957.5,
+  "repo_sha": null,
+  "dataset": {
+    "name": "",
+    "n_samples": 30,
+    "sequences_sha256": "98e5dfce480791f4",
+    "n_expected": 30,
+    "n_failed": 0,
+    "n_reused": 28
+  },
+  "config": {
+    "scene": "14194,17598,17655,18356,1956,2373,24211,24258,24294,24785,2539,26406,26458,2668,26944,27506,27529,28111,2844,2847,2989,3074,3255,3482,3520,3676,3712,3717,3800,4183",
+    "runs": 1,
+    "cameras": [
+      "CAM_FRONT",
+      "CAM_FRONT_LEFT",
+      "CAM_FRONT_RIGHT",
+      "CAM_BACK"
+    ],
+    "routes_file": "bench2drive220.xml",
+    "routes_subset": null,
+    "waypoint_dt": 0.5,
+    "infer_hz": 2.0,
+    "declared_env": {
+      "DRIVEJEPA_CHECKPOINT": "{data.navsim.exp}/Drive-JEPA-cache/drive_jepa_perception_based_agent_vitl_v2.ckpt",
+      "DRIVEJEPA_IMAGE_GEOMETRY": "openscene",
+      "DRIVEJEPA_MOMENTUM": "on",
+      "DRIVE_JEPA_MSDA": "auto",
+      "NAVSIM_DEVKIT_ROOT": "{repo}/navsim_v2",
+      "NAVSIM_EXP_ROOT": "{data.navsim.exp}",
+      "NUPLAN_MAPS_ROOT": "{data.navsim}/maps",
+      "NUPLAN_MAP_VERSION": "nuplan-maps-v1.0",
+      "OPENSCENE_DATA_ROOT": "{data.navsim}",
+      "PYTHONNOUSERSITE": "1"
+    }
+  },
+  "hardware": {
+    "gpu_free_gb_at_start": null
+  },
+  "provenance": {
+    "repo": {
+      "repo": "Drive-JEPA",
+      "sha": null,
+      "pinned_sha": "e21f474"
+    },
+    "paddock": {
+      "sha": "1675f4f9e2183d0e6cc037627cb44e3000774aec",
+      "dirty": false
+    },
+    "policy": {
+      "image_geometry": "openscene",
+      "camera_frame": "ego",
+      "momentum": "on",
+      "momentum_counts": {
+        "replans": 81,
+        "fed": 79,
+        "no_previous": 2,
+        "out_of_window": 0,
+        "picks_changed": 16
+      },
+      "frames_recorded": 28,
+      "history_span_s": 1.5,
+      "history_target_s": 1.5,
+      "blank_views": [],
+      "accel_source": "canbus"
+    }
+  },
+  "status": "complete",
+  "valid": false,
+  "superseded_by": "",
+  "notes": "30 of the 220 routes this site runs (--scene/--scenarios); a subset, not a score; resumed: 28 episode(s) reused from an earlier attempt, so started_utc and duration_s describe this attempt only",
+  "ingested_from": ""
+}

@@ -1,0 +1,80 @@
+{
+  "run_id": "20261213T091044-531b0b",
+  "site": "fastcode-shakaal-mitish",
+  "benchmark": "bench2drive",
+  "model": "dawam",
+  "mode": "closed_loop",
+  "started_utc": "2026-12-13T09:10:44+00:00",
+  "duration_s": 5353.0,
+  "repo_sha": "2a97cafde7d75f9d2e7642dc027e1432f3600cc1",
+  "dataset": {
+    "name": "",
+    "n_samples": 30,
+    "sequences_sha256": "98e5dfce480791f4",
+    "n_expected": 30,
+    "n_failed": 0,
+    "n_reused": 0
+  },
+  "config": {
+    "scene": "14194,17598,17655,18356,1956,2373,24211,24258,24294,24785,2539,26406,26458,2668,26944,27506,27529,28111,2844,2847,2989,3074,3255,3482,3520,3676,3712,3717,3800,4183",
+    "runs": 1,
+    "cameras": [
+      "CAM_FRONT",
+      "CAM_FRONT_LEFT",
+      "CAM_FRONT_RIGHT",
+      "CAM_BACK"
+    ],
+    "routes_file": "bench2drive220.xml",
+    "routes_subset": null,
+    "waypoint_dt": 0.5,
+    "infer_hz": 2.0,
+    "declared_env": {
+      "DAWAM_CHECKPOINT": "{weights}/DA-WAM/navsim_final.ckpt",
+      "DAWAM_ENCODER": "2.1-lora",
+      "DAWAM_PRETRAIN": "{weights}/DA-WAM/vjepa2_1_vitl.pt",
+      "DRIVEJEPA_IMAGE_GEOMETRY": "openscene",
+      "DRIVEJEPA_MOMENTUM": "off",
+      "NAVSIM_DEVKIT_ROOT": "{repo}/navsim_v1",
+      "NAVSIM_EXP_ROOT": "{data.navsim.exp}",
+      "NUPLAN_MAPS_ROOT": "{data.navsim}/maps",
+      "NUPLAN_MAP_VERSION": "nuplan-maps-v1.0",
+      "OPENSCENE_DATA_ROOT": "{data.navsim}",
+      "PYTHONNOUSERSITE": "1"
+    },
+    "model_env": {
+      "DAWAM_CHECKPOINT": "<site path:1c196f64>",
+      "DAWAM_ENCODER": "2.0",
+      "DAWAM_PRETRAIN": "<site path:c6d6dcff>"
+    }
+  },
+  "hardware": {
+    "gpu_free_gb_at_start": null
+  },
+  "provenance": {
+    "repo": {
+      "repo": "da-wam",
+      "sha": "2a97cafde7d75f9d2e7642dc027e1432f3600cc1",
+      "pinned_sha": "2a97caf",
+      "at_pin": true
+    },
+    "paddock": {
+      "sha": "be04b3985e6c14ee34cf109bda6d7e42b05acec1",
+      "dirty": false
+    },
+    "policy": {
+      "image_geometry": "openscene",
+      "camera_frame": "ego",
+      "momentum": "off",
+      "frames_recorded": 33,
+      "history_span_s": 1.5,
+      "history_target_s": 1.5,
+      "blank_views": [],
+      "accel_source": "canbus"
+    }
+  },
+  "status": "complete",
+  "valid": false,
+  "superseded_by": "",
+  "notes": "30 of the 220 routes this site runs (--scene/--scenarios); a subset, not a score; site env override may change what was measured: DAWAM_CHECKPOINT, DAWAM_ENCODER, DAWAM_PRETRAIN (values in config.model_env)",
+  "ingested_from": ""
+}

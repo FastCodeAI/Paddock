@@ -1,0 +1,100 @@
+{
+  "run_id": "20261208T081016-5fcf43",
+  "site": "fastcode-shakaal-mitish",
+  "benchmark": "alpasim",
+  "model": "dawam",
+  "mode": "closed_loop",
+  "started_utc": "2026-12-08T10:21:09+00:00",
+  "duration_s": 2149.9,
+  "repo_sha": "2a97cafde7d75f9d2e7642dc027e1432f3600cc1",
+  "dataset": {
+    "name": "",
+    "n_samples": 30,
+    "sequences_sha256": "f110e944b9145544",
+    "n_expected": 30,
+    "n_failed": 0,
+    "n_reused": 21
+  },
+  "config": {
+    "scene": null,
+    "runs": 1,
+    "cameras": [
+      "CAM_FRONT",
+      "CAM_FRONT_LEFT",
+      "CAM_FRONT_RIGHT",
+      "CAM_BACK"
+    ],
+    "scene_set": "public_2601_30scenes",
+    "startup_timeout_s": 900,
+    "scorer_repo_sha": "affc2ea",
+    "renderer": "nurec",
+    "topology": "1gpu",
+    "driver_profile": "dawam",
+    "driver_config": "paddock_bridge_drivejepa",
+    "bridge_args": [
+      "--camera-name",
+      "camera_front_wide_120fov=CAM_FRONT",
+      "--placeholder",
+      "CAM_FRONT_LEFT",
+      "--placeholder",
+      "CAM_FRONT_RIGHT",
+      "--placeholder",
+      "CAM_BACK",
+      "--placeholder-source",
+      "CAM_FRONT",
+      "--pinhole-intrinsics",
+      "--planner",
+      "drivejepa-0.1.4b",
+      "--front-camera",
+      "camera_front_wide_120fov",
+      "--frame-interval-us",
+      "50000",
+      "--force-gt-us",
+      "3000000"
+    ],
+    "scenes_csv": "public_2601_30scenes_26p01.csv",
+    "replan_log": true,
+    "declared_env": {
+      "DAWAM_CHECKPOINT": "{weights}/DA-WAM/navsim_final.ckpt",
+      "DAWAM_PRETRAIN": "{weights}/DA-WAM/vjepa2_1_vitl.pt",
+      "DRIVEJEPA_IMAGE_GEOMETRY": "openscene",
+      "DRIVEJEPA_MOMENTUM": "off",
+      "NAVSIM_DEVKIT_ROOT": "{repo}/navsim_v1",
+      "NAVSIM_EXP_ROOT": "{data.navsim.exp}",
+      "NUPLAN_MAPS_ROOT": "{data.navsim}/maps",
+      "NUPLAN_MAP_VERSION": "nuplan-maps-v1.0",
+      "OPENSCENE_DATA_ROOT": "{data.navsim}",
+      "PYTHONNOUSERSITE": "1"
+    }
+  },
+  "hardware": {
+    "gpu_free_gb_at_start": null
+  },
+  "provenance": {
+    "repo": {
+      "repo": "da-wam",
+      "sha": "2a97cafde7d75f9d2e7642dc027e1432f3600cc1",
+      "pinned_sha": "2a97caf",
+      "at_pin": true
+    },
+    "paddock": {
+      "sha": "1675f4f9e2183d0e6cc037627cb44e3000774aec",
+      "dirty": false
+    },
+    "policy": {
+      "image_geometry": "openscene",
+      "camera_frame": "ego",
+      "momentum": "off",
+      "frames_recorded": 40,
+      "history_span_s": 1.5,
+      "history_target_s": 1.5,
+      "blank_views": [],
+      "accel_source": "canbus"
+    }
+  },
+  "status": "complete",
+  "valid": true,
+  "superseded_by": "",
+  "notes": "resumed: 21 episode(s) reused from an earlier attempt, so started_utc and duration_s describe this attempt only",
+  "ingested_from": ""
+}
