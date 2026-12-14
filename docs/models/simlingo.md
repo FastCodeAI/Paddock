@@ -58,8 +58,9 @@ chain-of-thought one, ending "What should the ego do next?". What paddock does d
 - **Plan length.** SimLingo plans 2.5 s. Closed-loop clients need 3 s, so the plan is padded
   with its last position to `SIMLINGO_HORIZON_S` (3.0 s); NAVSIM and navhard score 4 s and set
   4.0. A padded point is a position the model did not predict, held still.
-- **Control.** The agent's own steering and speed controllers do not run: paddock's client
-  follows the plan, as for every model.
+- **Control.** The agent's own steering and speed controllers do not run, nor its stuck detector,
+  which pushes the car forward after it has stood still for a while: paddock's client follows the
+  plan, as for every model.
 - **History.** SimLingo plans from the current frame alone, so frames before the scored one cost
   no forward pass (`observe`).
 
@@ -156,4 +157,14 @@ its two target points, and its 2.5 s plan is padded to the 3 s the bridge drives
 
 ### Bench2Drive
 
-Not in this pull request.
+All 220 routes (`bench2drive/simlingo/pooled220-86aa45e768a29a64-cfd28f`), `valid: true`: **driving score 81.35**,
+route completion 96.72%, infraction penalty 0.842, first of the twelve rows by far (VisionPilot, next,
+46.10). Asked on every 20 Hz tick on its own camera, its 2.5 s plan
+padded to the 3 s the controller reads. 205 routes are completed and 125 of them with no infraction but
+minimum speed (counted from each route's `results.json`, not by Bench2Drive's own scripts). Most of what it
+loses, 13.2 of its 18.6 points, is completed routes with a collision (64 routes, 49 of them with a
+vehicle); 7 routes end blocked, 7 at the 4000-tick cap and 1 off route. Its authors' leaderboard has it
+at 86.55; paddock's client follows its timed plan with Bench2Drive's controller, not the agent's own
+steering, speed control and stuck detector (*How paddock drives it*), and how much of the 5.2 points
+that accounts for was not measured. The pool of one `paddock run` (`20261121T161119-f93063`), resumed until every route scored; see
+[bench2drive.md](../benchmarks/bench2drive.md#bench2drive--220-routes).

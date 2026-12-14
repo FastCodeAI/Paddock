@@ -1,7 +1,7 @@
 # Paddock leaderboard
 
-168 runs across 11 benchmarks.
-100 run(s) excluded as invalid — shown at the end, never averaged in.
+177 runs across 11 benchmarks.
+101 run(s) excluded as invalid — shown at the end, never averaged in.
 
 ## alpasim
 
@@ -12,13 +12,13 @@
 | alpamayo15 | 20261029T200113-9d900c | 30 | 0.795 | 0.843 | 0.100 | 0.033 | 0.133 | 0.657 | 2.679 |
 | openpilot | openpilot_020_30scenes | 30 | 0.773 | 0.724 | 0.200 | 0.000 | 0.100 | 0.671 | 1.787 |
 | visionpilot | visionpilot_v2_30scenes | 30 | 0.629 | 0.636 | 0.367 | 0.133 | 0.033 | 0.570 | 1.740 |
+| simlingo | 20261125T092602-ca014b | 30 | 0.597 | 0.685 | 0.167 | 0.067 | 0.300 | 0.482 | 2.223 |
 | qwendrive | 20261110T062329-602ee2 | 30 | 0.535 | 0.602 | 0.433 | 0.167 | 0.100 | 0.564 | 1.662 |
 | constant_velocity | cv_023_20hz_30scenes | 30 | 0.488 | 0.541 | 0.267 | 0.067 | 0.167 | 0.447 | 2.189 |
 | alpamayo2edge | 20261112T220852-f6d995 | 30 | 0.437 | 0.628 | 0.233 | 0.233 | 0.200 | 0.370 | 2.942 |
 | meteor | meteor_011_published_30scenes | 30 | 0.423 | 0.430 | 0.333 | 0.033 | 0.167 | 0.469 | 1.694 |
 | drivejepa | drivejepa_014_20hz_30scenes | 30 | 0.421 | 0.509 | 0.400 | 0.233 | 0.167 | 0.465 | 2.056 |
 | vad | 20261121T020047-8124e8 | 30 | 0.346 | 0.397 | 0.500 | 0.167 | 0.233 | 0.331 | 1.404 |
-| simlingo | 20261125T092602-ca014b | 30 | 0.597 | 0.685 | 0.167 | 0.067 | 0.300 | 0.482 | 2.223 |
 | hipad | 20261129T112414-6dce72 | 30 | 0.328 | 0.477 | 0.367 | 0.300 | 0.200 | 0.321 | 2.599 |
 | uniad | 20261110T120651-8ea842 | 30 | 0.284 | 0.415 | 0.267 | 0.100 | 0.433 | 0.337 | 2.351 |
 | autoe2e | 20261022T045847-86b955 | 30 | 0.169 | 0.287 | 0.333 | 0.300 | 0.233 | 0.121 | 2.855 |
@@ -40,6 +40,7 @@
 
 | model | run | n | driving_score ↑ | route_completion ↑ | infraction_penalty ↑ | collision_rate ↓ | n_runs ↑ | n_crashed ↑ | duration_s ↑ |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| simlingo | pooled220-86aa45e768a29a64-cfd28f | 220 | 81.354 | 96.722 | 0.842 | 0.323 | 1.000 | 0.000 | 974.587 |
 | visionpilot | pooled220-86aa45e768a29a64-9f3c17 | 220 | 46.097 | 66.039 | 0.650 | 0.523 | 1.000 | 0.000 | 301.989 |
 | openpilot | full220-86aa45e768a29a64-102db6 | 220 | 43.871 | 55.961 | 0.811 | 0.232 | 1.000 | 0.000 | 176.775 |
 | constant_velocity [1] | full220-3mps-86aa45e768a29a64-c8f3e4 | 220 | 41.427 | 62.992 | 0.642 | 0.527 | 1.000 | 0.000 | 110.686 |
@@ -120,8 +121,8 @@
 | vad | fullplan-caffenorm-f7d8f9d4b9736ddd-9d698c | 420 | 0.175 | 0.333 | 33.380 | 0.442 | 0.896 | 0.355 | 0.966 |
 | visionpilot | fullplan-f7d8f9d4b9736ddd-92c0b7 | 420 | 0.163 | 0.352 | 34.545 | 0.676 | 0.943 | 0.489 | 0.078 |
 | meteor | fullplan-f7d8f9d4b9736ddd-241d7f | 420 | 0.162 | 0.307 | 32.460 | 0.483 | 0.814 | 0.357 | 0.532 |
-| simlingo | 20261124T041719-645041 | 420 | 0.120 | 0.209 | 36.104 | 0.462 | 0.924 | 0.299 | 0.127 |
 | hipad | 20261126T184259-a386b3 | 420 | 0.145 | 0.220 | 33.959 | 0.352 | 0.856 | 0.266 | 0.373 |
+| simlingo | 20261124T041719-645041 | 420 | 0.120 | 0.209 | 36.104 | 0.462 | 0.924 | 0.299 | 0.127 |
 | openpilot | fullplan-f7d8f9d4b9736ddd-cac3b5 | 420 | 0.061 | 0.735 | 6.996 | 0.841 | 0.883 | 0.826 | 1.000 |
 | autoe2e | fullplan-f7d8f9d4b9736ddd-4d9640 | 420 | 0.043 | 0.275 | 13.653 | 0.448 | 0.489 | 0.370 | 0.649 |
 
@@ -150,7 +151,6 @@
 | meteor | 20260914T215457-ab0586 | 223 | 1.879 | 0.695 | 2.040 | 4.034 | - | - | - |
 | uniad | 20261109T082536-b881a6 | 223 | 2.073 | 1.122 | 2.253 | 3.845 | - | - | - |
 | drivejepa [5] | 20261111T054224-9f8371 | 223 | 2.188 | 1.242 | 2.453 | 3.867 | - | - | - |
-| vad | 20261109T082536-a393ec | 223 | 2.374 | 1.158 | 2.614 | 4.562 | - | - | - |
 | simlingo | 20261118T192528-539c66 | 223 | 4.233 | 1.988 | 5.150 | 7.254 | - | - | - |
 | meteor | 20260914T185351-5e5223 | 223 | 4.784 | 2.334 | 5.542 | 9.011 | - | - | - |
 | hipad | 20261125T174440-e12ba8 | 223 | 5.345 | 2.292 | 6.154 | 10.314 | - | - | - |
@@ -171,23 +171,23 @@
 | alpamayo15 | 20261111T090014-04904f | 450 | 0.193 | 0.507 | 0.924 | 0.664 | 0.861 | 0.998 | 0.796 |
 | visionpilot | 20261110T165413-30c0d8 | 450 | 0.192 | 0.453 | 0.921 | 0.618 | 0.871 | 0.993 | 0.786 |
 | alpamayo2edge | 20261113T111924-f36c51 | 450 | 0.180 | 0.501 | 0.912 | 0.636 | 0.834 | 0.996 | 0.865 |
-| uniad [5] | 20261110T092734-19b732 | 450 | 0.123 | 0.386 | 0.890 | 0.527 | 0.896 | 0.996 | 0.847 |
+| simlingo [5] | 20261118T193738-0d9b9a | 450 | 0.128 | 0.406 | 0.929 | 0.698 | 0.929 | 0.998 | 0.665 |
+| uniad [6] | 20261110T092734-19b732 | 450 | 0.123 | 0.386 | 0.890 | 0.527 | 0.896 | 0.996 | 0.847 |
 | constant_velocity | 20261110T085953-e122fd | 450 | 0.115 | 0.290 | 0.889 | 0.429 | 0.707 | 0.993 | 0.775 |
-| vad [6] | 20261120T184739-5e470a | 450 | 0.101 | 0.320 | 0.863 | 0.484 | 0.831 | 0.996 | 0.858 |
-| meteor [7] | 20261110T181854-9b4014 | 450 | 0.088 | 0.315 | 0.868 | 0.507 | 0.752 | 0.996 | 0.802 |
+| vad [7] | 20261120T184739-5e470a | 450 | 0.101 | 0.320 | 0.863 | 0.484 | 0.831 | 0.996 | 0.858 |
+| meteor [8] | 20261110T181854-9b4014 | 450 | 0.088 | 0.315 | 0.868 | 0.507 | 0.752 | 0.996 | 0.802 |
 | autoe2e | 20261110T192825-24d0b3 | 450 | 0.082 | 0.330 | 0.858 | 0.520 | 0.649 | 0.993 | 0.829 |
-| simlingo [9] | 20261118T193738-0d9b9a | 450 | 0.128 | 0.406 | 0.929 | 0.698 | 0.929 | 0.998 | 0.665 |
-| hipad [8] | 20261125T184400-1fa7d2 | 450 | 0.078 | 0.318 | 0.792 | 0.593 | 0.724 | 0.996 | 0.870 |
+| hipad [9] | 20261125T184400-1fa7d2 | 450 | 0.078 | 0.318 | 0.792 | 0.593 | 0.724 | 0.996 | 0.870 |
 
 - [1] drivejepa: streamed (per_log): samples fed in order to one node that keeps its state, not one at a time
 - [2] openpilot: driving model run as a site-compiled CUDA build of the same graph, not on the CPU
 - [3] openpilot: tinygrad device CUDA for the driving model
 - [4] openpilot: tinygrad device CPU for the image warp
-- [5] uniad: plan continued to 4.0 s by paddock; the model itself plans 3 s
-- [6] vad: plan continued to 4.0 s by paddock; the model itself plans 3 s
-- [7] meteor: plan continued to 4.0 s by paddock; the model itself plans 3 s
-- [8] hipad: plan continued to 4.0 s by paddock; the model itself plans 3 s
-- [9] simlingo: plan padded from the model's 2.5 s to 4.0 s by paddock with its last position
+- [5] simlingo: plan padded from the model's 2.5 s to 4.0 s by paddock with its last position
+- [6] uniad: plan continued to 4.0 s by paddock; the model itself plans 3 s
+- [7] vad: plan continued to 4.0 s by paddock; the model itself plans 3 s
+- [8] meteor: plan continued to 4.0 s by paddock; the model itself plans 3 s
+- [9] hipad: plan continued to 4.0 s by paddock; the model itself plans 3 s
 
 ## navsim
 
@@ -201,19 +201,19 @@
 | alpamayo15 | 20260903T183818-5879c1 | 12146 | 0.608 | 0.941 | 0.788 | 0.890 | 0.998 | 0.596 | 0.939 |
 | autoe2e | 20261009T055926-3ceb18 | 12146 | 0.500 | 0.824 | 0.777 | 0.865 | 0.990 | 0.491 | 0.814 |
 | uniad [2] | 20261109T082522-c24426 | 12146 | 0.478 | 0.826 | 0.729 | 0.919 | 0.984 | 0.517 | 0.792 |
+| simlingo [3] | 20261127T151159-59cab1 | 12146 | 0.471 | 0.899 | 0.833 | 0.937 | 0.996 | 0.504 | 0.846 |
 | visionpilot | 20261111T173726-ff827e | 12146 | 0.454 | 0.757 | 0.802 | 0.907 | 0.981 | 0.441 | 0.729 |
-| vad [3] | 20261120T124116-88559f | 12146 | 0.452 | 0.806 | 0.741 | 0.897 | 0.980 | 0.492 | 0.780 |
-| simlingo [6] | 20261127T151159-59cab1 | 12146 | 0.471 | 0.899 | 0.833 | 0.937 | 0.996 | 0.504 | 0.846 |
-| hipad [4] | 20261127T154553-b8768d | 12146 | 0.359 | 0.706 | 0.721 | 0.802 | 0.983 | 0.425 | 0.660 |
-| meteor [5] | 20260914T234307-e56cfc | 12146 | 0.303 | 0.694 | 0.687 | 0.805 | 0.979 | 0.317 | 0.683 |
+| vad [4] | 20261120T124116-88559f | 12146 | 0.452 | 0.806 | 0.741 | 0.897 | 0.980 | 0.492 | 0.780 |
+| hipad [5] | 20261127T154553-b8768d | 12146 | 0.359 | 0.706 | 0.721 | 0.802 | 0.983 | 0.425 | 0.660 |
+| meteor [6] | 20260914T234307-e56cfc | 12146 | 0.303 | 0.694 | 0.687 | 0.805 | 0.979 | 0.317 | 0.683 |
 | constant_velocity | 20260902T175923-feba73 | 12146 | 0.239 | 0.681 | 0.578 | 0.805 | 0.981 | 0.209 | 0.669 |
 
 - [1] drivejepa: streamed (per_log): samples fed in order to one node that keeps its state, not one at a time
 - [2] uniad: plan continued to 4.0 s by paddock; the model itself plans 3 s
-- [3] vad: plan continued to 4.0 s by paddock; the model itself plans 3 s
-- [4] hipad: plan continued to 4.0 s by paddock; the model itself plans 3 s
-- [5] meteor: plan continued to 4.0 s by paddock; the model itself plans 3 s
-- [6] simlingo: plan padded from the model's 2.5 s to 4.0 s by paddock with its last position
+- [3] simlingo: plan padded from the model's 2.5 s to 4.0 s by paddock with its last position
+- [4] vad: plan continued to 4.0 s by paddock; the model itself plans 3 s
+- [5] hipad: plan continued to 4.0 s by paddock; the model itself plans 3 s
+- [6] meteor: plan continued to 4.0 s by paddock; the model itself plans 3 s
 
 ## navsim_v1
 
@@ -225,19 +225,19 @@
 | alpamayo15 | 20260914T175447-89a9ca | 12146 | 0.753 | 0.957 | 0.856 | 0.690 | 0.896 | 0.991 | 0.927 |
 | alpamayo2edge | 20261111T070439-f19e8f | 12146 | 0.699 | 0.924 | 0.801 | 0.665 | 0.847 | 0.991 | 0.873 |
 | alpamayo15 | 20260911T044805-0aea35 | 12146 | 0.676 | 0.941 | 0.788 | 0.604 | 0.878 | 0.979 | 0.885 |
+| simlingo [2] | 20261119T164227-0ba221 | 12146 | 0.558 | 0.899 | 0.833 | 0.507 | 0.831 | 0.439 | 0.933 |
 | autoe2e | 20261104T210206-3022fb | 12146 | 0.538 | 0.824 | 0.777 | 0.514 | 0.700 | 1.000 | 0.859 |
 | uniad | 20261112T130241-e02e88 | 12146 | 0.532 | 0.826 | 0.729 | 0.525 | 0.692 | 0.963 | 0.914 |
 | vad | 20261120T183501-625133 | 12146 | 0.494 | 0.805 | 0.741 | 0.505 | 0.663 | 0.938 | 0.893 |
 | visionpilot | 20261111T194001-cc5073 | 12146 | 0.472 | 0.756 | 0.802 | 0.442 | 0.605 | 0.997 | 0.902 |
-| simlingo [4] | 20261119T164227-0ba221 | 12146 | 0.558 | 0.899 | 0.833 | 0.507 | 0.831 | 0.439 | 0.933 |
-| hipad [2] | 20261126T140948-20ddbe | 12146 | 0.415 | 0.706 | 0.721 | 0.437 | 0.580 | 0.690 | 0.797 |
-| meteor [3] | 20260915T005223-071c0b | 12146 | 0.366 | 0.693 | 0.687 | 0.340 | 0.582 | 0.997 | 0.800 |
+| hipad [3] | 20261126T140948-20ddbe | 12146 | 0.415 | 0.706 | 0.721 | 0.437 | 0.580 | 0.690 | 0.797 |
+| meteor [4] | 20260915T005223-071c0b | 12146 | 0.366 | 0.693 | 0.687 | 0.340 | 0.582 | 0.997 | 0.800 |
 | constant_velocity | 20260911T034553-8f28ac | 12146 | 0.207 | 0.680 | 0.578 | 0.194 | 0.500 | 1.000 | 0.799 |
 
 - [1] drivejepa: streamed (per_log): samples fed in order to one node that keeps its state, not one at a time
-- [2] hipad: plan continued to 4.0 s by paddock; the model itself plans 3 s
-- [3] meteor: plan continued to 4.0 s by paddock; the model itself plans 3 s
-- [4] simlingo: plan padded from the model's 2.5 s to 4.0 s by paddock with its last position
+- [2] simlingo: plan padded from the model's 2.5 s to 4.0 s by paddock with its last position
+- [3] hipad: plan continued to 4.0 s by paddock; the model itself plans 3 s
+- [4] meteor: plan continued to 4.0 s by paddock; the model itself plans 3 s
 
 ## neuroncap
 
@@ -253,8 +253,8 @@
 | meteor | 20260915T193036-d34559 | 200 | 2.644 | 5.051 | 8.604 | 0.480 | - | - | - |
 | qwendrive | 20260915T023604-12d5eb | 200 | 2.487 | 4.514 | 8.604 | 0.690 | - | - | - |
 | uniad | 20261109T092826-5919f1 | 200 | 2.213 | 6.548 | 8.604 | 0.590 | 0.483 | 0.908 | 0.392 |
-| visionpilot [1] | 20261111T204212-854d8b | 200 | 1.487 | 6.407 | 8.604 | 0.860 | 0.391 | 0.914 | 0.283 |
 | simlingo | 20261127T150658-2d979d | 200 | 1.906 | 6.448 | 8.604 | 0.680 | - | - | - |
+| visionpilot [1] | 20261111T204212-854d8b | 200 | 1.487 | 6.407 | 8.604 | 0.860 | 0.391 | 0.914 | 0.283 |
 | hipad | 20261128T150508-58b370 | 200 | 1.182 | 7.146 | 8.604 | 0.910 | - | - | - |
 | vad | 20261122T002427-4bdf83 | 200 | 0.818 | 9.365 | 8.604 | 0.870 | 0.297 | 0.934 | 0.208 |
 | constant_velocity | 20261112T200906-cce2d4 | 200 | 0.599 | 8.619 | 8.604 | 0.970 | 0.296 | 0.934 | 0.184 |
@@ -330,6 +330,7 @@
 - **bench2drive/openpilot/full220-836dda734659a86c-2803bd** — openpilot driving_supercombo (small), the ONNX graph at the pinned openpilot 555f48c5d on onnxruntime's CUDA provider, driven on Paddock 0f0b9ef (the head of PR #160; its driving code is main's after #159 and #160 merged) over every route of bench2drive220.xml at Bench2Drive 7ec25d1, the routes set aside for every model left out (issue #158, the 220-route protocol). Asked every tick at Bench2Drive's 20 Hz, supercombo's own rate; its comma-three camera pair from paddock's rig; openpilot's own longitudinal planner with its driver-resume nudge (PADDOCK_OPENPILOT_NATIVE_LONG 1, declared in model.yaml; RESUME_S 3 s): the nudge stands in for a driver pressing resume; no desire input; early stop at 30 s without 3 m of progress or 4x Think2Drive's time; up to three attempts a route; no site value for anything model.yaml declares; 5 workers on each of two A100 80GB, 6 Nov 23:39 to 7 Nov 02:31 UTC. 4 route(s) set aside for every model (3800: CARLA crashes (signal 11) 63-69 s into the route on every attempt by Alpamayo 1.5 at its declared 10 Hz; 11715: CARLA crashes (signal 11) about 54 s into the route on every attempt, whichever model drives; 23695: CARLA crashes (signal 11) about 40 s into the route on every attempt by Alpamayo 1.5 at its declared 10 Hz; 24071: CARLA crashes (signal 11) 37-40 s into the route on every attempt by Alpamayo 1.5 at its declared 10 Hz): a route the simulator fails on every time measures no model, so it is in no mean and not counted as lost; 3800, 23695, 24071 left out although they scored here, as for every model. 37 of 37 source runs kept no run.json, so their routes are attributed to openpilot on the tree they were found in; config.model_env and the rest of config are what 37/37 source runs recorded. early stop (30 s without 3 m of route progress or 4x the expert's time on the route (none on the 9 route(s) here with no expert drive)): a car in a driving scene is expected to move, to finish in reasonable time and not to collide, so a route ended this way is a failed drive, scored as it stood when it ended (a collision's penalty included). Superseded by full220-86aa45e768a29a64-102db6: Its four set-aside routes (3800, 11715, 23695, 24071) were driven under patch 0003 and pooled with its 216 routes into the 220-route record that replaces it.
 - **hugsim/autoe2e/campaign-f7d8f9d4b9736ddd-d03155** — AutoE2E v1.0 (KITScenes epoch 5), driven 22 Oct 2026 in up to four lanes sharing one scenario queue, from paddock b507811 unmodified. The adapter has changed since (#92, #97, #98, #107, #108), so a re-run on main may differ. Called every step (it declares no planning rate), all six cameras rendered. It takes no command, so it gets upstream's no-route input. Superseded by fullplan-f7d8f9d4b9736ddd-4d9640: the 22 Oct campaign's bridge sent HUGSIM only the six waypoints (3 s) of each plan that the wire's trajectory keeps, so the scorer judged a cut plan, and it ran without the IDM guard; the 8-9 Nov campaign drove the same 420 scenarios through paddock's own bridge with the whole plan (up to 4 s) and the guard.
 - **hugsim/drivejepa/campaign-87d4f5097a85db3c-ce3603** — Released Drive-JEPA (NAVSIM v2 ViT-L checkpoint), driven 22 Oct 2026 in two lanes sharing one scenario queue. The node was the drivejepa adapter as of paddock ac7788f plus a per-call record of the 32 candidates and their scores, which does not change the plan; its camera placement goes through lidar2ego, which the bridge sends as the identity, so the cameras land where ac7788f puts them. At that commit the adapter fed cameras uncropped and picked on the plain score; main now crops to the OpenScene camera (#106) and turns momentum selection on (#95), so a re-run on main would differ. Only the front camera was rendered: the released model's forward reads only the front camera. DRIVEJEPA_IMAGE_GEOMETRY, DRIVEJEPA_MOMENTUM were supplied by the ingest config: the campaign recorded no model env, so this is the operator's statement of how the node was configured, not a reading from it. scenarios attempted and never scored: scene-0166-medium-01 (exit 1 after 60 steps: IndexError: index is out of bounds for dimension with size 0). Superseded by fullplan-f7d8f9d4b9736ddd-b89341: the 22 Oct campaign's bridge sent HUGSIM only the six waypoints (3 s) of each plan that the wire's trajectory keeps, so the scorer judged a cut plan, and it ran without the IDM guard; the 8-9 Nov campaign drove the same 420 scenarios through paddock's own bridge with the whole plan (up to 4 s) and the guard. Momentum selection and the OpenScene crop, both off here, were on there, as model.yaml declares.
+- **bench2drive/simlingo/20261121T161119-f93063** — resumed: 219 episode(s) reused from an earlier attempt, so started_utc and duration_s describe this attempt only Superseded by pooled220-86aa45e768a29a64-cfd28f: The pool of this run's own 220 routes, the same scores, named the way every other 220-route record names its routes, so the column compares one scene set.
 - **nuplan/alpamayo2edge/20261113T233310-4feaff** — Superseded by 20261113T235607-4feaff: Re-run after the nuPlan plan-spacing fix; the earlier run scored a 0.1 s plan at the wrong times.
 - **nuplan/openpilot/20261113T212314-4e1d08** — Superseded by 20261113T215414-4e1d08: Re-run at the pinned commit 555f48c5d; the earlier run used 4df40d2.
 - **comma2k19/vad/20261112T213250-61c395** — resumed: 7946 sample(s) reused from an earlier attempt, so started_utc and duration_s describe this attempt only Superseded by 20261121T043612-597a2d: Fed the config's ImageNet normalisation; the later run feeds the caffe normalisation VAD's released weights were trained with (VAD_IMG_NORM released, PR #228).
