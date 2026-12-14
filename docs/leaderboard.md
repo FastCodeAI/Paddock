@@ -1,7 +1,7 @@
 # Paddock leaderboard
 
-177 runs across 11 benchmarks.
-101 run(s) excluded as invalid — shown at the end, never averaged in.
+178 runs across 11 benchmarks.
+102 run(s) excluded as invalid — shown at the end, never averaged in.
 
 ## alpasim
 
@@ -41,6 +41,7 @@
 | model | run | n | driving_score ↑ | route_completion ↑ | infraction_penalty ↑ | collision_rate ↓ | n_runs ↑ | n_crashed ↑ | duration_s ↑ |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | hipad | pooled220-86aa45e768a29a64-cd79d0 | 220 | 83.908 | 95.093 | 0.880 | 0.209 | 1.000 | 0.000 | 579.211 |
+| simlingo | pooled220-86aa45e768a29a64-cfd28f | 220 | 81.354 | 96.722 | 0.842 | 0.323 | 1.000 | 0.000 | 974.587 |
 | visionpilot | pooled220-86aa45e768a29a64-9f3c17 | 220 | 46.097 | 66.039 | 0.650 | 0.523 | 1.000 | 0.000 | 301.989 |
 | openpilot | full220-86aa45e768a29a64-102db6 | 220 | 43.871 | 55.961 | 0.811 | 0.232 | 1.000 | 0.000 | 176.775 |
 | constant_velocity [1] | full220-3mps-86aa45e768a29a64-c8f3e4 | 220 | 41.427 | 62.992 | 0.642 | 0.527 | 1.000 | 0.000 | 110.686 |
@@ -331,6 +332,7 @@
 - **hugsim/autoe2e/campaign-f7d8f9d4b9736ddd-d03155** — AutoE2E v1.0 (KITScenes epoch 5), driven 22 Oct 2026 in up to four lanes sharing one scenario queue, from paddock b507811 unmodified. The adapter has changed since (#92, #97, #98, #107, #108), so a re-run on main may differ. Called every step (it declares no planning rate), all six cameras rendered. It takes no command, so it gets upstream's no-route input. Superseded by fullplan-f7d8f9d4b9736ddd-4d9640: the 22 Oct campaign's bridge sent HUGSIM only the six waypoints (3 s) of each plan that the wire's trajectory keeps, so the scorer judged a cut plan, and it ran without the IDM guard; the 8-9 Nov campaign drove the same 420 scenarios through paddock's own bridge with the whole plan (up to 4 s) and the guard.
 - **hugsim/drivejepa/campaign-87d4f5097a85db3c-ce3603** — Released Drive-JEPA (NAVSIM v2 ViT-L checkpoint), driven 22 Oct 2026 in two lanes sharing one scenario queue. The node was the drivejepa adapter as of paddock ac7788f plus a per-call record of the 32 candidates and their scores, which does not change the plan; its camera placement goes through lidar2ego, which the bridge sends as the identity, so the cameras land where ac7788f puts them. At that commit the adapter fed cameras uncropped and picked on the plain score; main now crops to the OpenScene camera (#106) and turns momentum selection on (#95), so a re-run on main would differ. Only the front camera was rendered: the released model's forward reads only the front camera. DRIVEJEPA_IMAGE_GEOMETRY, DRIVEJEPA_MOMENTUM were supplied by the ingest config: the campaign recorded no model env, so this is the operator's statement of how the node was configured, not a reading from it. scenarios attempted and never scored: scene-0166-medium-01 (exit 1 after 60 steps: IndexError: index is out of bounds for dimension with size 0). Superseded by fullplan-f7d8f9d4b9736ddd-b89341: the 22 Oct campaign's bridge sent HUGSIM only the six waypoints (3 s) of each plan that the wire's trajectory keeps, so the scorer judged a cut plan, and it ran without the IDM guard; the 8-9 Nov campaign drove the same 420 scenarios through paddock's own bridge with the whole plan (up to 4 s) and the guard. Momentum selection and the OpenScene crop, both off here, were on there, as model.yaml declares.
 - **bench2drive/hipad/20261205T034303-e7ef06** — resumed: 203 episode(s) reused from an earlier attempt, so started_utc and duration_s describe this attempt only Superseded by pooled220-86aa45e768a29a64-cd79d0: The pool of this run's own 220 routes, the same scores, named the way every other 220-route record names its routes, so the column compares one scene set.
+- **bench2drive/simlingo/20261121T161119-f93063** — resumed: 219 episode(s) reused from an earlier attempt, so started_utc and duration_s describe this attempt only Superseded by pooled220-86aa45e768a29a64-cfd28f: The pool of this run's own 220 routes, the same scores, named the way every other 220-route record names its routes, so the column compares one scene set.
 - **nuplan/alpamayo2edge/20261113T233310-4feaff** — Superseded by 20261113T235607-4feaff: Re-run after the nuPlan plan-spacing fix; the earlier run scored a 0.1 s plan at the wrong times.
 - **nuplan/openpilot/20261113T212314-4e1d08** — Superseded by 20261113T215414-4e1d08: Re-run at the pinned commit 555f48c5d; the earlier run used 4df40d2.
 - **comma2k19/vad/20261112T213250-61c395** — resumed: 7946 sample(s) reused from an earlier attempt, so started_utc and duration_s describe this attempt only Superseded by 20261121T043612-597a2d: Fed the config's ImageNet normalisation; the later run feeds the caffe normalisation VAD's released weights were trained with (VAD_IMG_NORM released, PR #228).

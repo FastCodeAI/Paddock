@@ -1,0 +1,69 @@
+{
+  "run_id": "20261121T161119-f93063",
+  "site": "fastcode-shakaal-mitish",
+  "benchmark": "bench2drive",
+  "model": "simlingo",
+  "mode": "closed_loop",
+  "started_utc": "2026-12-02T12:44:02+00:00",
+  "duration_s": 821.8,
+  "repo_sha": "743b243afd6cf5ff51b9fa1f8cac86f22d569684",
+  "dataset": {
+    "name": "",
+    "n_samples": 220,
+    "sequences_sha256": "4de8a27d74e490f4",
+    "n_expected": 220,
+    "n_failed": 0,
+    "n_reused": 219
+  },
+  "config": {
+    "scene": null,
+    "runs": 1,
+    "cameras": [
+      "CAM_SIMLINGO",
+      "CAM_FRONT"
+    ],
+    "routes_file": "bench2drive220.xml",
+    "routes_subset": null,
+    "waypoint_dt": 0.5,
+    "declared_env": {
+      "HF_HUB_OFFLINE": "1",
+      "SIMLINGO_BASE": "{weights}/InternVL2-1B",
+      "SIMLINGO_CHECKPOINT": "{weights}/SimLingo",
+      "SIMLINGO_HORIZON_S": "3.0",
+      "TRANSFORMERS_OFFLINE": "1"
+    }
+  },
+  "hardware": {
+    "gpu_free_gb_at_start": null
+  },
+  "provenance": {
+    "repo": {
+      "repo": "simlingo",
+      "sha": "743b243afd6cf5ff51b9fa1f8cac86f22d569684",
+      "pinned_sha": "743b243",
+      "at_pin": true
+    },
+    "paddock": {
+      "sha": "879b3edb0528bad3aded615bebf4be5210ab72d7",
+      "dirty": false
+    },
+    "policy": {
+      "model": "simlingo",
+      "checkpoint": "SimLingo",
+      "base": "InternVL2-1B",
+      "horizon_s": 3.0,
+      "last_commentary": "Follow the route. Accelerate to drive through the junction. Waypoints:",
+      "counts": {
+        "target_points": 617,
+        "command": 0,
+        "own_camera": 617,
+        "front_in_110_frame": 0
+      }
+    }
+  },
+  "status": "complete",
+  "valid": false,
+  "superseded_by": "pooled220-86aa45e768a29a64-cfd28f",
+  "notes": "resumed: 219 episode(s) reused from an earlier attempt, so started_utc and duration_s describe this attempt only Superseded by pooled220-86aa45e768a29a64-cfd28f: The pool of this run's own 220 routes, the same scores, named the way every other 220-route record names its routes, so the column compares one scene set.",
+  "ingested_from": ""
+}
