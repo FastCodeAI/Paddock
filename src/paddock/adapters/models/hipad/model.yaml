@@ -29,8 +29,12 @@ runtime:
   tuning_env: [UNIAD_VAD_THREADS]
 
 capabilities:
-  # In the model's own order (the agent's CAMERA).
-  cameras: [CAM_FRONT, CAM_FRONT_LEFT, CAM_FRONT_RIGHT, CAM_BACK, CAM_BACK_LEFT, CAM_BACK_RIGHT]
+  # Each set in the model's own order (the agent's CAMERA). First its own: Bench2Drive's rig, the one its
+  # training data was recorded with, which paddock's Bench2Drive renders for it under these names
+  # (bench2drive/rig.py), as it renders SimLingo its own camera. Then paddock's six, for every other
+  # source, which has those and not these. Either set fills the same six slots (inputs.own_rig).
+  cameras: [CAM_HIPAD_FRONT, CAM_HIPAD_FRONT_LEFT, CAM_HIPAD_FRONT_RIGHT, CAM_HIPAD_BACK, CAM_HIPAD_BACK_LEFT,
+    CAM_HIPAD_BACK_RIGHT, CAM_FRONT, CAM_FRONT_LEFT, CAM_FRONT_RIGHT, CAM_BACK, CAM_BACK_LEFT, CAM_BACK_RIGHT]
   # Measured 1.8 GB for the node (0.85 GB allocated at peak), 26 Nov 2026.
   vram_gb: 3
   startup_timeout_s: 900

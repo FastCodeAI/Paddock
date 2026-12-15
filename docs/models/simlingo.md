@@ -158,8 +158,8 @@ its two target points, and its 2.5 s plan is padded to the 3 s the bridge drives
 ### Bench2Drive
 
 All 220 routes (`bench2drive/simlingo/pooled220-86aa45e768a29a64-cfd28f`), `valid: true`: **driving score 81.35**,
-route completion 96.72%, infraction penalty 0.842, first of the twelve rows by far (VisionPilot, next,
-46.10). Asked on every 20 Hz tick on its own camera, its 2.5 s plan
+route completion 96.72%, infraction penalty 0.842, second of the thirteen rows, behind HiP-AD's 83.91
+(VisionPilot, third, 46.10). Asked on every 20 Hz tick on its own camera, its 2.5 s plan
 padded to the 3 s the controller reads. 205 routes are completed and 125 of them with no infraction but
 minimum speed (counted from each route's `results.json`, not by Bench2Drive's own scripts). Most of what it
 loses, 13.2 of its 18.6 points, is completed routes with a collision (64 routes, 49 of them with a

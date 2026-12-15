@@ -746,6 +746,15 @@ class BevPlannerPolicy(Policy):
     #: ResNet-101 took 1.35x less time a step with it (plans within 3.6e-4 m), while VAD's ResNet-50 is too
     #: small a share of its step to matter (1.02x) and the batch of one moved its plans by up to 2.2e-3 m.
     reuse_blank_views = False
+    #: The model's six camera slots, in its order, where they differ from the cameras it declares
+    #: (`cameras`). None: the same. HiP-AD declares its own Bench2Drive cameras as well, and puts them in
+    #: these slots itself before a frame reaches `_prepare_frame`.
+    camera_slots: tuple[str, ...] | None = None
+
+    @property
+    def slots(self) -> tuple[str, ...]:
+        """The six cameras that fill the model's input slots, in its order."""
+        return tuple(self.camera_slots or self.cameras)
 
     def __init__(self) -> None:
         self.config = os.environ.get(self.config_env)
@@ -922,7 +931,7 @@ class BevPlannerPolicy(Policy):
         """All a step needs before the model: (lidar2ego, where it came from, results, prepared input)."""
         lidar2ego, lidar_source = model_lidar2ego(obs.lidar2ego, self.nominal_lidar2ego)
         missing = [
-            camera for camera in self.cameras if camera not in obs.images and camera not in obs.image_paths
+            camera for camera in self.slots if camera not in obs.images and camera not in obs.image_paths
         ]
         absent = [camera for camera in missing if self._absent(obs, camera)]
         if len(absent) < len(missing):
@@ -939,7 +948,7 @@ class BevPlannerPolicy(Policy):
         batch = self._prepare(results)
         # Added after the pipeline has run, so it never reaches the model's inputs; `_run_prepared` hands
         # it to the backbone wrapper.
-        results["blank_slots"] = [self.cameras.index(camera) for camera in absent]
+        results["blank_slots"] = [self.slots.index(camera) for camera in absent]
         return lidar2ego, lidar_source, results, batch
 
     def _run_prepared(self, obs: Observation, prepared) -> tuple[np.ndarray, np.ndarray]:
@@ -992,8 +1001,8 @@ class BevPlannerPolicy(Policy):
         take about as long as one. What each thread computes is what the loop computed.
         """
         if self._views_pool is None:
-            return [convert(*self._camera(obs, camera)) for camera in self.cameras]
-        return list(self._views_pool.map(lambda camera: convert(*self._camera(obs, camera)), self.cameras))
+            return [convert(*self._camera(obs, camera)) for camera in self.slots]
+        return list(self._views_pool.map(lambda camera: convert(*self._camera(obs, camera)), self.slots))
 
     def _nuscenes_quaternion(self, obs: Observation) -> np.ndarray:
         """canbus 3:7: the source's own quaternion when it is the ego pose's, else one held continuous."""
@@ -1162,7 +1171,7 @@ class Mmdet3dPlannerPolicy(BevPlannerPolicy):
         images, projections, intrinsics, lidar2cams = [], [], [], []
         # mmcv.imread decodes to BGR and the loader casts to float32 (to_float32=True in both configs).
         views = self._views(obs, lambda rgb, k: (np.ascontiguousarray(rgb[:, :, ::-1]).astype(np.float32), k))
-        for camera, (image, k) in zip(self.cameras, views):  # noqa: B905 - runs on Python 3.9, no strict=
+        for camera, (image, k) in zip(self.slots, views):  # noqa: B905 - runs on Python 3.9, no strict=
             images.append(image)
             projections.append(lidar2img(k, obs.camera2ego[camera], lidar2ego))
             pad = np.eye(4)
@@ -1186,7 +1195,7 @@ class Mmdet3dPlannerPolicy(BevPlannerPolicy):
             "timestamp": int(obs.timestamp_us) / 1e6,
             "l2g_r_mat": l2g_r_mat,
             "l2g_t": l2g_t,
-            "img_filename": list(self.cameras),
+            "img_filename": list(self.slots),
             "lidar2img": projections,
             "cam_intrinsic": intrinsics,
             "lidar2cam": lidar2cams,

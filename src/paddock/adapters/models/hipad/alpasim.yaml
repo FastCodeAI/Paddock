@@ -46,6 +46,10 @@ bridge_args:
   # Not passed, as for VAD: --observe-between-replans, --pad-ego-history,
   # --waypoint-dt (the default 0.5 s is HiP-AD's plan spacing).
 
+# HiP-AD declares its own Bench2Drive cameras as well, which only paddock's Bench2Drive renders; here it
+# reads the six above, as VAD does.
+cameras: [CAM_FRONT, CAM_FRONT_LEFT, CAM_FRONT_RIGHT, CAM_BACK, CAM_BACK_LEFT, CAM_BACK_RIGHT]
+
 # Under adapters/benchmarks/alpasim/scenes/: each scene pinned to one artifact.
 scenes_csv: public_2601_30scenes_26p01.csv
 

@@ -1,0 +1,136 @@
+{
+  "run_id": "20261205T034303-e7ef06",
+  "site": "fastcode-shakaal-mitish",
+  "benchmark": "bench2drive",
+  "model": "hipad",
+  "mode": "closed_loop",
+  "started_utc": "2026-12-07T12:56:10+00:00",
+  "duration_s": 6070.7,
+  "repo_sha": "9610ed83a89145433fe77da04a0077b42013994c",
+  "dataset": {
+    "name": "",
+    "n_samples": 220,
+    "sequences_sha256": "4de8a27d74e490f4",
+    "n_expected": 220,
+    "n_failed": 0,
+    "n_reused": 203
+  },
+  "config": {
+    "scene": null,
+    "runs": 1,
+    "cameras": [
+      "CAM_HIPAD_FRONT",
+      "CAM_HIPAD_FRONT_LEFT",
+      "CAM_HIPAD_FRONT_RIGHT",
+      "CAM_HIPAD_BACK",
+      "CAM_HIPAD_BACK_LEFT",
+      "CAM_HIPAD_BACK_RIGHT",
+      "CAM_FRONT",
+      "CAM_FRONT_LEFT",
+      "CAM_FRONT_RIGHT",
+      "CAM_BACK",
+      "CAM_BACK_LEFT",
+      "CAM_BACK_RIGHT"
+    ],
+    "routes_file": "bench2drive220.xml",
+    "routes_subset": null,
+    "waypoint_dt": 0.5,
+    "declared_env": {
+      "HIPAD_CHECKPOINT": "{weights}/HiP-AD/hipad_stage2.pth",
+      "HIPAD_CONFIG": "{repo}/projects/configs/hipad_b2d_stage2.py",
+      "HIPAD_REPO": "{repo}",
+      "MPLBACKEND": "Agg",
+      "PYTHONNOUSERSITE": "1"
+    }
+  },
+  "hardware": {
+    "gpu_free_gb_at_start": null
+  },
+  "provenance": {
+    "repo": {
+      "repo": "HiP-AD",
+      "sha": "9610ed83a89145433fe77da04a0077b42013994c",
+      "pinned_sha": "9610ed8",
+      "at_pin": true
+    },
+    "paddock": {
+      "sha": "6ee06024fb2f85dc99668f50304788a4a06c4ae4",
+      "dirty": false
+    },
+    "policy": {
+      "episode": 18,
+      "blank_views": [],
+      "source_size": {
+        "CAM_FRONT": [
+          1600,
+          900
+        ],
+        "CAM_FRONT_LEFT": [
+          1600,
+          900
+        ],
+        "CAM_FRONT_RIGHT": [
+          1600,
+          900
+        ],
+        "CAM_BACK": [
+          1600,
+          900
+        ],
+        "CAM_BACK_LEFT": [
+          1600,
+          900
+        ],
+        "CAM_BACK_RIGHT": [
+          1600,
+          900
+        ]
+      },
+      "command": "LANEFOLLOW",
+      "target_source": "route",
+      "target_point": [
+        0.06499999761581421,
+        -0.9129999876022339
+      ],
+      "lidar_source": "nominal",
+      "plan_lidar": [
+        [
+          -0.004,
+          4.509
+        ],
+        [
+          -0.104,
+          8.782
+        ],
+        [
+          -0.248,
+          12.955
+        ],
+        [
+          -0.346,
+          16.884
+        ],
+        [
+          -0.44,
+          20.709
+        ],
+        [
+          -0.527,
+          24.425
+        ]
+      ],
+      "steps": 333,
+      "native_control": {
+        "steer": -0.0021450809906777067,
+        "throttle": 0.09583023196774372,
+        "brake": 0.0,
+        "desired_speed": 9.146379113197327
+      }
+    }
+  },
+  "status": "complete",
+  "valid": false,
+  "superseded_by": "pooled220-86aa45e768a29a64-cd79d0",
+  "notes": "resumed: 203 episode(s) reused from an earlier attempt, so started_utc and duration_s describe this attempt only Superseded by pooled220-86aa45e768a29a64-cd79d0: The pool of this run's own 220 routes, the same scores, named the way every other 220-route record names its routes, so the column compares one scene set.",
+  "ingested_from": ""
+}

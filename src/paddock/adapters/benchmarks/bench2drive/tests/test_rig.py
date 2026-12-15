@@ -8,6 +8,7 @@ import math
 import pytest
 
 from paddock.adapters.benchmarks.bench2drive import rig
+from paddock.registry import Registry
 
 SIX = ("CAM_FRONT", "CAM_FRONT_LEFT", "CAM_FRONT_RIGHT", "CAM_BACK", "CAM_BACK_LEFT", "CAM_BACK_RIGHT")
 
@@ -81,3 +82,16 @@ def test_the_agent_renders_and_records_the_rig_it_is_given(load_agent, tmp_path)
 def test_an_unknown_rig_fails_the_agent_before_it_drives(load_agent) -> None:
     with pytest.raises(KeyError, match="no camera rig 'nope'"):
         load_agent(PADDOCK_CAMERA_RIG="nope")
+
+
+@pytest.mark.parametrize("model", sorted(Registry.load().models))
+def test_every_model_asks_the_leaderboard_for_at_most_eight_rgb_cameras(load_agent, tmp_path, model) -> None:
+    # The leaderboard refuses a route whose agent asks for more (agent_wrapper.py, MAX_ALLOWED_SENSORS), so
+    # a model declaring its own cameras beside paddock's is rendered its own: HiP-AD's six, not twelve.
+    cameras = Registry.load().models[model].cameras or ["CAM_FRONT"]
+    agent = load_agent(PADDOCK_CAMERAS=",".join(cameras), PADDOCK_RECORD_DIR=str(tmp_path))
+    sensors = object.__new__(agent.PaddockB2DAgent).sensors()
+    rgb = [s["id"] for s in sensors if s["type"] == "sensor.camera.rgb"]
+    assert len(rgb) <= 8, rgb
+    if model == "hipad":
+        assert set(rgb) - {agent.RECORD_CAM} == {c for c in cameras if c.startswith("CAM_HIPAD_")}

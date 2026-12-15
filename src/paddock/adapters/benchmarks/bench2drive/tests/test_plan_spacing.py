@@ -103,3 +103,25 @@ def test_the_record_keeps_the_points_the_car_followed() -> None:
     assert record["plan"] == recorder.rounded(followed, 3) and record["dt"] == 0.5
     record = recorder.tick_record(1, 0.05, 900.0, ego, {"command": 3}, reply, ctrl)
     assert record["plan"] == recorder.rounded(reply["trajectory"], 3)
+
+
+def test_a_models_own_control_is_applied_as_sent(agent_module) -> None:
+    """HiP-AD's node runs its agent's PID and sends the control (hipad/policy.py, *Bench2Drive*): the
+    client applies it as the agent would, not its own controller on the plan."""
+    t = 0.5 * np.arange(1, 9)
+    own = {"steer": -0.31, "throttle": 0.42, "brake": 0.0, "desired_speed": 5.5}
+    reply = Trajectory(
+        np.stack([4.0 * t, 0.3 * t**2], axis=1), dt=0.5, extras={"native_control": own}
+    ).to_wire()
+    control, desired, _, _ = _agent(agent_module).decide(reply, speed=3.0)
+    assert (control.steer, control.throttle, control.brake, desired) == (-0.31, 0.42, 0.0, 5.5)
+
+
+@pytest.mark.parametrize("bad", [{"steer": float("nan")}, {"throttle": 1.5}, {"brake": -0.1}])
+def test_a_models_own_control_out_of_range_is_refused(agent_module, bad) -> None:
+    t = 0.5 * np.arange(1, 9)
+    own = {"steer": 0.0, "throttle": 0.0, "brake": 0.0, **bad}
+    reply = Trajectory(np.stack([4.0 * t, 0 * t], axis=1), dt=0.5).to_wire()
+    reply["extras"] = {"native_control": own}  # built by hand: to_wire refuses a NaN
+    with pytest.raises(ValueError, match="native_control"):
+        _agent(agent_module).decide(reply, speed=3.0)

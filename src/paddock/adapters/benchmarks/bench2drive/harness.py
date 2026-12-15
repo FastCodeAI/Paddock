@@ -53,6 +53,7 @@ from paddock.adapters.benchmarks.bench2drive import early_stop, rig
 from paddock.benchmark import ClosedLoopBenchmark, Episode
 from paddock.config import REPO_ROOT
 from paddock.policy.protocol import grid_stride
+from paddock.registry import MODELS_DIR
 from paddock.runtime import ports
 from paddock.runtime.env import PASSTHROUGH
 from paddock.runtime.proc import tail as _tail
@@ -70,6 +71,27 @@ AGENT = Path(__file__).parent / "agent.py"
 #: route and recorded nothing; the budget bounds hangs, so err generous.
 #: Override per site with ``per_route_timeout_s``.
 DEFAULT_ROUTE_TIMEOUT_S = 5400
+
+
+#: A model's own Bench2Drive settings, beside its model.yaml. HiP-AD's asks it on every tick, as its own
+#: CARLA agent runs, where everywhere else it plans at 2 Hz (hipad/bench2drive.yaml).
+PROFILE_FILE = "bench2drive.yaml"
+#: Every key a profile may set; any other fails at load, so a typo is not a setting quietly ignored.
+_PROFILE_KEYS = ("planning_hz",)
+
+
+def model_planning_hz(model: str, declared: float | None) -> float:
+    """The rate `model` plans at on Bench2Drive: its profile's ``planning_hz`` (0: every tick) if it has
+    one (:data:`PROFILE_FILE`), else the one its model.yaml declares."""
+    path = MODELS_DIR / model / PROFILE_FILE
+    if not path.is_file():
+        return float(declared or 0.0)
+    import yaml
+
+    body = yaml.safe_load(path.read_text())
+    if not isinstance(body, dict) or set(body) - set(_PROFILE_KEYS) or "planning_hz" not in body:
+        raise ValueError(f"{path}: must set planning_hz and nothing else (keys: {', '.join(_PROFILE_KEYS)})")
+    return float(body["planning_hz"] or 0.0)
 
 
 def infer_hz(planning_hz: float | None) -> float:
@@ -1074,7 +1096,9 @@ class Bench2DriveBenchmark(ClosedLoopBenchmark):
         A model asked slower than its ``native_input_hz`` is handed frames between plans at that
         rate, recorded as ``observe_hz`` (:func:`observe_hz`).
         """
-        declared = float(getattr(model, "planning_hz", 0.0) or 0.0)
+        declared = model_planning_hz(model.name, getattr(model, "planning_hz", 0.0))
+        #: Read by `run_episode`: the runner hands each episode the model.yaml rate, not a profile's.
+        self._planning_hz = declared
         hz = infer_hz(declared)
         # Frames between plans (``observe_hz``), recorded and hashed like the rate: Qwen-Drive with
         # and without them reads different histories. Absent when none are handed, so every other
@@ -1345,7 +1369,10 @@ class Bench2DriveBenchmark(ClosedLoopBenchmark):
         # foreign-interpreter agent that honours it.
         if os.environ.get("PADDOCK_INFER_TIMEOUT_S"):
             extra["PADDOCK_INFER_TIMEOUT_S"] = os.environ["PADDOCK_INFER_TIMEOUT_S"]
-        if hz := infer_hz(episode.config.get("planning_hz")):
+        declared = getattr(self, "_planning_hz", None)
+        if declared is None:
+            declared = episode.config.get("planning_hz")
+        if hz := infer_hz(declared):
             extra["PADDOCK_INFER_HZ"] = f"{hz:g}"
             if observed := observe_hz(episode.config.get("native_input_hz"), hz):
                 extra["PADDOCK_OBSERVE_HZ"] = f"{observed:g}"
