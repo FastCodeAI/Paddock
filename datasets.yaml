@@ -84,6 +84,126 @@ datasets:
           files: ["data/overlap_train_val/*.tar"]
           into: overlap_train_val
 
+  wod_e2e:
+    description: Waymo Open Dataset for End-to-End Driving (long tail) -- val split, the rated frames extracted from it
+    splits: [val]
+    notes: >
+      The configured path is the extracted root the harness reads (<segment>/meta.json
+      and <segment>/<frame>/<CAMERA>.jpg), not the raw files: fetch puts the 93 val
+      tfrecords in its records/ directory, and tools/benchmarks/wod_e2e/prepare.py
+      extracts the 477 rated frames from them (about 4 GB from 226 GB). See
+      docs/benchmarks/wod_e2e.md.
+    fetch:
+      # The bucket needs the user's own Google login, after they accept Waymo's
+      # licence with that account (gcloud auth login). Pinned by size and ETag,
+      # which on Cloud Storage is the object's md5.
+      license: Waymo Open Dataset License Agreement for Non-Commercial Use
+      terms: https://waymo.com/open/terms/
+      base: https://storage.googleapis.com/waymo_open_dataset_end_to_end_camera_v_1_0_0
+      after: >
+        Now extract the rated frames from {dest}/records into {dest}: see
+        docs/benchmarks/wod_e2e.md, "Setup", steps 3 and 4.
+      parts:
+        # Every val file, because a segment's frames are spread over all 93. The
+        # test split's labels are not public and the training split is not scored.
+        val:
+          into: records
+          files:
+            val_202504211843.tfrecord-00000-of-00093: {size: 2615071793, etag: dabf11a12db4e2080b07c999fa5c934d}
+            val_202504211843.tfrecord-00001-of-00093: {size: 2580683807, etag: 03ff826f1d7c2be7457bf3e16879a473}
+            val_202504211843.tfrecord-00002-of-00093: {size: 2624073072, etag: f11eea71bdfeba9f197c68fc906d65e5}
+            val_202504211843.tfrecord-00003-of-00093: {size: 2635200440, etag: 9becb8ba34fb58efd2b71f02e84a0895}
+            val_202504211843.tfrecord-00004-of-00093: {size: 2654352366, etag: 49a7fc15d5bea8fb6ed8689737620c60}
+            val_202504211843.tfrecord-00005-of-00093: {size: 2632668825, etag: e9155ece50a7f906c0f1a74bc7b25b99}
+            val_202504211843.tfrecord-00006-of-00093: {size: 2650974593, etag: 55e9339a5f8fb1b7c93f2616c9610f2c}
+            val_202504211843.tfrecord-00007-of-00093: {size: 2448248949, etag: a90fee4cbe35fc5e00f73efcb6f1c99c}
+            val_202504211843.tfrecord-00008-of-00093: {size: 2590440190, etag: b5aff6c1e6a99c42552077badfba6325}
+            val_202504211843.tfrecord-00009-of-00093: {size: 2636210054, etag: b95c65a13e79beeaa43afce3f9086d97}
+            val_202504211843.tfrecord-00010-of-00093: {size: 2590696005, etag: 32ccd4ecf8d8d9209223f79b91cb506f}
+            val_202504211843.tfrecord-00011-of-00093: {size: 2646924168, etag: 25a83a050e33745243ad9dceabe59d82}
+            val_202504211843.tfrecord-00012-of-00093: {size: 2662175035, etag: ed303e46b087a475b05460ca29519ee4}
+            val_202504211843.tfrecord-00013-of-00093: {size: 2711540242, etag: f763406b6d091d729c2443c67ea70771}
+            val_202504211843.tfrecord-00014-of-00093: {size: 2592368086, etag: a4aaafd83c0359f5179b91b7c8d70a4a}
+            val_202504211843.tfrecord-00015-of-00093: {size: 2529617205, etag: d0ce50ec1caba3acd6ebd43edd5b2c7d}
+            val_202504211843.tfrecord-00016-of-00093: {size: 2640378898, etag: c3147e9d265b36d6e5a1543c9a2c4d98}
+            val_202504211843.tfrecord-00017-of-00093: {size: 2531502163, etag: f22b73f955d928fa414816e3881d6620}
+            val_202504211843.tfrecord-00018-of-00093: {size: 2534656679, etag: f854eb27da6289013fb2296b1e06191a}
+            val_202504211843.tfrecord-00019-of-00093: {size: 2658265933, etag: 4bb92b94e7dee442173c05b3bee0b92a}
+            val_202504211843.tfrecord-00020-of-00093: {size: 2662432237, etag: 0018e20e43b52c5c958605eebcaeb198}
+            val_202504211843.tfrecord-00021-of-00093: {size: 2737821992, etag: 50121d57b1935104935e2be1f1ba1c70}
+            val_202504211843.tfrecord-00022-of-00093: {size: 2555705451, etag: e143e839e23db1bf7e4ca0e68e085c26}
+            val_202504211843.tfrecord-00023-of-00093: {size: 2578802793, etag: 213eba371ec1ba1ab4741a75ae6521eb}
+            val_202504211843.tfrecord-00024-of-00093: {size: 2441932463, etag: 3bec9b759cd8ed5b6747b12e41dbb3c4}
+            val_202504211843.tfrecord-00025-of-00093: {size: 2618450376, etag: c7ae12b52d213718fe50b3a0523c1df4}
+            val_202504211843.tfrecord-00026-of-00093: {size: 2647504218, etag: 179f89f656b82145c3d8e1739d12005a}
+            val_202504211843.tfrecord-00027-of-00093: {size: 2384996075, etag: dea8cf097835e87b56c7fd22b59745ae}
+            val_202504211843.tfrecord-00028-of-00093: {size: 2646274697, etag: 653bd97b548f5dd7d1bc74a6e2472052}
+            val_202504211843.tfrecord-00029-of-00093: {size: 2582920352, etag: fb0cf593ee4cb07ee4cf4ed4f33db5bf}
+            val_202504211843.tfrecord-00030-of-00093: {size: 2481578367, etag: ac656b95e0b0fab4bee3f61ad9e678d3}
+            val_202504211843.tfrecord-00031-of-00093: {size: 2566587271, etag: ef6f2f1a3a326fbace44714178611e9b}
+            val_202504211843.tfrecord-00032-of-00093: {size: 2578306615, etag: 78039323d99108d006696374906740a1}
+            val_202504211843.tfrecord-00033-of-00093: {size: 2668370540, etag: 485c09dd1ee563bfc88725508ff8ccc6}
+            val_202504211843.tfrecord-00034-of-00093: {size: 2526146759, etag: 24d920678f02deb4c2ec011794e3fd69}
+            val_202504211843.tfrecord-00035-of-00093: {size: 2507662670, etag: e678053f5ecd97e57cc1e0e432c0ed59}
+            val_202504211843.tfrecord-00036-of-00093: {size: 2643235048, etag: 1d8543dae0642a770cbb279b26bd162d}
+            val_202504211843.tfrecord-00037-of-00093: {size: 2619291753, etag: abc9c25577807c1b72a8a0d54546daaa}
+            val_202504211843.tfrecord-00038-of-00093: {size: 2595911411, etag: 389d7dade5fdc9cc1fbd5f92604eee57}
+            val_202504211843.tfrecord-00039-of-00093: {size: 2686303205, etag: d37e15f798a5ca9c7f3cdf710a6d2769}
+            val_202504211843.tfrecord-00040-of-00093: {size: 2564923343, etag: af178c48eabc7cc5d241f41e56a13995}
+            val_202504211843.tfrecord-00041-of-00093: {size: 2480582182, etag: 76f1fe4c9512a3076d792946afa4ca31}
+            val_202504211843.tfrecord-00042-of-00093: {size: 2687245082, etag: d8b882b4165dc3aae2e5f102443c8404}
+            val_202504211843.tfrecord-00043-of-00093: {size: 2501928426, etag: b18e32701e1c4ffba00ebc52f8434a6b}
+            val_202504211843.tfrecord-00044-of-00093: {size: 2559295713, etag: 98970891e6aa0f3d75eca039815d6899}
+            val_202504211843.tfrecord-00045-of-00093: {size: 2676704136, etag: 0e5655597f49848929040f04b5d448ea}
+            val_202504211843.tfrecord-00046-of-00093: {size: 2581196676, etag: 19d7848e2eb338627f80b2b431163581}
+            val_202504211843.tfrecord-00047-of-00093: {size: 2652304510, etag: 894d035c32bab06445eef5bd3636fe39}
+            val_202504211843.tfrecord-00048-of-00093: {size: 2727189680, etag: 99ef36c7ec908f931b122bbc1c4f2964}
+            val_202504211843.tfrecord-00049-of-00093: {size: 2716634681, etag: cc75733d11dafdffba6f58a6f56354d4}
+            val_202504211843.tfrecord-00050-of-00093: {size: 2628808864, etag: 025f2fb7495716a945742a80a22ab9f6}
+            val_202504211843.tfrecord-00051-of-00093: {size: 2727834990, etag: 4859b627235cca9dd64b76f5fdad049d}
+            val_202504211843.tfrecord-00052-of-00093: {size: 2606095128, etag: e591555c37fe320bb7a614b8f0a9eaea}
+            val_202504211843.tfrecord-00053-of-00093: {size: 2707323530, etag: e6e50c8bac5ccaeb5013c8f3817d87b8}
+            val_202504211843.tfrecord-00054-of-00093: {size: 2546635501, etag: ed35d3ac5ae0cfc2698fd5f210f35099}
+            val_202504211843.tfrecord-00055-of-00093: {size: 2615123231, etag: 5fb92e51c3059ea2b092616ec8f4377a}
+            val_202504211843.tfrecord-00056-of-00093: {size: 2618075224, etag: f199692816f2b621c658306c4e7d2c58}
+            val_202504211843.tfrecord-00057-of-00093: {size: 2665920042, etag: a1cb608ae7c025934e7a3b9e17bc5422}
+            val_202504211843.tfrecord-00058-of-00093: {size: 2545311406, etag: 354220c9d1931afab707929ba4d2adc8}
+            val_202504211843.tfrecord-00059-of-00093: {size: 2472963644, etag: 1be997793a953dbb7fde275b1b1bc331}
+            val_202504211843.tfrecord-00060-of-00093: {size: 2500168465, etag: e31e8a97e71ae65ac51439615a11f408}
+            val_202504211843.tfrecord-00061-of-00093: {size: 2540964145, etag: 52180ee4c0f1890ef666bf503c85e6a9}
+            val_202504211843.tfrecord-00062-of-00093: {size: 2592654388, etag: 0753f9ff1d7a7bd8bc0e6ab5b8200938}
+            val_202504211843.tfrecord-00063-of-00093: {size: 2646490251, etag: bf82da99a9f8f6f19c7fec55f9094b03}
+            val_202504211843.tfrecord-00064-of-00093: {size: 2556852844, etag: 7f2414fc92fe89bd67c7af2a6876935a}
+            val_202504211843.tfrecord-00065-of-00093: {size: 2551183992, etag: 753a1fb25eb328818539c08a7bd838b2}
+            val_202504211843.tfrecord-00066-of-00093: {size: 2472244739, etag: bfe86af054dd8899e47575064a165f9d}
+            val_202504211843.tfrecord-00067-of-00093: {size: 2603344802, etag: 6be34934ba0105f057aaa2b7d2a7faf6}
+            val_202504211843.tfrecord-00068-of-00093: {size: 2627531610, etag: 4082ad655c82dd72328a97ac8fe7f890}
+            val_202504211843.tfrecord-00069-of-00093: {size: 2467298681, etag: 0bef9129b025f46ae8a364aa9b3d8e38}
+            val_202504211843.tfrecord-00070-of-00093: {size: 2602719253, etag: e886667963b3ce08fb457bf361301048}
+            val_202504211843.tfrecord-00071-of-00093: {size: 2775939771, etag: ae76a1b4fe2230f54961a69105f768bc}
+            val_202504211843.tfrecord-00072-of-00093: {size: 2695951556, etag: b7900a6e6f183a6c5af821f935680446}
+            val_202504211843.tfrecord-00073-of-00093: {size: 2587428963, etag: 8cb8d24d9c5cc17b763d598be5d6464e}
+            val_202504211843.tfrecord-00074-of-00093: {size: 2502236419, etag: 7999e9ac2a78a8d3e5c22679cca76a7c}
+            val_202504211843.tfrecord-00075-of-00093: {size: 2571704777, etag: 2d0187d58a3038b3570dec065516f8fb}
+            val_202504211843.tfrecord-00076-of-00093: {size: 2525772168, etag: a9872b8a7850cebfef07aec4fd0fd347}
+            val_202504211843.tfrecord-00077-of-00093: {size: 2668644846, etag: 82d45b0acd8259f04d992049c2e885c9}
+            val_202504211843.tfrecord-00078-of-00093: {size: 2660072255, etag: 921ffb8f9a14dcbfa8fb730621720873}
+            val_202504211843.tfrecord-00079-of-00093: {size: 2576877115, etag: 1f66539ec6481d1f6166f0cf809bfcc5}
+            val_202504211843.tfrecord-00080-of-00093: {size: 2627434110, etag: b5485b4d86a7ee1f86afa61b212fc3d3}
+            val_202504211843.tfrecord-00081-of-00093: {size: 2674647023, etag: d1e29d834cd09b8bd59bd8f3bb2c04c9}
+            val_202504211843.tfrecord-00082-of-00093: {size: 2592743894, etag: 524c8ae2bfe94bb448f2d32df9860723}
+            val_202504211843.tfrecord-00083-of-00093: {size: 2594046839, etag: c3bd33994af2be336c17b1b682651cae}
+            val_202504211843.tfrecord-00084-of-00093: {size: 2569802991, etag: 687482fc93c780df40540d1973a6a826}
+            val_202504211843.tfrecord-00085-of-00093: {size: 2664852130, etag: 99d688f4a71411318a75c9b043a3c9ef}
+            val_202504211843.tfrecord-00086-of-00093: {size: 2440310370, etag: 6d463ba9ad0bbb7d19a7fb2df4bb8238}
+            val_202504211843.tfrecord-00087-of-00093: {size: 2698348621, etag: 019fdbd601e8012323151681fa48c0af}
+            val_202504211843.tfrecord-00088-of-00093: {size: 2762845094, etag: 3652abea265542a97cd6d49c6169fe9a}
+            val_202504211843.tfrecord-00089-of-00093: {size: 2558722067, etag: ab109523225b3d0b403091118dd05914}
+            val_202504211843.tfrecord-00090-of-00093: {size: 2594916756, etag: 3acc28e28aad3717dc11d154ca5257e4}
+            val_202504211843.tfrecord-00091-of-00093: {size: 2494983797, etag: b23529279f616e0be446eb89c22e84ab}
+            val_202504211843.tfrecord-00092-of-00093: {size: 2662084490, etag: 8b848fe5b0004b4c871c69058933be88}
+            val_sequence_name_to_scenario_cluster.json: {size: 36235, etag: 7230ed1fb813da6f8316d0cede8c0963}
+
   navsim:
     description: NAVSIM on OpenScene (a 2 Hz redistribution of nuPlan, not nuScenes) -- open-loop scoring as v1.1 PDMS (navsim_v1) or v2 EPDMS (navsim)
     requires: [navsim_logs, sensor_blobs, maps]

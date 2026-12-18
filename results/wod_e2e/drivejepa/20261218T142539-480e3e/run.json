@@ -1,0 +1,78 @@
+{
+  "run_id": "20261218T142539-480e3e",
+  "site": "fastcode-shakaal-mitish",
+  "benchmark": "wod_e2e",
+  "model": "drivejepa",
+  "mode": "open_loop",
+  "started_utc": "2026-12-18T14:25:39+00:00",
+  "duration_s": 1606.7,
+  "repo_sha": null,
+  "dataset": {
+    "name": "wod_e2e",
+    "n_samples": 477,
+    "sequences_sha256": "2a472e3de4491e33",
+    "n_expected": 477
+  },
+  "config": {
+    "limit": null,
+    "cameras": [
+      "CAM_FRONT",
+      "CAM_FRONT_LEFT",
+      "CAM_FRONT_RIGHT",
+      "CAM_BACK"
+    ],
+    "rfs_plan_grid": "linear to the plan's end, constant velocity to 5 s",
+    "cameras_supplied": [
+      "CAM_FRONT",
+      "CAM_FRONT_LEFT",
+      "CAM_FRONT_RIGHT",
+      "CAM_BACK"
+    ],
+    "declared_env": {
+      "DRIVEJEPA_CHECKPOINT": "{data.navsim.exp}/Drive-JEPA-cache/drive_jepa_perception_based_agent_vitl_v2.ckpt",
+      "DRIVEJEPA_IMAGE_GEOMETRY": "openscene",
+      "DRIVEJEPA_MOMENTUM": "on",
+      "DRIVE_JEPA_MSDA": "auto",
+      "NAVSIM_DEVKIT_ROOT": "{repo}/navsim_v2",
+      "NAVSIM_EXP_ROOT": "{data.navsim.exp}",
+      "NUPLAN_MAPS_ROOT": "{data.navsim}/maps",
+      "NUPLAN_MAP_VERSION": "nuplan-maps-v1.0",
+      "OPENSCENE_DATA_ROOT": "{data.navsim}",
+      "PYTHONNOUSERSITE": "1"
+    }
+  },
+  "hardware": {},
+  "provenance": {
+    "repo": {
+      "repo": "Drive-JEPA",
+      "sha": null,
+      "pinned_sha": "e21f474"
+    },
+    "paddock": {
+      "sha": "76949690c916b4fb598b48500da7e14bdb4f6a13",
+      "dirty": true
+    },
+    "policy": {
+      "image_geometry": "openscene",
+      "camera_frame": "ego",
+      "momentum": "on",
+      "momentum_counts": {
+        "replans": 477,
+        "fed": 0,
+        "no_previous": 477,
+        "out_of_window": 0,
+        "picks_changed": 0
+      },
+      "frames_recorded": 4,
+      "history_span_s": 1.5,
+      "history_target_s": 1.5,
+      "blank_views": [],
+      "accel_source": "canbus"
+    }
+  },
+  "status": "complete",
+  "valid": true,
+  "superseded_by": "",
+  "notes": "",
+  "ingested_from": ""
+}

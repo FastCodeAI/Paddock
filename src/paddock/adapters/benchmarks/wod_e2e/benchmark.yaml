@@ -1,0 +1,12 @@
+name: wod_e2e
+description: WOD-E2E long-tail open loop - Waymo's Rater Feedback Score on the 477 rated val frames, plus ADE and FDE
+mode: open_loop
+dataset: wod_e2e
+# rfs is the Rater Feedback Score WOD-E2E ranks by (0-10, higher is better), from
+# Waymo's own code. ade is primary only because conformance scores the logged
+# future against itself and expects ~0; see harness.py.
+metrics: [ade, fde@1s, fde@2s, fde@3s, longitudinal_mae, lateral_mae, rfs, rfs_in_trust_region, extrapolated_seconds, inference_seconds, pdm_ep, pdm_comfort]
+primary_metric: ade
+pdm:
+  ep: pdm_ep
+  comfort: pdm_comfort

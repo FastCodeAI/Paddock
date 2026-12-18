@@ -12,7 +12,7 @@ Three rules shape everything below.
   user must accept, so paddock fetches from the owner's own host with the
   user's own agreement: it refuses a dataset with `terms` until
   `--accept-terms` says the user has read them, and a gated Hugging Face repo
-  is read with the user's own login.
+  or Cloud Storage bucket is read with the user's own login.
 * **Pinned, and checked byte for byte.** A Hugging Face source names a commit,
   and the listing at that commit gives each large file's sha256; a file at a
   plain web address carries its size and its sha256 or S3 ETag in the recipe,
@@ -49,6 +49,13 @@ from paddock.config import SiteConfig
 from paddock.registry import DatasetSpec, Registry
 
 HUGGINGFACE = "https://huggingface.co"
+#: Google Cloud Storage's XML API host. A bucket that needs a login is read with the
+#: user's own Google login (`google_token`); its ETag is the object's md5, so a file
+#: there is pinned like any file at a web address.
+GOOGLE_STORAGE = "https://storage.googleapis.com"
+#: How long a Google access token is reused before asking gcloud for a fresh one.
+#: gcloud's tokens last an hour; a Waymo split takes longer than that to download.
+GOOGLE_TOKEN_REUSE_S = 30 * 60
 
 #: Everything paddock keeps for itself under a destination: partial downloads
 #: and the markers that make a re-run skip finished files.
@@ -222,6 +229,24 @@ def hf_token() -> str | None:
     return (path.read_text().strip() or None) if path.exists() else None
 
 
+def google_token() -> str | None:
+    """The user's own Google login, for a Cloud Storage bucket that needs one.
+
+    `GOOGLE_OAUTH_ACCESS_TOKEN` first, then `gcloud auth print-access-token`.
+    Read only to send to Cloud Storage itself, and never printed. None when
+    neither is there, so a public bucket still downloads without gcloud.
+    """
+    if os.environ.get("GOOGLE_OAUTH_ACCESS_TOKEN"):
+        return os.environ["GOOGLE_OAUTH_ACCESS_TOKEN"].strip()
+    try:
+        result = subprocess.run(
+            ["gcloud", "auth", "print-access-token"], capture_output=True, text=True, timeout=60
+        )
+    except (FileNotFoundError, subprocess.TimeoutExpired):
+        return None
+    return (result.stdout.strip() or None) if result.returncode == 0 else None
+
+
 class Sources:
     """Where files come from: Hugging Face repos at a commit, and plain web addresses.
 
@@ -231,15 +256,37 @@ class Sources:
     checked by size alone.
     """
 
-    def __init__(self, endpoint: str = HUGGINGFACE, token: str | None = None) -> None:
+    def __init__(
+        self,
+        endpoint: str = HUGGINGFACE,
+        token: str | None = None,
+        google: Callable[[], str | None] = google_token,
+    ) -> None:
         self.endpoint = endpoint.rstrip("/")
         self.token = token if token is not None else hf_token()
+        self._google = google
+        self._google_token: tuple[float, str | None] | None = None
 
     def headers(self, url: str) -> dict[str, str]:
-        """The login, for Hugging Face's own host only; nothing for anyone else."""
+        """Each host's own login, for that host only; nothing for anyone else.
+
+        Hugging Face's for Hugging Face, the user's Google login for Cloud
+        Storage. The Google one is asked for only when a Cloud Storage address is,
+        so a Hugging Face user never needs gcloud.
+        """
         if self.token and url.startswith(self.endpoint + "/"):
             return {"Authorization": f"Bearer {self.token}"}
+        if url.startswith(GOOGLE_STORAGE + "/"):
+            token = self.google_login()
+            return {"Authorization": f"Bearer {token}"} if token else {}
         return {}
+
+    def google_login(self) -> str | None:
+        """The Google access token, reused for GOOGLE_TOKEN_REUSE_S, then asked for again."""
+        now = time.monotonic()
+        if self._google_token is None or now - self._google_token[0] > GOOGLE_TOKEN_REUSE_S:
+            self._google_token = (now, self._google())
+        return self._google_token[1]
 
     def url(self, repo: str, revision: str, path: str) -> str:
         return f"{self.endpoint}/datasets/{repo}/resolve/{revision}/{path}"
@@ -340,6 +387,15 @@ def _login_needed(repo: str) -> str:
         f"{repo} needs a Hugging Face login that has accepted its terms:\n"
         f"  open https://huggingface.co/datasets/{repo} and accept them, then run "
         f"`huggingface-cli login` or set HF_TOKEN"
+    )
+
+
+def _google_login_needed(url: str) -> str:
+    bucket = url[len(GOOGLE_STORAGE) + 1 :].split("/", 1)[0]
+    return (
+        f"gs://{bucket} needs a Google login that has accepted the dataset's terms:\n"
+        f"  accept them with your Google account, then run `gcloud auth login` "
+        f"or set GOOGLE_OAUTH_ACCESS_TOKEN"
     )
 
 
@@ -482,6 +538,9 @@ def check_sources(items: list[Item], hub: Sources) -> list[str]:
         if not item.part.base:
             continue
         size, etag, status = hub.head(item.remote.url)
+        if status in (401, 403) and item.remote.url.startswith(GOOGLE_STORAGE + "/"):
+            problems.append(_google_login_needed(item.remote.url))
+            break  # one message, not one per file
         if status >= 400:
             problems.append(f"{item.remote.url}: HTTP {status}")
         elif size != item.remote.size or (item.remote.etag and etag != item.remote.etag):
