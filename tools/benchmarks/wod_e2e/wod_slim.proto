@@ -1,0 +1,18 @@
+// The few E2EDFrame fields build_index.py reads, at the field numbers of
+// waymo-open-dataset end_to_end_driving_data.proto and dataset.proto (99a4cb3).
+// Parsing these alone skips the eight JPEGs in every frame.
+syntax = "proto2";
+package wodslim;
+message Ctx { optional string name = 1; }
+message SFrame { optional Ctx context = 1; optional int64 timestamp_micros = 2; }
+message Traj {
+  repeated float pos_x = 1 [packed = true];
+  repeated float pos_y = 2 [packed = true];
+  repeated float pos_z = 3 [packed = true];
+  repeated float vel_x = 4 [packed = true];
+  repeated float vel_y = 5 [packed = true];
+  repeated float accel_x = 6 [packed = true];
+  repeated float accel_y = 7 [packed = true];
+  optional float preference_score = 8;
+}
+message SE2ED { optional SFrame frame = 1; optional Traj future_states = 5; optional Traj past_states = 6; optional int32 intent = 7; repeated Traj preference_trajectories = 8; }

@@ -616,3 +616,46 @@ def test_a_host_that_gives_no_length_to_head_is_asked_for_one_byte(monkeypatch) 
     monkeypatch.setattr(httpx, "stream", stream)
     size, _, status = fetch.Sources(token="").head("https://example.com/w.tar.gz")
     assert (size, status) == (13489194240, 206) and asked["Range"] == "bytes=0-0"
+
+
+def test_a_google_login_goes_to_cloud_storage_only_and_is_asked_for_lazily() -> None:
+    asked = []
+    hub = fetch.Sources(token="hf_secret", google=lambda: asked.append(1) or "ya29.secret")
+    assert hub.headers("https://example.com/a.zip") == {}
+    assert hub.headers(hub.url(REPO, REV, "a.zip")) == {"Authorization": "Bearer hf_secret"}
+    assert not asked, "a Hugging Face user must never need gcloud"
+    gcs = f"{fetch.GOOGLE_STORAGE}/bucket/a.tfrecord"
+    assert hub.headers(gcs) == {"Authorization": "Bearer ya29.secret"}
+    assert hub.headers(gcs) == {"Authorization": "Bearer ya29.secret"}
+    assert len(asked) == 1, "the token is reused, not asked for per file"
+
+
+def test_a_google_token_is_refreshed_before_it_expires(monkeypatch) -> None:
+    tokens = iter(["first", "second"])
+    hub = fetch.Sources(token="", google=lambda: next(tokens))
+    clock = [1000.0]
+    monkeypatch.setattr(fetch.time, "monotonic", lambda: clock[0])
+    gcs = f"{fetch.GOOGLE_STORAGE}/bucket/a"
+    assert hub.headers(gcs)["Authorization"] == "Bearer first"
+    clock[0] += fetch.GOOGLE_TOKEN_REUSE_S + 1
+    assert hub.headers(gcs)["Authorization"] == "Bearer second"
+
+
+def test_no_google_login_sends_nothing(monkeypatch) -> None:
+    monkeypatch.delenv("GOOGLE_OAUTH_ACCESS_TOKEN", raising=False)
+    monkeypatch.setattr(fetch.subprocess, "run", lambda *a, **k: (_ for _ in ()).throw(FileNotFoundError()))
+    assert fetch.google_token() is None
+    assert fetch.Sources(token="").headers(f"{fetch.GOOGLE_STORAGE}/bucket/a") == {}
+    monkeypatch.setenv("GOOGLE_OAUTH_ACCESS_TOKEN", "ya29.env")
+    assert fetch.google_token() == "ya29.env"
+
+
+def test_a_bucket_refusing_the_login_says_how_to_log_in(monkeypatch) -> None:
+    part = fetch.Part(
+        name="val", base=f"{fetch.GOOGLE_STORAGE}/bucket", pinned=(fetch.Pinned("a", 1, etag="x"),)
+    )
+    hub = fetch.Sources(token="", google=lambda: None)
+    monkeypatch.setattr(hub, "head", lambda url: (None, None, 403))
+    items = [fetch.Item(part, r) for r in fetch.remotes(part, hub)] * 3
+    problems = fetch.check_sources(items, hub)
+    assert len(problems) == 1 and "gcloud auth login" in problems[0] and "gs://bucket" in problems[0]
